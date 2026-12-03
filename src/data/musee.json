@@ -67,7 +67,13 @@
    "annee": 2031,
    "futur": true,
    "texte": "Des filets recueillent l'eau de la brume venue de l'océan.",
-   "image": null
+   "image": {
+    "src": "/images/04.svg",
+    "legende": "Illustration d'un filet à brouillard : toile, gouttière et cuve",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   },
   {
    "id": "05",
@@ -76,7 +82,13 @@
    "annee": 2038,
    "futur": true,
    "texte": "Les maisons produisent et partagent leur électricité.",
-   "image": null
+   "image": {
+    "src": "/images/05.svg",
+    "legende": "Illustration d'un réseau solaire de village : trois maisons reliées à une batterie",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   },
   {
    "id": "06",
@@ -127,7 +139,13 @@
    "annee": 2029,
    "futur": true,
    "texte": "Chacun écoute son carnet de santé sur un téléphone simple, dans sa langue.",
-   "image": null
+   "image": {
+    "src": "/images/09.svg",
+    "legende": "Illustration d'un carnet de santé vocal sur un téléphone simple",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   },
   {
    "id": "10",
@@ -136,7 +154,13 @@
    "annee": 2035,
    "futur": true,
    "texte": "Une petite mallette permet des analyses loin des hôpitaux.",
-   "image": null
+   "image": {
+    "src": "/images/10.svg",
+    "legende": "Illustration d'un laboratoire de poche : mallette, tubes et petit écran",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   },
   {
    "id": "11",
@@ -187,7 +211,13 @@
    "annee": 2030,
    "futur": true,
    "texte": "Un boîtier traduit les conversations sans connexion.",
-   "image": null
+   "image": {
+    "src": "/images/14.svg",
+    "legende": "Illustration d'un traducteur hors connexion entre deux langues",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   },
   {
    "id": "15",
@@ -196,7 +226,13 @@
    "annee": 2033,
    "futur": true,
    "texte": "Un serveur solaire local apporte les cours aux élèves.",
-   "image": null
+   "image": {
+    "src": "/images/15.svg",
+    "legende": "Illustration d'une école sans réseau : serveur solaire et tablettes",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   },
   {
    "id": "16",
@@ -242,7 +278,13 @@
    "annee": 2040,
    "futur": true,
    "texte": "Les habitants plantent, arrosent et suivent les arbres autour de leur ville.",
-   "image": null
+   "image": {
+    "src": "/images/19.svg",
+    "legende": "Illustration d'une ceinture d'arbres autour d'une ville, vue du dessus",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   },
   {
    "id": "20",
@@ -251,7 +293,13 @@
    "annee": 2044,
    "futur": true,
    "texte": "La vie revient sur un récif protégé par les pêcheurs.",
-   "image": null
+   "image": {
+    "src": "/images/20.svg",
+    "legende": "Illustration d'un récif restauré dans une zone protégée par des bouées",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   }
  ]
 }

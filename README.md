@@ -2,10 +2,6 @@
 
 Musée des réussites de l'Humanité entre 2006 et 2046. Équipe IDEA, Nuit de l'Info 2026.
 
-## Lancer
-
-    npm install
-    npm run dev
 
 ## Organisation
 
@@ -15,6 +11,27 @@ Musée des réussites de l'Humanité entre 2006 et 2046. Équipe IDEA, Nuit de l
 - `public/images/` : images, source et licence indiquées sur chaque fiche
 
 Les textes sont des brouillons à relire.
+
+## Lancer le projet
+
+Il faut Node.js (version LTS récente, 20.19 ou plus) et Git. Vérifier : `node -v` et `git -v`.
+
+    git clone https://github.com/bablaye786-star/Musee-idea.git
+    cd Musee-idea
+    npm install
+    npm run dev
+
+Ouvrir l'adresse affichée (en général http://localhost:5173). Pour tester sur téléphone, brancher le téléphone sur le même Wi-Fi et lancer `npm run dev -- --host`, puis ouvrir l'adresse « Network ».
+
+Autres commandes :
+
+    npm run build      # crée le dossier dist/ (le site final)
+    npm run preview    # sert dist/ ; le mode hors ligne ne marche que dans ce mode
+
+## Images
+
+- `public/images/` : fichiers utilisés par le site (photos légères, dessins SVG).
+- `master/` : originaux en 3000 x 2000 px des dessins, non utilisés par le site (pour la vidéo et le jury).
 
 ## Licence
 

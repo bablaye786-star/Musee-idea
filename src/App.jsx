@@ -98,10 +98,12 @@ function Objet({ objet, etape }) {
       <p className="mt-6 font-mono">N° {objet.id} · {objet.annee} · {objet.futur ? "Invention imaginée" : "Repère réel"}</p>
       <h1 className="titre mt-1">{objet.nom}</h1>
       {image && (
-        <figure className="cadre mt-6">
+        <figure className={`cadre mt-6 ${image.illustration ? "cadre-imagine" : ""}`}>
           <img src={image.src} alt={image.legende} className="max-h-[28rem] w-full object-contain" />
           <figcaption className="pt-2 text-sm">
-            {image.legende}. <a href={image.page} className="lien">Auteur et source</a>, {image.licence}.
+            {image.legende}. {image.illustration
+              ? <>Dessin de l'équipe IDEA, <a href={image.page} className="lien">code source</a>, licence {image.licence}.</>
+              : <><a href={image.page} className="lien">Auteur et source</a>, {image.licence}.</>}
           </figcaption>
         </figure>
       )}
