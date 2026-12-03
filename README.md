@@ -19,3 +19,10 @@ Les textes sont des brouillons à relire.
 ## Licence
 
 Code sous licence MIT. Chaque image garde sa propre licence.
+
+## Tester hors connexion
+
+1. `npm install && npm run build && npm run preview`
+2. Ouvrir l'adresse affichée, attendre le chargement complet.
+3. Couper le réseau (outils de développement, Réseau, Offline), puis recharger.
+4. Ouvrir « Guide » et poser une question.
