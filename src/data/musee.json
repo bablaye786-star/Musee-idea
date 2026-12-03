@@ -1,0 +1,257 @@
+{
+ "salles": [
+  {
+   "id": "eau",
+   "nom": "Eau et énergie"
+  },
+  {
+   "id": "sante",
+   "nom": "Santé et soin"
+  },
+  {
+   "id": "savoir",
+   "nom": "Savoir et apprentissage"
+  },
+  {
+   "id": "terre",
+   "nom": "Terre, mer et climat"
+  }
+ ],
+ "objets": [
+  {
+   "id": "01",
+   "salle": "eau",
+   "nom": "Centrale solaire Noor",
+   "annee": 2016,
+   "futur": false,
+   "texte": "Au Maroc, près de Ouarzazate, des miroirs concentrent la chaleur du soleil pour produire de l'électricité.",
+   "image": {
+    "src": "/images/01.jpg",
+    "legende": "Tour de la centrale Noor III au soleil bas",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Ouarzazate_Power_Station_Noor_III_Solar_Tower.jpg"
+   }
+  },
+  {
+   "id": "02",
+   "salle": "eau",
+   "nom": "Tour du monde de Solar Impulse 2",
+   "annee": 2016,
+   "futur": false,
+   "texte": "Un avion alimenté par l'énergie solaire termine un tour du monde en plusieurs étapes.",
+   "image": {
+    "src": "/images/02.jpg",
+    "legende": "Solar Impulse 2 en essai à Payerne, 2014",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Solar_Impulse_SI2_pilote_Bertrand_Piccard_Payerne_November_2014.jpg"
+   }
+  },
+  {
+   "id": "03",
+   "salle": "eau",
+   "nom": "Gain d'énergie par fusion",
+   "annee": 2022,
+   "futur": false,
+   "texte": "Au laboratoire NIF, une réaction de fusion libère plus d'énergie que les lasers n'en apportent à la cible. L'installation entière en consomme bien davantage.",
+   "image": {
+    "src": "/images/03.jpg",
+    "legende": "Intérieur de la chambre cible du NIF",
+    "licence": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Worker_inside_the_target_chamber_of_the_National_Ignition_Facility.jpg"
+   }
+  },
+  {
+   "id": "04",
+   "salle": "eau",
+   "nom": "Filet à brouillard du littoral",
+   "annee": 2031,
+   "futur": true,
+   "texte": "Des filets recueillent l'eau de la brume venue de l'océan.",
+   "image": null
+  },
+  {
+   "id": "05",
+   "salle": "eau",
+   "nom": "Réseau solaire de village",
+   "annee": 2038,
+   "futur": true,
+   "texte": "Les maisons produisent et partagent leur électricité.",
+   "image": null
+  },
+  {
+   "id": "06",
+   "salle": "sante",
+   "nom": "Vaccins à ARN messager",
+   "annee": 2020,
+   "futur": false,
+   "texte": "Les premiers vaccins à ARN messager autorisés protègent contre les formes graves de la Covid-19.",
+   "image": {
+    "src": "/images/06.jpg",
+    "legende": "Flacon de vaccin, image d'illustration",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Solo-mrna-vaccine-5.jpg"
+   }
+  },
+  {
+   "id": "07",
+   "salle": "sante",
+   "nom": "Vaccin contre le paludisme",
+   "annee": 2021,
+   "futur": false,
+   "texte": "L'Organisation mondiale de la santé recommande un premier vaccin contre le paludisme pour les enfants.",
+   "image": {
+    "src": "/images/07.jpg",
+    "legende": "Vaccination d'un enfant (vaccin non précisé)",
+    "licence": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Vaccination_of_a_child.jpg"
+   }
+  },
+  {
+   "id": "08",
+   "salle": "sante",
+   "nom": "Premier traitement CRISPR autorisé",
+   "annee": 2023,
+   "futur": false,
+   "texte": "Un traitement qui modifie des gènes est autorisé contre des maladies du sang.",
+   "image": {
+    "src": "/images/08.jpg",
+    "legende": "Modèle 3D de CRISPR-Cas9",
+    "licence": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:CRISPR_CAS9_technology.png"
+   }
+  },
+  {
+   "id": "09",
+   "salle": "sante",
+   "nom": "Carnet de santé vocal",
+   "annee": 2029,
+   "futur": true,
+   "texte": "Chacun écoute son carnet de santé sur un téléphone simple, dans sa langue.",
+   "image": null
+  },
+  {
+   "id": "10",
+   "salle": "sante",
+   "nom": "Laboratoire de poche",
+   "annee": 2035,
+   "futur": true,
+   "texte": "Une petite mallette permet des analyses loin des hôpitaux.",
+   "image": null
+  },
+  {
+   "id": "11",
+   "salle": "savoir",
+   "nom": "Raspberry Pi",
+   "annee": 2012,
+   "futur": false,
+   "texte": "Un petit ordinateur peu coûteux aide à apprendre la programmation et l'électronique.",
+   "image": {
+    "src": "/images/11.jpg",
+    "legende": "Raspberry Pi 4, modèle plus récent que celui de 2012",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Side.jpg"
+   }
+  },
+  {
+   "id": "12",
+   "salle": "savoir",
+   "nom": "Détection des ondes gravitationnelles",
+   "annee": 2015,
+   "futur": false,
+   "texte": "Les instruments LIGO mesurent pour la première fois une déformation de l'espace-temps.",
+   "image": {
+    "src": "/images/12.jpg",
+    "legende": "L'observatoire LIGO de Hanford vu du ciel",
+    "licence": "Domaine public",
+    "page": "https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg"
+   }
+  },
+  {
+   "id": "13",
+   "salle": "savoir",
+   "nom": "Télescope James Webb",
+   "annee": 2021,
+   "futur": false,
+   "texte": "Lancé en 2021, il observe l'Univers en lumière infrarouge.",
+   "image": {
+    "src": "/images/13.jpg",
+    "legende": "Miroirs du télescope en essai",
+    "licence": "Domaine public",
+    "page": "https://commons.wikimedia.org/wiki/File:James_Webb_Space_Telescope_Mirror37.jpg"
+   }
+  },
+  {
+   "id": "14",
+   "salle": "savoir",
+   "nom": "Traducteur des langues du Sahel",
+   "annee": 2030,
+   "futur": true,
+   "texte": "Un boîtier traduit les conversations sans connexion.",
+   "image": null
+  },
+  {
+   "id": "15",
+   "salle": "savoir",
+   "nom": "École sans réseau",
+   "annee": 2033,
+   "futur": true,
+   "texte": "Un serveur solaire local apporte les cours aux élèves.",
+   "image": null
+  },
+  {
+   "id": "16",
+   "salle": "terre",
+   "nom": "Grande Muraille verte",
+   "annee": 2007,
+   "futur": false,
+   "texte": "Des pays africains s'engagent à restaurer les terres à travers le Sahel.",
+   "image": {
+    "src": "/images/16.jpg",
+    "legende": "Le Sahara et le Sahel vus par satellite",
+    "licence": "Domaine public",
+    "page": "https://commons.wikimedia.org/wiki/File:Sahara_satellite_hires.jpg"
+   }
+  },
+  {
+   "id": "17",
+   "salle": "terre",
+   "nom": "Accord de Paris",
+   "annee": 2015,
+   "futur": false,
+   "texte": "Les États conviennent de limiter le réchauffement bien en dessous de 2 °C.",
+   "image": null
+  },
+  {
+   "id": "18",
+   "salle": "terre",
+   "nom": "Traité sur la haute mer",
+   "annee": 2023,
+   "futur": false,
+   "texte": "Les États adoptent un traité pour protéger la vie marine hors des eaux nationales.",
+   "image": {
+    "src": "/images/18.jpg",
+    "legende": "Aires marines protégées en 2022 (avant le traité)",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Global_Marine_Protected_Areas_as_of_Nov_2022.png"
+   }
+  },
+  {
+   "id": "19",
+   "salle": "terre",
+   "nom": "Ceinture d'arbres des habitants",
+   "annee": 2040,
+   "futur": true,
+   "texte": "Les habitants plantent, arrosent et suivent les arbres autour de leur ville.",
+   "image": null
+  },
+  {
+   "id": "20",
+   "salle": "terre",
+   "nom": "Récif restauré",
+   "annee": 2044,
+   "futur": true,
+   "texte": "La vie revient sur un récif protégé par les pêcheurs.",
+   "image": null
+  }
+ ]
+}

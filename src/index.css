@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@theme {
+  --color-papier: #f4efe6;
+  --color-encre: #1b1a17;
+  --color-terre: #9c4221;
+  --color-nuit: #1f3a5f;
+  --font-titre: "Newsreader", serif;
+  --font-sans: "IBM Plex Sans", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+body { background: var(--color-papier); color: var(--color-encre); }
+:focus-visible { outline: 3px solid var(--color-nuit); outline-offset: 3px; }
