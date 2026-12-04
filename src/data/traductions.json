@@ -5,7 +5,8 @@
    "eau": "Water and energy",
    "sante": "Health and care",
    "savoir": "Knowledge and learning",
-   "terre": "Land, sea and climate"
+   "terre": "Land, sea and climate",
+   "futur": "Memories of 2046"
   },
   "objets": {
    "01": {
@@ -107,6 +108,21 @@
     "nom": "Restored reef",
     "texte": "Life returns to a reef protected by fishers.",
     "legende": "Illustration of a restored reef in an area protected by buoys"
+   },
+   "21": {
+    "nom": "Neighbourhood solar desalination",
+    "texte": "A small neighbourhood station makes seawater drinkable using only the sun's energy.",
+    "legende": "Illustration: the sea, a station under solar panels and a drinking-water tap"
+   },
+   "22": {
+    "nom": "Cool house of raw earth",
+    "texte": "Thick earth walls, shade and airflow keep the house cool without air conditioning.",
+    "legende": "Illustration: earth house, wind tower and cool air flowing through"
+   },
+   "23": {
+    "nom": "Library of every language",
+    "texte": "Every language, even rarely written ones, has its books, dictionaries and recorded voices, free for all.",
+    "legende": "Illustration: bookshelf, headphones and voice waves"
    }
   }
  },
@@ -115,7 +131,8 @@
    "eau": "الماء والطاقة",
    "sante": "الصحة والرعاية",
    "savoir": "المعرفة والتعلم",
-   "terre": "الأرض والبحر والمناخ"
+   "terre": "الأرض والبحر والمناخ",
+   "futur": "ذكريات 2046"
   },
   "objets": {
    "01": {
@@ -217,6 +234,21 @@
     "nom": "شعاب مرجانية مُستعادة",
     "texte": "تعود الحياة إلى شعاب مرجانية يحميها الصيادون.",
     "legende": "رسم لشعاب مرجانية مستعادة في منطقة تحميها العوامات"
+   },
+   "21": {
+    "nom": "تحلية شمسية للحي",
+    "texte": "محطة صغيرة في الحي تجعل مياه البحر صالحة للشرب بطاقة الشمس وحدها.",
+    "legende": "رسم: البحر ومحطة تحت ألواح شمسية وصنبور ماء صالح للشرب"
+   },
+   "22": {
+    "nom": "بيت بارد من الطين",
+    "texte": "جدران سميكة من الطين وظل وتيارات هواء تحافظ على برودة البيت دون مكيّف.",
+    "legende": "رسم: بيت من الطين وبرج رياح وهواء بارد يدور"
+   },
+   "23": {
+    "nom": "مكتبة كل اللغات",
+    "texte": "لكل لغة، حتى القليلة الكتابة، كتبها وقواميسها وأصواتها المسجلة، متاحة للجميع مجانًا.",
+    "legende": "رسم: رف كتب وسماعة وموجات صوت"
    }
   }
  },

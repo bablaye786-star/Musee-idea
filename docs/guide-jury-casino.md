@@ -4,7 +4,7 @@
 
 **Mécanique** : chaque nouvelle fiche visitée donne un jeton de visite. On mise un jeton : la roue tourne, la bille tourne en sens inverse puis tombe dans la case d'une salle, et une fiche pas encore vue s'ouvre en vitrine. Aucun argent réel, aucun gain matériel.
 
-**Valeur** : la roue pousse à explorer tout le musée au lieu de s'arrêter à l'accueil. Les jetons récompensent la visite elle-même. Les chances affichées rendent la recommandation lisible.
+**Valeur** : la roue (cinq cases, une par salle) pousse à explorer tout le musée au lieu de s'arrêter à l'accueil. Les jetons récompensent la visite elle-même. Les chances affichées rendent la recommandation lisible.
 
 **Rôle de l'IA** : une recommandation par contenu, calculée sur l'appareil (algorithme classique : mots communs entre fiches, même salle ; pas de modèle génératif, pas d'API). Plus une salle ressemble aux fiches aimées (« J'aime »), plus elle prend de place sur la roue. Après le tirage, « Pourquoi elle ? » explique le choix (fiche aimée la plus proche, mots partagés, même salle). Le même calcul alimente « Choisi pour vous » sur l'accueil et « Le guide vous conseille aussi » sous chaque fiche.
 
@@ -17,7 +17,7 @@
 6. Sons produits par le navigateur : jeton misé, cliquetis de la bille qui ralentit, trois notes au résultat (bouton « Son » pour couper).
 7. **Mode aléatoire** : « Coup de dés » dans le menu ouvre une fiche au hasard.
 8. **Page 404 thématisée** : « Mauvaise pioche », une carte retournée, et « Tirer une autre carte ».
-9. **Jackpot** : quand les 20 fiches ont été vues, « Jackpot ! La collection est complète ».
+9. **Jackpot** : quand les 23 fiches ont été vues, « Jackpot ! La collection est complète ».
 10. **Easter egg** : le code Konami (↑ ↑ ↓ ↓ ← → ← → B A) offre 3 jetons « de la maison », une seule fois.
 11. **Easter egg** : taper « jackpot », « all in » ou « roulette » au guide.
 

@@ -2,7 +2,7 @@
 
 Musée numérique des réussites de l'Humanité entre 2006 et 2046. Équipe IDEA (FST, Université de Nouakchott), Nuit de l'Info 2026.
 
-Quatre salles, vingt fiches (des repères réels et des inventions imaginées, toujours signalées comme telles), une visite guidée en huit étapes, une frise, des expositions permanentes, une exposition éphémère qui change chaque jour, deux collections insolites, une roulette des salles et un guide qui répond hors ligne. Interface en français, anglais et arabe.
+Cinq salles, vingt-trois fiches (des repères réels et des inventions imaginées, toujours signalées comme telles), dont une salle « Souvenirs de 2046 » qui rassemble tous les objets du futur, une visite guidée en neuf étapes, une frise, des expositions permanentes, une exposition éphémère qui change chaque jour, deux collections insolites, une roulette des salles et un guide qui répond hors ligne. Interface en français, anglais et arabe.
 
 - Site en ligne : (lien à ajouter après le déploiement)
 - Défi CGI « All in sur l'expérience utilisateur » : la roulette, voir `docs/guide-jury-casino.md`
@@ -33,9 +33,10 @@ Autres commandes :
 ## Ce que demande le sujet, et où le trouver
 
 - Salles thématiques et expositions permanentes : accueil et page « Expositions ».
-- Visite guidée : bouton « Commencer la visite » (8 étapes).
+- Visite guidée : bouton « Commencer la visite » (9 étapes, la dernière en 2046).
+- Objets du futur : salle 5 « Souvenirs de 2046 » (13 objets imaginés, de 2029 à 2046, dans l'ordre des dates).
 - Exposition éphémère : page « Expositions », elle change chaque jour à minuit (heure de Nouakchott) et ses images pâlissent au fil des heures.
-- Collections insolites : « Qui l'a rendu possible ? » (savants, inventeurs, collectifs, équipes, hasards) et « Pas encore inventés ».
+- Collections insolites : « Qui l'a rendu possible ? » (savants, inventeurs, collectifs, équipes, hasards) et « Du plus petit au plus grand » (d'une molécule aux océans).
 - Souvenirs qui s'effacent : frise (fiches non vues en gris) et exposition éphémère.
 - Accessible à tous : clavier, taille du texte, trois langues dont l'arabe, hors ligne, lecture vocale.
 

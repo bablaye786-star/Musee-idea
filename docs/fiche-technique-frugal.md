@@ -10,7 +10,7 @@ Le guide aide le visiteur du musée national à chercher une information, compre
 ## Architecture
 
 - Site statique React + Vite + Tailwind. Aucun serveur, aucune clé d'API, aucun appel réseau pour répondre.
-- Données : `musee.json` (4 salles, 20 fiches) et `traductions.json` (anglais, arabe), incluses dans le code.
+- Données : `musee.json` (5 salles, 23 fiches) et `traductions.json` (anglais, arabe), incluses dans le code.
 - Guide : `src/features/assistant/moteur.js`, environ 110 lignes, sans dépendance.
 - Hors ligne : un service worker, écrit au build par `hors-ligne.js`, met en cache tout le site (code, données, images, icônes) dès la première visite. Manifest : le site s'installe comme une application.
 
@@ -21,7 +21,7 @@ Le guide aide le visiteur du musée national à chercher une information, compre
 3. **Recherche BM25** dans un index par langue. Racines simples : accents retirés en français ; pluriels en anglais ; voyelles courtes, article « ال » et quelques suffixes retirés en arabe.
 4. **Sources** : chaque réponse renvoie vers ses fiches (titre, année, lien interne). Le guide montre le texte des fiches et ne rédige rien lui-même.
 
-Pourquoi pas un modèle : avec 20 fiches, une recherche par mots répond en moins d'une milliseconde. Un petit modèle sémantique ajouterait plusieurs dizaines de Mo à télécharger, impossible sur une connexion faible, pour un gain faible sur ce volume.
+Pourquoi pas un modèle : avec 23 fiches, une recherche par mots répond en moins d'une milliseconde. Un petit modèle sémantique ajouterait plusieurs dizaines de Mo à télécharger, impossible sur une connexion faible, pour un gain faible sur ce volume.
 
 ## Réponses incertaines et données personnelles
 

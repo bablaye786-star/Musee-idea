@@ -110,6 +110,24 @@
     "17",
     "18"
    ]
+  },
+  {
+   "id": "2046",
+   "titre": {
+    "fr": "Dernières nouvelles de 2046",
+    "en": "Latest news from 2046",
+    "ar": "آخر أخبار 2046"
+   },
+   "texte": {
+    "fr": "De l'eau, de la fraîcheur et des langues : ce que nous avons vu juste avant de revenir.",
+    "en": "Water, coolness and languages: what we saw just before coming back.",
+    "ar": "ماء وبرودة ولغات: ما رأيناه قبل عودتنا مباشرة."
+   },
+   "objets": [
+    "21",
+    "22",
+    "23"
+   ]
   }
  ],
  "familles": [
@@ -146,7 +164,8 @@
     "04",
     "09",
     "10",
-    "14"
+    "14",
+    "21"
    ]
   },
   {
@@ -166,7 +185,9 @@
     "11",
     "12",
     "19",
-    "20"
+    "20",
+    "22",
+    "23"
    ]
   },
   {
@@ -207,5 +228,91 @@
    },
    "objets": []
   }
- ]
+ ],
+ "echelle": {
+  "titre": {
+   "fr": "Du plus petit au plus grand",
+   "en": "From the smallest to the largest",
+   "ar": "من الأصغر إلى الأكبر"
+  },
+  "texte": {
+   "fr": "Une molécule, un flacon, une carte… jusqu'aux océans : les réussites n'ont pas de taille.",
+   "en": "A molecule, a vial, a card… up to the oceans: achievements come in every size.",
+   "ar": "جزيء، قارورة، بطاقة… حتى المحيطات: الإنجازات بكل الأحجام."
+  },
+  "objets": [
+   {
+    "id": "08",
+    "taille": {
+     "fr": "Une molécule",
+     "en": "A molecule",
+     "ar": "جزيء"
+    }
+   },
+   {
+    "id": "06",
+    "taille": {
+     "fr": "Un flacon",
+     "en": "A vial",
+     "ar": "قارورة"
+    }
+   },
+   {
+    "id": "11",
+    "taille": {
+     "fr": "La taille d'une carte bancaire",
+     "en": "The size of a bank card",
+     "ar": "بحجم بطاقة مصرفية"
+    }
+   },
+   {
+    "id": "09",
+    "taille": {
+     "fr": "Un téléphone simple",
+     "en": "A basic phone",
+     "ar": "هاتف بسيط"
+    }
+   },
+   {
+    "id": "10",
+    "taille": {
+     "fr": "Une mallette",
+     "en": "A small case",
+     "ar": "حقيبة صغيرة"
+    }
+   },
+   {
+    "id": "13",
+    "taille": {
+     "fr": "Un miroir de 6,5 m",
+     "en": "A 6.5 m mirror",
+     "ar": "مرآة بقطر 6.5 م"
+    }
+   },
+   {
+    "id": "12",
+    "taille": {
+     "fr": "Deux bras de 4 km",
+     "en": "Two 4 km arms",
+     "ar": "ذراعان طول كل منهما 4 كم"
+    }
+   },
+   {
+    "id": "16",
+    "taille": {
+     "fr": "Une bande de près de 8 000 km",
+     "en": "A belt nearly 8,000 km long",
+     "ar": "حزام طوله نحو 8000 كم"
+    }
+   },
+   {
+    "id": "18",
+    "taille": {
+     "fr": "Les océans hors des eaux nationales",
+     "en": "The oceans beyond national waters",
+     "ar": "المحيطات خارج المياه الوطنية"
+    }
+   }
+  ]
+ }
 }

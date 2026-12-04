@@ -15,6 +15,10 @@
   {
    "id": "terre",
    "nom": "Terre, mer et climat"
+  },
+  {
+   "id": "futur",
+   "nom": "Souvenirs de 2046"
   }
  ],
  "objets": [
@@ -305,6 +309,51 @@
    "image": {
     "src": "/images/20.svg",
     "legende": "Illustration d'un récif restauré dans une zone protégée par des bouées",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
+  },
+  {
+   "id": "21",
+   "salle": "futur",
+   "nom": "Désalinisation solaire de quartier",
+   "annee": 2045,
+   "futur": true,
+   "texte": "Une petite station de quartier rend l'eau de mer potable avec la seule énergie du soleil.",
+   "image": {
+    "src": "/images/21.svg",
+    "legende": "Illustration : la mer, une station sous des panneaux solaires et un robinet d'eau potable",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
+  },
+  {
+   "id": "22",
+   "salle": "futur",
+   "nom": "Maison fraîche en terre crue",
+   "annee": 2045,
+   "futur": true,
+   "texte": "Des murs épais en terre, de l'ombre et des courants d'air gardent la maison fraîche sans climatiseur.",
+   "image": {
+    "src": "/images/22.svg",
+    "legende": "Illustration : maison en terre, tour à vent et air frais qui circule",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
+  },
+  {
+   "id": "23",
+   "salle": "futur",
+   "nom": "Bibliothèque de toutes les langues",
+   "annee": 2046,
+   "futur": true,
+   "texte": "Chaque langue, même peu écrite, a ses livres, ses dictionnaires et ses voix enregistrées, libres pour tous.",
+   "image": {
+    "src": "/images/23.svg",
+    "legende": "Illustration : étagère de livres, casque et ondes de voix",
     "licence": "MIT, équipe IDEA",
     "page": "https://github.com/bablaye786-star/Musee-idea",
     "illustration": true

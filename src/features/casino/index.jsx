@@ -5,7 +5,7 @@ import { chances, tirer, raison } from "./conseil.js";
 import { t, fiche, nomSalle, langueActuelle } from "../../i18n.js";
 import { son, useSon } from "./sons.js";
 
-const COULEURS = ["#9c4221", "#1f3a5f", "#26241f", "#5c6b3a"];
+const COULEURS = ["#9c4221", "#1f3a5f", "#26241f", "#5c6b3a", "#9a6a1f"];
 const DUREE = 4200;
 
 // La roue est un dessin vectoriel (SVG) : nette sur tout écran, 4K compris, et légère.

@@ -54,7 +54,7 @@ function enTexte(r) {
     case "fiches": return `${r.incertain ? t("Réponse incertaine.") + " " : ""}${r.resultats.map(({ objet: o }) => `${fiche(o).nom}, ${o.annee}. ${fiche(o).texte}`).join(" ")}`;
     case "annee": return `${nbFiches(r.objets.length)} : ${r.objets.map((o) => `${fiche(o).nom}, ${o.annee}`).join(" ; ")}.`;
     case "salle": return `${t("Salle {n}", { n: numSalle(r.salle) })}, ${nomSalle(r.salle.id)} : ${noms(r.objets)}.`;
-    case "visite": return r.salle ? `${t("Visite de la salle {n}, {nom}, dans l'ordre des dates :", { n: numSalle(r.salle), nom: nomSalle(r.salle.id) })} ${noms(r.objets)}.` : t("La visite guidée passe par les quatre salles en huit étapes. Vous pouvez aussi choisir une salle.");
+    case "visite": return r.salle ? `${t("Visite de la salle {n}, {nom}, dans l'ordre des dates :", { n: numSalle(r.salle), nom: nomSalle(r.salle.id) })} ${noms(r.objets)}.` : t("La visite guidée passe par les cinq salles en neuf étapes. Vous pouvez aussi choisir une salle.");
     case "inconnu": return t("Je ne sais pas. Aucune fiche du musée ne répond à cette question, et je n'invente pas de réponse.");
     case "jackpot": return t("Jackpot ! Ici, on ne mise que des jetons de visite. Allez voir la roulette des salles.");
     default: return t("Posez une question sur les objets, les salles ou les années du musée.");
@@ -64,7 +64,7 @@ function enTexte(r) {
 function Reponse({ r }) {
   if (r.type === "aide") return (
     <div>
-      <p>{t("Je suis le guide du musée. Je cherche dans les vingt fiches et je cite toujours la fiche source. Je comprends le français, l'anglais et l'arabe. Vous pouvez me demander :")}</p>
+      <p>{t("Je suis le guide du musée. Je cherche dans toutes les fiches et je cite toujours la fiche source. Je comprends le français, l'anglais et l'arabe. Vous pouvez me demander :")}</p>
       <ul className="mt-2 list-disc ps-6">
         <li>{t("un sujet : « eau », « vaccin », « télescope » ;")}</li>
         <li>{t("une année : « 2015 », « avant 2020 », « après 2030 » ;")}</li>
@@ -107,7 +107,7 @@ function Reponse({ r }) {
     </div>
   ) : (
     <div>
-      <p>{t("La visite guidée passe par les quatre salles en huit étapes. Vous pouvez aussi choisir une salle.")}</p>
+      <p>{t("La visite guidée passe par les cinq salles en neuf étapes. Vous pouvez aussi choisir une salle.")}</p>
       <a href="#/visite/1" className="bouton mt-3">{t("Commencer la visite guidée")}</a>
       <LiensSalles liste={salles} />
     </div>

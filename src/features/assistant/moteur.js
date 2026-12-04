@@ -4,10 +4,13 @@
 import { salles, objets } from "../../data/musee.json";
 import trad from "../../data/traductions.json";
 import { racines, jetons } from "../../texte.js";
+import { objetsDe } from "../../salles.js";
 
 const STATUT = { fr: ["futur invention imaginee", "reel"], en: ["future invention imagined", "real"], ar: ["مستقبل اختراع متخيل", "حقيقي"] };
 const champ = (o, l) => (l === "fr" ? o : trad[l].objets[o.id]);
 const salleEn = (id, l) => (l === "fr" ? salles.find((s) => s.id === id).nom : trad[l].salles[id]);
+// Autres mots pour trouver la salle 2046.
+const ALIAS = { futur: { fr: "futur avenir", en: "future", ar: "المستقبل" } };
 
 // Un index par langue, construit à la première question dans cette langue.
 const index = {};
@@ -18,7 +21,7 @@ function indexDe(l) {
     return { o, mots: racines(`${f.nom} ${f.nom} ${f.texte} ${salleEn(o.salle, l)} ${o.annee} ${STATUT[l][o.futur ? 0 : 1]}`, l) };
   });
   const moyenne = docs.reduce((n, d) => n + d.mots.length, 0) / docs.length;
-  const motsSalle = salles.map((s) => ({ s, mots: new Set(racines(salleEn(s.id, l), l)) }));
+  const motsSalle = salles.map((s) => ({ s, mots: new Set(racines(`${salleEn(s.id, l)} ${ALIAS[s.id]?.[l] ?? ""}`, l)) }));
   return (index[l] = { docs, moyenne, motsSalle });
 }
 
@@ -84,6 +87,11 @@ export function repondre(question) {
 
   if (m.includes("jackpot") || /\ball[ -]in\b/i.test(question) || (m.length <= 2 && m.some((x) => JACKPOT.has(x)))) return { type: "jackpot", langue: l };
 
+  const salle = salleCitee(question, l);
+  if (m.some((x) => VISITE.has(x))) {
+    const liste = salle ? [...objetsDe(salle.id)].sort((x, y) => x.annee - y.annee) : [];
+    return { type: "visite", langue: l, salle, objets: liste };
+  }
   const annee = m.find((x) => /^20[0-4]\d$/.test(x));
   if (annee) {
     const a = Number(annee);
@@ -92,13 +100,8 @@ export function repondre(question) {
     if (liste.length) return { type: "annee", langue: l, annee: a, sens: avant ? "avant" : apres ? "apres" : "en", objets: liste };
   }
 
-  const salle = salleCitee(question, l);
-  if (m.some((x) => VISITE.has(x))) {
-    const liste = salle ? objets.filter((o) => o.salle === salle.id).sort((x, y) => x.annee - y.annee) : [];
-    return { type: "visite", langue: l, salle, objets: liste };
-  }
   if (salle && m.some((x) => ORIENTATION.has(x))) {
-    return { type: "salle", langue: l, salle, objets: objets.filter((o) => o.salle === salle.id) };
+    return { type: "salle", langue: l, salle, objets: objetsDe(salle.id) };
   }
 
   const resultats = chercher(question, l);

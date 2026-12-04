@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img">
+<title>Désalinisation solaire de quartier : la mer, une petite station sous des panneaux solaires et un robinet d'eau potable</title>
+<g fill="none" stroke="#1B1A17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 330 H600"/>
+<path d="M300 380 L330 330 M320 380 L350 330 M340 380 L370 330 M360 380 L390 330 M380 380 L410 330 M400 380 L430 330 M420 380 L450 330 M440 380 L470 330 M460 380 L490 330 M480 380 L510 330 M500 380 L530 330 M520 380 L550 330 M540 380 L570 330 M560 380 L590 330" stroke-width="1.5"/>
+<path d="M20 300 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0" stroke="#1F3A5F"/>
+<path d="M20 322 q20 -12 40 0 t40 0 t40 0 t40 0 t40 0" stroke="#1F3A5F"/>
+<path d="M200 312 H300 V280"/>
+<rect x="300" y="230" width="140" height="100"/>
+<path d="M320 230 V210 M420 230 V210"/>
+<path d="M290 210 L310 160 H450 L430 210 Z"/>
+<path d="M300 185 H440 M337 160 L327 210 M373 160 L363 210 M410 160 L400 210" stroke-width="1.5"/>
+<path d="M440 270 H500 V250 H520"/>
+<path d="M520 245 V262"/>
+<path d="M505 300 H545 L540 330 H510 Z"/>
+<circle cx="510" cy="80" r="28" stroke="#9C4221"/>
+<path d="M510 30 V40 M510 120 V130 M460 80 H470 M550 80 H560 M475 45 L482 52 M538 108 L545 115 M545 45 L538 52 M482 108 L475 115" stroke="#9C4221"/>
+<path d="M480 150 L440 180" stroke="#9C4221" stroke-dasharray="6 6"/>
+</g>
+<g fill="#1F3A5F"><path d="M520 272 q-4 8 0 10 q4 -2 0 -10z"/><path d="M520 286 q-4 8 0 10 q4 -2 0 -10z"/></g>
+</svg>

@@ -4,7 +4,7 @@ Filmer l'écran d'un téléphone (ou Chromium en 390 px). Voix calme, phrases co
 
 | Temps | Image | Texte dit |
 |---|---|---|
-| 0:00 – 0:20 | Accueil du musée | Nous sommes l'équipe IDEA, de la FST de Nouakchott. Notre musée présente vingt réussites de l'Humanité, de 2006 à 2046. Beaucoup de visiteurs ont une connexion faible ou coupée, et ne lisent pas tous le français. |
+| 0:00 – 0:20 | Accueil du musée | Nous sommes l'équipe IDEA, de la FST de Nouakchott. Notre musée présente vingt-trois réussites de l'Humanité, de 2006 à 2046, dont une salle entière d'objets rapportés de 2046. Beaucoup de visiteurs ont une connexion faible ou coupée, et ne lisent pas tous le français. |
 | 0:20 – 0:45 | Guide, poser « Un vaccin contre le paludisme » | Le guide répond aux questions sur le musée. Il cherche dans les fiches et cite toujours sa source. |
 | 0:45 – 1:00 | Poser « recette du couscous » | S'il ne sait pas, il le dit, et propose des salles. Il n'invente rien. |
 | 1:00 – 1:20 | Choisir العربية, poser « لقاح الملاريا » | Le musée et le guide parlent aussi anglais et arabe, de droite à gauche. |

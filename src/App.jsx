@@ -9,11 +9,12 @@ import { chances, raison, voisins } from "./features/casino/conseil.js";
 import Assistant from "./features/assistant";
 import Expositions from "./pages/Expositions.jsx";
 import Mesures from "./pages/Mesures.jsx";
+import { objetsDe, SALLE_FUTUR } from "./salles.js";
 
-// Deux objets par salle : un repère réel et une invention.
-const parcours = ["01", "04", "07", "09", "13", "15", "16", "20"];
-// Objets mis en vitrine sur l'accueil : réels et imaginés, des quatre salles.
-const enVitrine = ["01", "04", "06", "09", "12", "14", "18", "20"];
+// Deux objets par salle (un repère réel, une invention), puis la salle 2046 pour finir.
+const parcours = ["01", "04", "07", "09", "13", "15", "16", "20", "23"];
+// Objets mis en vitrine sur l'accueil : réels et imaginés, de toutes les salles.
+const enVitrine = ["01", "04", "06", "09", "12", "14", "18", "20", "21", "23"];
 // Mots partagés : affichés seulement en français, la langue où ils ont été calculés.
 const mots = (liste) => (langueActuelle() === "fr" && liste.length ? ` : ${liste.join(", ")}` : "");
 
@@ -71,7 +72,7 @@ function Accueil() {
           <div>
             <p className="font-titre italic text-papier/80">{t("Nouakchott · Catalogue des réussites · 2006 à 2046")}</p>
             <h1 className="titre mt-3 text-papier">{t("Les réussites de l'Humanité, de 2006 à 2046")}</h1>
-            <p className="mt-4 text-papier/90">{t("Vous revenez de 2046 et vos souvenirs s'effacent déjà. Quatre salles, vingt objets : certains ont existé, d'autres sont imaginés.")}</p>
+            <p className="mt-4 text-papier/90">{t("Vous revenez de 2046 et vos souvenirs s'effacent déjà. Cinq salles, vingt-trois objets : certains ont existé, d'autres sont imaginés.")}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#/visite/1" className="bouton">{t("Commencer la visite")}</a>
               <a href="#/roue" className="bouton-clair">{t("Tenter la roulette")}</a>
@@ -101,10 +102,10 @@ function Accueil() {
       <h2 className="mt-14 font-titre text-3xl">{t("Plan du musée")}</h2>
       <ul className="mt-4 grid grid-cols-2 gap-1 bg-encre p-1">
         {salles.map((s, i) => {
-          const liste = objets.filter((o) => o.salle === s.id);
+          const liste = objetsDe(s.id);
           const n = liste.filter((o) => vus.includes(o.id)).length;
           return (
-            <li key={s.id} className="bg-papier">
+            <li key={s.id} className={s.id === SALLE_FUTUR ? "salle-futur col-span-2" : "bg-papier"}>
               <a href={`#/salle/${s.id}`} className="salle flex h-full min-h-40 flex-col justify-between gap-4 p-4">
                 <span className="font-mono text-sm">{t("Salle {n}", { n: i + 1 })}</span>
                 <span className="font-titre text-2xl leading-tight">{nomSalle(s.id)}</span>
@@ -297,7 +298,7 @@ export default function App() {
   const objet = trouver(type === "visite" ? parcours[id - 1] : id);
   let page = <Perdu />;
   if (!type) page = <Accueil />;
-  else if (type === "salle" && salle) page = <Liste planche={t("Salle {n}", { n: numSalle(id) })} titre={nomSalle(id)} liste={objets.filter((o) => o.salle === id)} />;
+  else if (type === "salle" && salle) page = <Liste planche={t("Salle {n}", { n: numSalle(id) })} titre={nomSalle(id)} texte={id === SALLE_FUTUR ? t("Tous les objets imaginés, de 2029 à 2046 : ils n'existent pas encore en 2026. À vous de les construire.") : null} liste={objetsDe(id)} />;
   else if (type === "frise") page = <Liste titre={t("La frise, 2006 à 2046")} texte={t("Les souvenirs non visités s'effacent. Ouvrez une fiche pour lui rendre ses couleurs.")} liste={[...objets].sort((a, b) => a.annee - b.annee)} />;
   else if ((type === "objet" || type === "visite") && objet) page = <Objet key={objet.id} objet={objet} etape={type === "visite" ? Number(id) : 0} />;
   else if (type === "expos") page = <Expositions />;

@@ -110,6 +110,12 @@ main:focus { outline: none; }
 
   .salle { transition: background .25s, color .25s; }
   .salle:hover { background: var(--color-nuit); color: var(--color-papier); }
+  .salle-futur { background: var(--color-encre); }
+  .salle-futur .salle { color: var(--color-papier); }
+  .salle-futur .salle:hover { background: var(--color-nuit); }
+  .salle-futur .jauge { background: rgb(244 239 230 / .2); }
+  .echelle { height: 4px; background: rgb(27 26 23 / .12); }
+  .echelle > span { display: block; height: 100%; background: var(--color-nuit); }
   .jauge { display: block; height: 4px; background: rgb(27 26 23 / .15); }
   .jauge > span { display: block; height: 100%; background: var(--color-terre); transition: width .8s ease; }
   .ligne { transition: color .2s, transform .2s; }
