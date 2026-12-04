@@ -13,7 +13,7 @@ Mécanique et valeur : la bille s'arrête sur une salle et ouvre une fiche pas e
 
 Rôle de l'IA : une recommandation calculée sur l'appareil, par un algorithme classique (mots communs entre fiches, même salle), sans modèle génératif ni API. Plus une salle ressemble aux fiches aimées, plus elle prend de place sur la roue ; les chances sont affichées, et « Pourquoi elle ? » explique chaque tirage. Le même calcul choisit les cartes distribuées et explique « Pourquoi cette carte ? ».
 
-Références casino : roulette en SVG inclinée en 3D, jetons, « Miser 1 jeton », cotes affichées (« Vos chances »), « Salle des jeux », sons (jeton, bille, résultat), mode aléatoire « Coup de dés », page 404 « Mauvaise pioche » en carte retournée, « Jackpot » à la collection complète, code Konami (3 jetons offerts par la maison), easter egg « jackpot » dans le guide, jeu de cartes (donne de trois cartes, tapis vert, pari, score, « Nouvelle donne »).
+Références casino : roulette en SVG inclinée en 3D, jetons, « Miser 1 jeton », cotes affichées (« Vos chances »), « Salle des jeux », sons (jeton, bille, résultat), mode aléatoire « Coup de dés », page 404 « Mauvaise pioche » en carte retournée, « Jackpot » à la collection complète, code Konami (3 jetons offerts par la maison), easter egg « jackpot » dans le guide, jeu de cartes (donne de trois cartes, tapis vert, pari, score, « Nouvelle donne »), ticket d'entrée à couper (numéro, code-barres, tampon, premier jeton offert par la maison).
 
 Lancement : site en ligne : (lien) ; code : https://github.com/bablaye786-star/Musee-idea (README, section « Lancer le projet »). Le guide détaillé est dans docs/guide-jury-casino.md.
 

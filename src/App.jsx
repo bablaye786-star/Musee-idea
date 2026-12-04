@@ -5,7 +5,7 @@ import { useEnLigne, useTaille, useTheme, TAILLES } from "./reglages.js";
 import { t, tr, fiche, nomSalle, useLangue, choisirLangue, LANGUES, langueActuelle } from "./i18n.js";
 import { Etiquette, Vitrine, Rangee, trouver, numSalle, statut, studio } from "./composants.jsx";
 import Roue from "./features/casino";
-import { chances, raison, voisins } from "./features/casino/conseil.js";
+import { voisins } from "./features/casino/conseil.js";
 import Assistant from "./features/assistant";
 import Expositions from "./pages/Expositions.jsx";
 import Mesures from "./pages/Mesures.jsx";
