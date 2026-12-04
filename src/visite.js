@@ -23,3 +23,9 @@ export function miser() {
   changer({ jetons: etat.jetons - 1 });
   return true;
 }
+// Jetons offerts une seule fois (code secret). Renvoie false si déjà utilisé.
+export function cadeau(n) {
+  if (etat.cadeau) return false;
+  changer({ jetons: etat.jetons + n, cadeau: true });
+  return true;
+}

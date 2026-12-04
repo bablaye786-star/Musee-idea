@@ -1,0 +1,211 @@
+{
+ "ephemeres": [
+  {
+   "id": "soleil",
+   "titre": {
+    "fr": "Le soleil au travail",
+    "en": "The sun at work",
+    "ar": "الشمس في العمل"
+   },
+   "texte": {
+    "fr": "Une centrale, un avion et un village : trois façons de tirer parti du soleil.",
+    "en": "A power plant, an aircraft and a village: three ways to put the sun to work.",
+    "ar": "محطة وطائرة وقرية: ثلاث طرق للاستفادة من الشمس."
+   },
+   "objets": [
+    "01",
+    "02",
+    "05"
+   ]
+  },
+  {
+   "id": "soigner",
+   "titre": {
+    "fr": "Soigner plus loin",
+    "en": "Care that reaches further",
+    "ar": "علاج يصل أبعد"
+   },
+   "texte": {
+    "fr": "Des vaccins, une thérapie génique et deux outils imaginés pour soigner là où les médecins manquent.",
+    "en": "Vaccines, a gene therapy and two imagined tools to care for people where doctors are scarce.",
+    "ar": "لقاحات وعلاج جيني وأداتان متخيَّلتان للعلاج حيث يقلّ الأطباء."
+   },
+   "objets": [
+    "06",
+    "07",
+    "08",
+    "09",
+    "10"
+   ]
+  },
+  {
+   "id": "apprendre",
+   "titre": {
+    "fr": "Apprendre sans attendre le réseau",
+    "en": "Learning without waiting for the network",
+    "ar": "التعلّم دون انتظار الشبكة"
+   },
+   "texte": {
+    "fr": "Un ordinateur bon marché, un traducteur et une école hors ligne.",
+    "en": "A low-cost computer, a translator and an offline school.",
+    "ar": "حاسوب رخيص ومترجم ومدرسة بلا إنترنت."
+   },
+   "objets": [
+    "11",
+    "14",
+    "15"
+   ]
+  },
+  {
+   "id": "univers",
+   "titre": {
+    "fr": "Regarder plus loin",
+    "en": "Looking further",
+    "ar": "النظر أبعد"
+   },
+   "texte": {
+    "fr": "Des ondes venues de l'espace, un télescope et une étoile miniature en laboratoire.",
+    "en": "Waves from space, a telescope and a miniature star in a laboratory.",
+    "ar": "موجات من الفضاء وتلسكوب ونجم صغير في المختبر."
+   },
+   "objets": [
+    "12",
+    "13",
+    "03"
+   ]
+  },
+  {
+   "id": "reparer",
+   "titre": {
+    "fr": "Réparer la Terre",
+    "en": "Repairing the Earth",
+    "ar": "إصلاح الأرض"
+   },
+   "texte": {
+    "fr": "Des arbres, un récif et de l'eau tirée de la brume.",
+    "en": "Trees, a reef and water drawn from the mist.",
+    "ar": "أشجار وشعاب مرجانية وماء من الضباب."
+   },
+   "objets": [
+    "16",
+    "19",
+    "20",
+    "04"
+   ]
+  },
+  {
+   "id": "signer",
+   "titre": {
+    "fr": "Ce que l'on a signé ensemble",
+    "en": "What we signed together",
+    "ar": "ما وقّعناه معًا"
+   },
+   "texte": {
+    "fr": "Trois engagements pris par de nombreux pays.",
+    "en": "Three commitments made by many countries together.",
+    "ar": "ثلاثة التزامات قطعتها دول عديدة معًا."
+   },
+   "objets": [
+    "16",
+    "17",
+    "18"
+   ]
+  }
+ ],
+ "familles": [
+  {
+   "id": "savants",
+   "titre": {
+    "fr": "Savants un peu fous",
+    "en": "Slightly mad scientists",
+    "ar": "علماء جريئون"
+   },
+   "texte": {
+    "fr": "Ils ont cru à une idée que peu de gens prenaient au sérieux.",
+    "en": "They believed in an idea few people took seriously.",
+    "ar": "آمنوا بفكرة لم يأخذها كثيرون على محمل الجد."
+   },
+   "objets": [
+    "02",
+    "06"
+   ]
+  },
+  {
+   "id": "inventeurs",
+   "titre": {
+    "fr": "Inventeurs de concours",
+    "en": "Contest inventors",
+    "ar": "مخترعو المسابقات"
+   },
+   "texte": {
+    "fr": "Un objet simple, pensé pour un problème précis, comme au concours Lépine.",
+    "en": "A simple object designed for one precise problem, as at the Lépine contest.",
+    "ar": "شيء بسيط صُمّم لمشكلة محددة، كما في مسابقة ليبين."
+   },
+   "objets": [
+    "04",
+    "09",
+    "10",
+    "14"
+   ]
+  },
+  {
+   "id": "collectifs",
+   "titre": {
+    "fr": "Collectifs passionnés",
+    "en": "Passionate collectives",
+    "ar": "مجموعات شغوفة"
+   },
+   "texte": {
+    "fr": "Des communautés qui partagent leur savoir et leur travail.",
+    "en": "Communities that share their knowledge and their work.",
+    "ar": "مجتمعات تتقاسم معرفتها وعملها."
+   },
+   "objets": [
+    "05",
+    "11",
+    "12",
+    "19",
+    "20"
+   ]
+  },
+  {
+   "id": "equipes",
+   "titre": {
+    "fr": "Équipes engagées",
+    "en": "Committed teams",
+    "ar": "فرق ملتزمة"
+   },
+   "texte": {
+    "fr": "Des États, des agences et des laboratoires qui ont tenu des années.",
+    "en": "Countries, agencies and laboratories that kept going for years.",
+    "ar": "دول ووكالات ومختبرات ثابرت سنوات."
+   },
+   "objets": [
+    "01",
+    "03",
+    "07",
+    "08",
+    "13",
+    "15",
+    "16",
+    "17",
+    "18"
+   ]
+  },
+  {
+   "id": "hasard",
+   "titre": {
+    "fr": "Hasards heureux",
+    "en": "Happy accidents",
+    "ar": "صدف سعيدة"
+   },
+   "texte": {
+    "fr": "Aucune fiche ici pour l'instant : le hasard ne prévient pas.",
+    "en": "No item here yet: chance gives no warning.",
+    "ar": "لا توجد بطاقة هنا بعد: الصدفة لا تُنذر."
+   },
+   "objets": []
+  }
+ ]
+}

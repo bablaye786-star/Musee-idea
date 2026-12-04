@@ -2,6 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { salles } from "../../data/musee.json";
 import { useVisite, miser } from "../../visite.js";
 import { chances, tirer, raison } from "./conseil.js";
+import { t, fiche, nomSalle, langueActuelle } from "../../i18n.js";
+import { son, useSon } from "./sons.js";
 
 const COULEURS = ["#9c4221", "#1f3a5f", "#26241f", "#5c6b3a"];
 const DUREE = 4200;
@@ -75,7 +77,7 @@ function Jetons({ n }) {
       <div aria-hidden="true" className="flex h-12 flex-col-reverse justify-start">
         {Array.from({ length: Math.min(n, 8) }, (_, i) => <span key={i} className="jeton" style={{ marginTop: i ? "-0.95rem" : 0 }} />)}
       </div>
-      <p className="font-mono text-lg" role="status">Jetons : {n}</p>
+      <p className="font-mono text-lg" role="status">{t("Jetons : {n}", { n })}</p>
     </div>
   );
 }
@@ -100,6 +102,7 @@ export default function Roue() {
 
   function lancer() {
     if (!miser()) return;
+    son("jeton");
     const objet = tirer(liste);
     const i = salles.findIndex((s) => s.id === objet.salle);
     // Point au hasard dans le secteur gagnant, pour que la bille ne tombe pas toujours au milieu.
@@ -112,21 +115,23 @@ export default function Roue() {
     setPosee(false);
     setAngle((a) => a - (a % 360) + (immobile ? 0 : 1800) + 360 - cible);
     setBille((b) => b - (b % 360) - (immobile ? 0 : 2160));
-    const t = immobile ? 0 : DUREE;
+    const fin = immobile ? 0 : DUREE;
+    if (!immobile) son("bille", DUREE - 700);
     attente.current = [
-      setTimeout(() => setPosee(true), immobile ? 0 : t - 900),
-      setTimeout(() => { setGagne({ objet, pourquoi: raison(objet, visite.aimes) }); setTourne(false); }, t),
+      setTimeout(() => setPosee(true), immobile ? 0 : fin - 900),
+      setTimeout(() => { setGagne({ objet, pourquoi: raison(objet, visite.aimes) }); setTourne(false); son("gain"); }, fin),
     ];
   }
 
   const salleGagnee = gagne && salles.find((s) => s.id === gagne.objet.salle);
+  const [sonActif, basculerSon] = useSon();
 
   return (
     <>
-      <p className="planche">Salle des jeux · Mise en jetons de visite</p>
-      <h1 className="titre mt-2">La roulette des salles</h1>
+      <p className="planche">{t("Salle des jeux · Mise en jetons de visite")}</p>
+      <h1 className="titre mt-2">{t("La roulette des salles")}</h1>
       <p className="mt-3 max-w-xl">
-        Chaque nouvelle fiche visitée donne un jeton. Misez un jeton : la bille choisit une salle et vous ouvre une fiche pas encore vue. Aucun argent, rien à gagner d'autre qu'une découverte.
+        {t("Chaque nouvelle fiche visitée donne un jeton. Misez un jeton : la bille choisit une salle et vous ouvre une fiche pas encore vue. Aucun argent, rien à gagner d'autre qu'une découverte.")}
       </p>
 
       <div className="mt-6 grid items-start gap-8 md:grid-cols-[1fr_16rem]">
@@ -144,22 +149,23 @@ export default function Roue() {
           </div>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <button type="button" onClick={lancer} disabled={tourne || visite.jetons < 1} className="bouton disabled:opacity-50">
-              {tourne ? "La bille tourne" : "Miser 1 jeton"}
+              {tourne ? t("La bille tourne") : t("Miser 1 jeton")}
             </button>
-            <button type="button" onClick={() => setPlat(!plat)} aria-pressed={plat} className="bouton-trait">Vue à plat</button>
+            <button type="button" onClick={() => setPlat(!plat)} aria-pressed={plat} className="bouton-trait">{t("Vue à plat")}</button>
+            <button type="button" onClick={basculerSon} aria-pressed={sonActif} className="bouton-trait">{t("Son")}</button>
           </div>
-          {visite.jetons < 1 && !tourne && <a href="#/visite/1" className="lien mt-3 py-2">Visitez des fiches pour gagner des jetons</a>}
+          {visite.jetons < 1 && !tourne && <a href="#/visite/1" className="lien mt-3 py-2">{t("Visitez des fiches pour gagner des jetons")}</a>}
         </div>
 
         <aside>
           <Jetons n={visite.jetons} />
-          <h2 className="mt-6 font-titre text-2xl">Vos chances</h2>
-          <p className="text-sm">Calculées sur votre appareil. Aimez des fiches : les salles qui leur ressemblent prennent plus de place sur la roue.</p>
+          <h2 className="mt-6 font-titre text-2xl">{t("Vos chances")}</h2>
+          <p className="text-sm">{t("Calculées sur votre appareil. Aimez des fiches : les salles qui leur ressemblent prennent plus de place sur la roue.")}</p>
           <ul className="mt-3">
             {salles.map((s, i) => (
               <li key={s.id} className="flex items-center gap-3 border-b border-encre/20 py-2">
                 <span aria-hidden="true" className="grid h-6 w-6 place-items-center font-mono text-sm text-papier" style={{ background: COULEURS[i] }}>{i + 1}</span>
-                <span className="flex-1 text-sm">{s.nom}</span>
+                <span className="flex-1 text-sm">{nomSalle(s.id)}</span>
                 <span className="font-mono">{Math.round(parSalle[i] * 100)} %</span>
               </li>
             ))}
@@ -174,17 +180,17 @@ export default function Roue() {
               ? <span className={`studio ${gagne.objet.image.illustration ? "studio-gris" : "studio-noir"} block`}><img src={gagne.objet.image.src} alt="" className="aspect-[4/3] w-full object-cover" /></span>
               : <span aria-hidden="true" className="aspect-[4/3] w-full border border-dashed border-encre/50" />}
             <div>
-              <p className="font-mono text-sm">Salle {salles.indexOf(salleGagnee) + 1} · {salleGagnee.nom}</p>
-              <h2 className="font-titre text-3xl leading-tight">{gagne.objet.nom}</h2>
-              <p className="mt-1">La bille s'arrête sur la salle {salles.indexOf(salleGagnee) + 1}. Elle vous propose cette fiche, pas encore vue.</p>
+              <p className="font-mono text-sm">{t("Salle {n}", { n: salles.indexOf(salleGagnee) + 1 })} · {nomSalle(salleGagnee.id)}</p>
+              <h2 className="font-titre text-3xl leading-tight">{fiche(gagne.objet).nom}</h2>
+              <p className="mt-1">{t("La bille s'arrête sur la salle {n}. Elle vous propose cette fiche, pas encore vue.", { n: salles.indexOf(salleGagnee) + 1 })}</p>
               {gagne.pourquoi && (
-                <p className="mt-2 border-l-4 border-nuit pl-3 text-sm">
-                  <strong>Pourquoi elle ?</strong> Vous avez aimé « {gagne.pourquoi.fiche.nom} »
-                  {gagne.pourquoi.mots.length ? <>, qui parle aussi de {gagne.pourquoi.mots.map((m) => `« ${m} »`).join(", ")}</> : null}
-                  {gagne.pourquoi.memeSalle ? ", dans la même salle" : ""}.
+                <p className="mt-2 border-s-4 border-nuit ps-3 text-sm">
+                  <strong>{t("Pourquoi elle ?")}</strong> {t("Vous avez aimé « {nom} »", { nom: fiche(gagne.pourquoi.fiche).nom })}
+                  {gagne.pourquoi.mots.length && langueActuelle() === "fr" ? <>, qui parle aussi de {gagne.pourquoi.mots.map((m) => `« ${m} »`).join(", ")}</> : null}
+                  {gagne.pourquoi.memeSalle ? t(", dans la même salle") : ""}.
                 </p>
               )}
-              <a ref={resultat} className="bouton mt-4" href={`#/objet/${gagne.objet.id}`}>Ouvrir la fiche n° {gagne.objet.id}</a>
+              <a ref={resultat} className="bouton mt-4" href={`#/objet/${gagne.objet.id}`}>{t("Ouvrir la fiche n° {id}", { id: gagne.objet.id })}</a>
             </div>
           </section>
         )}
