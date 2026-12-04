@@ -1,10 +1,8 @@
 // Expositions : salles permanentes, exposition éphémère du jour, collections insolites.
 import { useEffect, useState } from "react";
-import { salles } from "../data/musee.json";
 import { ephemeres, familles, echelle } from "../data/expositions.json";
-import { t, tr, fiche, nomSalle } from "../i18n.js";
+import { t, tr, fiche } from "../i18n.js";
 import { Vitrine, Rangee, Etiquette, trouver } from "../composants.jsx";
-import { SALLE_FUTUR } from "../salles.js";
 
 const JOUR = 86400000;
 // Nouakchott est à UTC+0 : l'exposition change chaque jour à minuit, heure de Nouakchott.
@@ -51,18 +49,9 @@ export default function Expositions() {
       <p className="planche">{t("Permanentes · Éphémères · Insolites")}</p>
       <h1 className="titre mt-2">{t("Les expositions")}</h1>
 
-      <section className="mt-8" aria-labelledby="permanentes">
-        <h2 id="permanentes" className="font-titre text-3xl">{t("Expositions permanentes")}</h2>
-        <ul className="mt-4 grid grid-cols-2 gap-2">
-          {salles.map((s, i) => (
-            <li key={s.id} className={`overflow-hidden rounded-2xl border border-encre/20 ${s.id === SALLE_FUTUR ? "salle-futur col-span-2" : "bg-socle"}`}>
-              <a href={`#/salle/${s.id}`} className="salle flex h-full min-h-32 flex-col justify-between gap-3 p-4">
-                <span className="font-mono text-sm">{t("Salle {n}", { n: i + 1 })}</span>
-                <span className="font-titre text-2xl leading-tight">{nomSalle(s.id)}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+      <section className="mt-6" aria-labelledby="permanentes">
+        <h2 id="permanentes" className="font-titre text-2xl">{t("Expositions permanentes")}</h2>
+        <p className="mt-1">{t("Les cinq salles permanentes sont sur le plan du musée.")} <a href="#/" className="lien">{t("Ouvrir le plan")}</a></p>
       </section>
 
       <Ephemere />

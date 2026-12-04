@@ -33,4 +33,4 @@ Les objets imaginés n'existent pas : on montre leur ancêtre réel d'aujourd'hu
 
 ## Reste à décider
 - 07 Vaccin contre le paludisme : l'enfant est reconnaissable (décision du leader).
-- Auteurs des autres photos (01 à 03, 06 à 08, 12, 13) : lire chaque page Commons et remplir `auteur`.
+- Auteurs des photos sous licence CC BY ou CC BY-SA sans auteur : 01, 02, 03, 06, 08 (`npm test` les liste). Lire chaque page Commons et remplir `auteur`. Pour 02, la page indique un envoi par Milko Vuille (à confirmer comme auteur). 07 est CC0, 12 et 13 sont du domaine public.

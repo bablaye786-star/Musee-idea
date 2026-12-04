@@ -5,7 +5,7 @@ Dépôt : https://github.com/bablaye786-star/Musee-idea · Site : (lien à ajout
 
 ## Cas d'usage
 
-Le guide aide le visiteur du musée national à chercher une information, comprendre une fiche, s'orienter dans les salles et construire une visite, en français, en anglais ou en arabe, même sans connexion. Il est dans le menu « Guide ». Le même calcul propose aussi des fiches sur l'accueil (« Choisi pour vous »), sous chaque fiche (« Le guide vous conseille aussi ») et dans la roulette.
+Le guide aide le visiteur du musée national à chercher une information, comprendre une fiche, s'orienter dans les salles et construire une visite, en français, en anglais ou en arabe, même sans connexion. Il est dans le menu « Guide ». Nour, la guide qui accueille le visiteur sur l'accueil, pose les mêmes questions au même moteur. Le même calcul de recommandation choisit les cartes du jeu « Vrai ou imaginé ? », les fiches proposées sous chaque fiche (« Le guide vous conseille aussi ») et les chances de la roulette.
 
 ## Architecture
 
@@ -19,7 +19,7 @@ Le guide aide le visiteur du musée national à chercher une information, compre
 1. **Langue** : arabe si la question contient des lettres arabes, sinon français ou anglais selon les mots reconnus.
 2. **Règles** : une année (« 2015 », « avant 2020 », « قبل ٢٠١٠ »), une salle, une demande de visite, une demande d'aide.
 3. **Recherche BM25** dans un index par langue. Racines simples : accents retirés en français ; pluriels en anglais ; voyelles courtes, article « ال » et quelques suffixes retirés en arabe.
-4. **Sources** : chaque réponse renvoie vers ses fiches (titre, année, lien interne). Le guide montre le texte des fiches et ne rédige rien lui-même.
+4. **Sources** : chaque réponse renvoie vers ses fiches (titre, année, lien interne). Le guide montre le texte des fiches et ne rédige rien lui-même. Chaque repère réel porte en plus un lien « Pour vérifier » vers une source publique (Wikipédia, OMS, ONU).
 
 Pourquoi pas un modèle : avec 23 fiches, une recherche par mots répond en moins d'une milliseconde. Un petit modèle sémantique ajouterait plusieurs dizaines de Mo à télécharger, impossible sur une connexion faible, pour un gain faible sur ce volume.
 
@@ -43,6 +43,8 @@ Banc de test de l'équipe (Chromium 158, écran 390 px, 2 cœurs, build de test 
 | Cache complet (1re visite) | 1 005 Ko, 24 fichiers | |
 
 À compléter avec le vrai build (`npm run build` puis `npm run mesures`) et un vrai téléphone : (à remplir).
+
+**Tests** : `npm test` lance 12 tests sans navigateur ni réseau (données, sources des repères réels, traductions de chaque texte, guide en trois langues, questions hors sujet, recommandation). Ils tournent aussi sur GitHub à chaque envoi (`.github/workflows/ci.yml`).
 
 ## Accessibilité et inclusion
 

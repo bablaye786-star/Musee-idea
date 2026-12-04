@@ -29,3 +29,7 @@ export function cadeau(n) {
   changer({ jetons: etat.jetons + n, cadeau: true });
   return true;
 }
+// Jetons gagnés (jeu de cartes : bonne réponse).
+export function gagner(n) {
+  changer({ jetons: etat.jetons + n });
+}

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { salles, objets } from "./data/musee.json";
 import { useVisite, voir, aimer, cadeau } from "./visite.js";
-import { useEnLigne, useTaille, TAILLES } from "./reglages.js";
+import { useEnLigne, useTaille, useTheme, TAILLES } from "./reglages.js";
 import { t, tr, fiche, nomSalle, useLangue, choisirLangue, LANGUES, langueActuelle } from "./i18n.js";
 import { Etiquette, Vitrine, Rangee, trouver, numSalle, statut, studio } from "./composants.jsx";
 import Roue from "./features/casino";
@@ -9,6 +9,9 @@ import { chances, raison, voisins } from "./features/casino/conseil.js";
 import Assistant from "./features/assistant";
 import Expositions from "./pages/Expositions.jsx";
 import Mesures from "./pages/Mesures.jsx";
+import APropos from "./pages/APropos.jsx";
+import JeuCartes from "./features/casino/cartes.jsx";
+import Nour from "./features/assistant/accueil.jsx";
 import { objetsDe, SALLE_FUTUR } from "./salles.js";
 import Galerie from "./galerie.jsx";
 import Plan from "./plan.jsx";
@@ -16,8 +19,6 @@ import lieux from "./data/lieux.json";
 
 // Deux objets par salle (un repère réel, une invention), puis la salle 2046 pour finir.
 const parcours = ["01", "04", "07", "09", "13", "15", "16", "20", "23"];
-// Objets mis en vitrine sur l'accueil : réels et imaginés, de toutes les salles.
-const enVitrine = ["01", "04", "06", "09", "12", "14", "18", "20", "21", "23"];
 // Mots partagés : affichés seulement en français, la langue où ils ont été calculés.
 const mots = (liste) => (langueActuelle() === "fr" && liste.length ? ` : ${liste.join(", ")}` : "");
 
@@ -60,27 +61,6 @@ function Compteur() {
   return <span aria-hidden="true" className="compteur">{an}</span>;
 }
 
-function PourVous() {
-  const visite = useVisite();
-  const choix = chances(visite).slice(0, 3).map(({ objet }) => ({ objet, r: raison(objet, visite.aimes) }));
-  return (
-    <section className="mt-14" aria-labelledby="pour-vous">
-      <h2 id="pour-vous" className="font-titre text-3xl">{t("Choisi pour vous")}</h2>
-      <p className="mt-1 max-w-xl text-sm">
-        {visite.aimes.length
-          ? t("Le guide compare les mots des fiches que vous aimez avec les autres, sur votre appareil. Il explique chaque choix.")
-          : t("Aimez une fiche (bouton « J'aime ») : le guide choisira ensuite des fiches qui lui ressemblent, et dira pourquoi.")}
-      </p>
-      <Rangee grille label={t("Choisi pour vous")}>
-        {choix.map(({ objet, r }) => (
-          <li key={objet.id}>
-            <Vitrine o={objet} raisonTexte={r ? t("Comme « {nom} »", { nom: fiche(r.fiche).nom }) + (r.mots.length ? mots(r.mots) : t(", même salle")) : null} />
-          </li>
-        ))}
-      </Rangee>
-    </section>
-  );
-}
 
 function Accueil() {
   const { vus } = useVisite();
@@ -93,7 +73,7 @@ function Accueil() {
           <Compteur />
           <h1 className="hero-titre">{t("Les réussites de l'Humanité, de 2006 à 2046")}</h1>
           <p className="hero-intro">{t("Vous revenez de 2046 et vos souvenirs s'effacent déjà. Cinq salles, vingt-trois objets : certains ont existé, d'autres sont imaginés.")}</p>
-          <div className="mt-7 flex flex-wrap items-center gap-4">
+          <div className="hero-actions mt-7 flex flex-wrap items-center gap-4">
             <a href="#/visite/1" className="bouton-hero">{t("Explorer le musée")} <Fleche /></a>
             <a href="#/roue" className="lien-hero">{t("Tenter la roulette")}</a>
           </div>
@@ -106,15 +86,7 @@ function Accueil() {
       <p className="mt-1 text-sm">{t("Touchez une salle : la caméra descend jusqu'à elle.")}</p>
       <div className="mt-4"><Plan /></div>
 
-      <section className="mt-12" aria-labelledby="en-vitrine">
-        <div className="flex items-end justify-between gap-4">
-          <h2 id="en-vitrine" className="font-titre text-3xl">{t("En vitrine")}</h2>
-          <a href="#/expos" className="lien text-sm">{t("Toutes les expositions")}</a>
-        </div>
-      </section>
-      <div className="mt-4"><Galerie objets={enVitrine.map(trouver)} titre={t("En vitrine")} lieu={lieux.salles.savoir} /></div>
-
-      <PourVous />
+      <JeuCartes />
 
     </>
   );
@@ -189,6 +161,8 @@ function Objet({ objet, etape }) {
       )}
       {!image && <p className="mt-4">{etiquette}</p>}
       <p className="mt-6 max-w-xl text-lg">{f.texte}</p>
+      {objet.verifier && <p className="mt-2 text-sm">{t("Pour vérifier")} : <a href={objet.verifier.url} className="lien" rel="noopener">{objet.verifier.titre}</a></p>}
+      {objet.futur && <p className="mt-2 text-sm text-nuit">{t("Objet imaginé : il n'existe pas en 2026. Il est inventé par l'équipe à partir de progrès réels.")}</p>}
       <button type="button" onClick={() => aimer(objet.id)} aria-pressed={aime} className="bouton-trait mt-5">
         {aime ? t("Aimé, retirer") : t("J'aime")}
       </button>
@@ -267,6 +241,7 @@ function Reglages() {
   const enLigne = useEnLigne();
   const [n, setN] = useTaille();
   const langue = useLangue();
+  const [theme, basculerTheme] = useTheme();
   return (
     <div className="flex items-center gap-2">
       <span role="status" className="flex items-center gap-1.5 font-mono text-xs" title={enLigne ? t("En ligne") : t("Hors ligne")}>
@@ -279,6 +254,11 @@ function Reglages() {
       </select>
       <button type="button" onClick={() => setN((n + 1) % TAILLES.length)} className="touche px-2" aria-label={t("Taille du texte : {n} %, toucher pour changer", { n: TAILLES[n] })}>
         <span aria-hidden="true">A<span className="text-[0.75em]">a</span></span>
+      </button>
+      <button type="button" onClick={basculerTheme} className="touche grid place-items-center" aria-pressed={theme === "clair"} aria-label={t("Thème clair")}>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">{theme === "clair"
+          ? <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor" />
+          : <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></g>}</svg>
       </button>
     </div>
   );
@@ -316,7 +296,8 @@ function Onglets({ type }) {
 // « Plus » : tout le reste du musée, en grands boutons.
 function PagePlus() {
   const liens = [["#/expos", "Expositions", "Permanentes, éphémère du jour, collections insolites"], ["#/frise", "Frise", "Les objets de 2006 à 2046, dans l'ordre"],
-    ["#/hasard", "Coup de dés", "Une fiche au hasard"], ["#/mesures", "Mesures de frugalité", "Ce que le site consomme, mesuré en direct"]];
+    ["#/hasard", "Coup de dés", "Une fiche au hasard"], ["#/mesures", "Mesures de frugalité", "Ce que le site consomme, mesuré en direct"],
+    ["#/apropos", "À propos et crédits", "Méthode, sources, photos, données personnelles"]];
   return (
     <>
       <h1 className="titre">{t("Plus")}</h1>
@@ -363,6 +344,7 @@ export default function App() {
   else if (type === "mesures") page = <Mesures />;
   else if (type === "hasard") page = <Hasard />;
   else if (type === "plus") page = <PagePlus />;
+  else if (type === "apropos") page = <APropos />;
   return (
     <div className="mx-auto max-w-5xl px-4 pb-28 md:pb-10">
       <a href="#contenu" onClick={(e) => { e.preventDefault(); main.current?.focus(); }} className="evitement">{t("Aller au contenu")}</a>
@@ -372,10 +354,11 @@ export default function App() {
         <Reglages />
       </header>
       <p role="status" aria-live="polite" className={message ? "toast" : "sr-only"}>{message}</p>
+      <Nour />
       <main id="contenu" ref={main} tabIndex={-1} className="pt-8"><div key={`${type}/${id}/${langue}`} className="page">{page}</div></main>
       <footer className="mt-16 flex flex-wrap justify-between gap-3 border-t border-encre/40 pt-4 text-sm">
         <span>{t("Équipe IDEA · FST, Université de Nouakchott · Nuit de l'Info 2026")}</span>
-        <span className="flex gap-4"><a href="#/mesures" className="lien">{t("Mesures de frugalité")}</a><a href="https://github.com/bablaye786-star/Musee-idea" className="lien">{t("Code source")}</a></span>
+        <span className="flex gap-4"><a href="#/apropos" className="lien">{t("À propos et crédits")}</a><a href="#/mesures" className="lien">{t("Mesures de frugalité")}</a><a href="https://github.com/bablaye786-star/Musee-idea" className="lien">{t("Code source")}</a></span>
       </footer>
     </div>
   );

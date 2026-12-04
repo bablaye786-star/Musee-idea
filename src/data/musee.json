@@ -34,6 +34,10 @@
     "legende": "Tour de la centrale Noor III au soleil bas",
     "licence": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Ouarzazate_Power_Station_Noor_III_Solar_Tower.jpg"
+   },
+   "verifier": {
+    "titre": "Wikipédia : Ouarzazate Solar Power Station",
+    "url": "https://en.wikipedia.org/wiki/Ouarzazate_Solar_Power_Station"
    }
   },
   {
@@ -48,6 +52,10 @@
     "legende": "Solar Impulse 2 en essai à Payerne, 2014",
     "licence": "CC BY-SA 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Solar_Impulse_SI2_pilote_Bertrand_Piccard_Payerne_November_2014.jpg"
+   },
+   "verifier": {
+    "titre": "Wikipédia : Solar Impulse",
+    "url": "https://fr.wikipedia.org/wiki/Solar_Impulse"
    }
   },
   {
@@ -62,6 +70,10 @@
     "legende": "Intérieur de la chambre cible du NIF",
     "licence": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Worker_inside_the_target_chamber_of_the_National_Ignition_Facility.jpg"
+   },
+   "verifier": {
+    "titre": "Wikipédia : National Ignition Facility",
+    "url": "https://en.wikipedia.org/wiki/National_Ignition_Facility"
    }
   },
   {
@@ -106,6 +118,10 @@
     "legende": "Flacon de vaccin, image d'illustration",
     "licence": "CC BY 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:Solo-mrna-vaccine-5.jpg"
+   },
+   "verifier": {
+    "titre": "Wikipédia : Vaccin à ARN",
+    "url": "https://fr.wikipedia.org/wiki/Vaccin_%C3%A0_ARN"
    }
   },
   {
@@ -120,6 +136,10 @@
     "legende": "Vaccination d'un enfant (vaccin non précisé)",
     "licence": "CC0",
     "page": "https://commons.wikimedia.org/wiki/File:Vaccination_of_a_child.jpg"
+   },
+   "verifier": {
+    "titre": "OMS, 6 octobre 2021 : recommandation du vaccin antipaludique",
+    "url": "https://www.who.int/news/item/06-10-2021-who-recommends-groundbreaking-malaria-vaccine-for-children-at-risk"
    }
   },
   {
@@ -134,6 +154,10 @@
     "legende": "Modèle 3D de CRISPR-Cas9",
     "licence": "CC BY 4.0",
     "page": "https://commons.wikimedia.org/wiki/File:CRISPR_CAS9_technology.png"
+   },
+   "verifier": {
+    "titre": "Wikipédia : Exagamglogene autotemcel (Casgevy)",
+    "url": "https://en.wikipedia.org/wiki/Exagamglogene_autotemcel"
    }
   },
   {
@@ -186,6 +210,10 @@
     "auteur": "Tors",
     "licence": "CC BY-SA 3.0 DE",
     "page": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Model_B_Rev._2.jpg"
+   },
+   "verifier": {
+    "titre": "Wikipédia : Raspberry Pi",
+    "url": "https://fr.wikipedia.org/wiki/Raspberry_Pi"
    }
   },
   {
@@ -200,6 +228,10 @@
     "legende": "L'observatoire LIGO de Hanford vu du ciel",
     "licence": "Domaine public",
     "page": "https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg"
+   },
+   "verifier": {
+    "titre": "Wikipédia : GW150914",
+    "url": "https://fr.wikipedia.org/wiki/GW150914"
    }
   },
   {
@@ -214,6 +246,10 @@
     "legende": "Miroirs du télescope en essai",
     "licence": "Domaine public",
     "page": "https://commons.wikimedia.org/wiki/File:James_Webb_Space_Telescope_Mirror37.jpg"
+   },
+   "verifier": {
+    "titre": "Wikipédia : Télescope spatial James-Webb",
+    "url": "https://fr.wikipedia.org/wiki/T%C3%A9lescope_spatial_James-Webb"
    }
   },
   {
@@ -259,6 +295,10 @@
     "auteur": "McGahuey, USAID",
     "licence": "Domaine public",
     "page": "https://commons.wikimedia.org/wiki/File:Senegal_reforestation.jpg"
+   },
+   "verifier": {
+    "titre": "Wikipédia : Great Green Wall (Africa)",
+    "url": "https://en.wikipedia.org/wiki/Great_Green_Wall_(Africa)"
    }
   },
   {
@@ -274,6 +314,10 @@
     "licence": "MIT, équipe IDEA",
     "page": "https://github.com/bablaye786-star/Musee-idea",
     "illustration": true
+   },
+   "verifier": {
+    "titre": "CCNUCC : l'Accord de Paris",
+    "url": "https://unfccc.int/process-and-meetings/the-paris-agreement"
    }
   },
   {
@@ -289,6 +333,10 @@
     "auteur": "Terry McTigue, NOAA",
     "licence": "Domaine public",
     "page": "https://commons.wikimedia.org/wiki/File:Line3862_-_Flickr_-_NOAA_Photo_Library.jpg"
+   },
+   "verifier": {
+    "titre": "Wikipédia : High Seas Treaty",
+    "url": "https://en.wikipedia.org/wiki/High_Seas_Treaty"
    }
   },
   {
