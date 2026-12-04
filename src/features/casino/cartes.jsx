@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { chances, raison } from "./conseil.js";
 import { useVisite, gagner } from "../../visite.js";
-import { t, fiche, langueActuelle } from "../../i18n.js";
+import { t, fiche } from "../../i18n.js";
 import { son } from "./sons.js";
 
 // Tirage pondéré sans remise : les fiches proches de vos « J'aime » et pas encore vues sortent plus souvent.

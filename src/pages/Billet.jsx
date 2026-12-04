@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { t, useLangue, choisirLangue, LANGUES } from "../i18n.js";
 import { gagner } from "../visite.js";
 import lieux from "../data/lieux.json";
+import { Articles } from "./Reglement.jsx";
 
 const CLE = "musee2046-ticket";
 const COMPTEUR = "musee2046-tickets";
@@ -90,7 +91,11 @@ export default function Billet({ onEntrer }) {
       <button ref={bouton} type="button" onClick={couper} disabled={coupe} className="bouton billetterie-bouton">
         {coupe ? t("Ticket coupé. Bonne visite !") : t("Couper le ticket et entrer")}
       </button>
-      <p className="billetterie-aide">{t("Gratuit, sans inscription. Le ticket reste valable jusqu'à la fermeture de l'onglet.")}</p>
+      <p className="billetterie-aide">{t("Gratuit, sans inscription. Le ticket reste valable jusqu'à la fermeture de l'onglet.")} {t("En coupant ce ticket, vous acceptez le règlement intérieur.")}</p>
+      <details className="billetterie-reglement">
+        <summary>{t("Lire le règlement intérieur")}</summary>
+        <Articles className="mt-3" />
+      </details>
       <p className="sr-only" aria-live="polite">{coupe ? t("Ticket coupé. Bonne visite !") : ""}</p>
     </main>
   );

@@ -8,9 +8,9 @@
   --color-socle: #2a241d;
   --color-or: #e3c77d;
   --color-surface: #1f1a14;
-  --font-titre: "Newsreader", serif;
-  --font-sans: "IBM Plex Sans", sans-serif;
-  --font-mono: "IBM Plex Mono", monospace;
+  --font-titre: "Playfair Display", "Noto Sans Arabic", Georgia, serif;
+  --font-sans: "Source Sans 3", "Noto Sans Arabic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans Arabic", monospace;
 }
 body { background: var(--color-papier); color: var(--color-encre); transition: background .3s, color .3s; }
 :root { color-scheme: dark; --surface: var(--color-surface); --barre: rgb(20 17 14 / .93); --ligne-or: rgb(227 199 125 / .35); }
@@ -424,6 +424,18 @@ main:focus { outline: none; }
     .billet-coupe .billet-talon { animation-name: dechire-bas; }
     .billet-infos { grid-template-columns: repeat(2, auto); }
   }
+
+  /* Règlement intérieur : articles numérotés, comme sur une plaque à l'entrée. */
+  .reglement { display: grid; gap: .9rem; counter-reset: none; }
+  .reglement li { padding: .9rem 1rem; border-inline-start: 3px solid var(--color-or); background: color-mix(in srgb, var(--color-encre) 5%, transparent); border-radius: 0 .5rem .5rem 0; }
+  [dir="rtl"] .reglement li { border-radius: .5rem 0 0 .5rem; }
+  .reglement-num { display: block; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--color-or); }
+  [dir="rtl"] .reglement-num { letter-spacing: 0; }
+  .reglement-titre { display: block; font-family: var(--font-titre); font-size: 1.25rem; font-weight: 500; margin-top: .1rem; }
+  .reglement p { margin-top: .25rem; }
+  .billetterie-reglement { width: min(34rem, 100%); text-align: start; color: #f4efe6; --color-or: #e3c77d; --color-encre: #f4efe6; }
+  .billetterie-reglement summary { cursor: pointer; text-align: center; min-height: 2.75rem; display: flex; align-items: center; justify-content: center; text-decoration: underline; text-underline-offset: 4px; color: #ecd592; }
+  .billetterie-reglement .reglement li { background: rgb(20 17 14 / .75); }
 
   .evitement { position: absolute; inset-inline-start: -999px; top: .5rem; background: var(--color-encre); color: var(--color-papier); padding: .75rem 1rem; z-index: 10; }
   .evitement:focus { inset-inline-start: .5rem; }
