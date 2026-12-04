@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img">
+<title>Maison fraîche en terre crue : murs épais, tour à vent et air frais qui circule</title>
+<g fill="none" stroke="#1B1A17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M0 330 H600"/>
+<path d="M20 380 L50 330 M40 380 L70 330 M60 380 L90 330 M80 380 L110 330 M100 380 L130 330 M480 380 L510 330 M500 380 L530 330 M520 380 L550 330 M540 380 L570 330 M560 380 L590 330" stroke-width="1.5"/>
+<rect x="150" y="200" width="290" height="130"/>
+<rect x="162" y="212" width="266" height="118" stroke-width="1.2"/>
+<path d="M140 200 H450"/>
+<rect x="175" y="105" width="55" height="95"/>
+<path d="M175 105 L202 85 L230 105"/>
+<path d="M188 120 V150 M202 120 V150 M216 120 V150" stroke-width="1.5"/>
+<rect x="270" y="260" width="40" height="70"/>
+<rect x="360" y="235" width="50" height="40"/>
+<path d="M385 235 V275 M360 255 H410" stroke-width="1.5"/>
+<circle cx="520" cy="80" r="26" stroke="#9C4221"/>
+<path d="M520 34 V44 M520 116 V126 M474 80 H484 M556 80 H566" stroke="#9C4221"/>
+</g>
+<g fill="none" stroke="#1F3A5F" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M120 135 H168"/><path d="M158 127 L168 135 L158 143"/>
+<path d="M202 160 V235 Q202 250 220 250 H340"/><path d="M330 242 L340 250 L330 258"/>
+<path d="M415 255 H470"/><path d="M460 247 L470 255 L460 263"/>
+</g>
+<g font-family="IBM Plex Mono, monospace" font-size="15" fill="#1B1A17"><text x="180" y="300">27 °C</text><text x="470" y="160">45 °C</text></g>
+</svg>

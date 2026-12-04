@@ -15,6 +15,10 @@
   {
    "id": "terre",
    "nom": "Terre, mer et climat"
+  },
+  {
+   "id": "futur",
+   "nom": "Souvenirs de 2046"
   }
  ],
  "objets": [
@@ -67,7 +71,13 @@
    "annee": 2031,
    "futur": true,
    "texte": "Des filets recueillent l'eau de la brume venue de l'océan.",
-   "image": null
+   "image": {
+    "src": "/images/04.svg",
+    "legende": "Illustration d'un filet à brouillard : toile, gouttière et cuve",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   },
   {
    "id": "05",
@@ -76,7 +86,13 @@
    "annee": 2038,
    "futur": true,
    "texte": "Les maisons produisent et partagent leur électricité.",
-   "image": null
+   "image": {
+    "src": "/images/05.svg",
+    "legende": "Illustration d'un réseau solaire de village : trois maisons reliées à une batterie",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   },
   {
    "id": "06",
@@ -127,7 +143,13 @@
    "annee": 2029,
    "futur": true,
    "texte": "Chacun écoute son carnet de santé sur un téléphone simple, dans sa langue.",
-   "image": null
+   "image": {
+    "src": "/images/09.svg",
+    "legende": "Illustration d'un carnet de santé vocal sur un téléphone simple",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   },
   {
    "id": "10",
@@ -136,7 +158,20 @@
    "annee": 2035,
    "futur": true,
    "texte": "Une petite mallette permet des analyses loin des hôpitaux.",
-   "image": null
+   "image": {
+    "src": "/images/10.svg",
+    "legende": "Illustration d'un laboratoire de poche : mallette, tubes et petit écran",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   },
+   "ancetre": {
+    "src": "/images/10a.jpg",
+    "legende": "Test rapide du paludisme utilisé dans un centre de santé au Kenya : un diagnostic en 20 minutes, loin des grands hôpitaux",
+    "auteur": "USAID Kenya",
+    "licence": "Domaine public",
+    "page": "https://commons.wikimedia.org/wiki/File:Malaria_rapid_diagnostic_test_3.jpg"
+   }
   },
   {
    "id": "11",
@@ -147,9 +182,10 @@
    "texte": "Un petit ordinateur peu coûteux aide à apprendre la programmation et l'électronique.",
    "image": {
     "src": "/images/11.jpg",
-    "legende": "Raspberry Pi 4, modèle plus récent que celui de 2012",
-    "licence": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Side.jpg"
+    "legende": "Raspberry Pi modèle B, révision 2, sortie en 2012",
+    "auteur": "Tors",
+    "licence": "CC BY-SA 3.0 DE",
+    "page": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Model_B_Rev._2.jpg"
    }
   },
   {
@@ -187,7 +223,13 @@
    "annee": 2030,
    "futur": true,
    "texte": "Un boîtier traduit les conversations sans connexion.",
-   "image": null
+   "image": {
+    "src": "/images/14.svg",
+    "legende": "Illustration d'un traducteur hors connexion entre deux langues",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   },
   {
    "id": "15",
@@ -196,7 +238,13 @@
    "annee": 2033,
    "futur": true,
    "texte": "Un serveur solaire local apporte les cours aux élèves.",
-   "image": null
+   "image": {
+    "src": "/images/15.svg",
+    "legende": "Illustration d'une école sans réseau : serveur solaire et tablettes",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   },
   {
    "id": "16",
@@ -207,9 +255,10 @@
    "texte": "Des pays africains s'engagent à restaurer les terres à travers le Sahel.",
    "image": {
     "src": "/images/16.jpg",
-    "legende": "Le Sahara et le Sahel vus par satellite",
+    "legende": "Projet de reboisement au Sénégal, l'un des pays de la Grande Muraille verte",
+    "auteur": "McGahuey, USAID",
     "licence": "Domaine public",
-    "page": "https://commons.wikimedia.org/wiki/File:Sahara_satellite_hires.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:Senegal_reforestation.jpg"
    }
   },
   {
@@ -219,7 +268,13 @@
    "annee": 2015,
    "futur": false,
    "texte": "Les États conviennent de limiter le réchauffement bien en dessous de 2 °C.",
-   "image": null
+   "image": {
+    "src": "/images/17.svg",
+    "legende": "Illustration : un texte signé, la Terre et un thermomètre sous 2 °C",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   },
   {
    "id": "18",
@@ -230,9 +285,10 @@
    "texte": "Les États adoptent un traité pour protéger la vie marine hors des eaux nationales.",
    "image": {
     "src": "/images/18.jpg",
-    "legende": "Aires marines protégées en 2022 (avant le traité)",
-    "licence": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Global_Marine_Protected_Areas_as_of_Nov_2022.png"
+    "legende": "Mer agitée dans le golfe d'Alaska",
+    "auteur": "Terry McTigue, NOAA",
+    "licence": "Domaine public",
+    "page": "https://commons.wikimedia.org/wiki/File:Line3862_-_Flickr_-_NOAA_Photo_Library.jpg"
    }
   },
   {
@@ -242,7 +298,13 @@
    "annee": 2040,
    "futur": true,
    "texte": "Les habitants plantent, arrosent et suivent les arbres autour de leur ville.",
-   "image": null
+   "image": {
+    "src": "/images/19.svg",
+    "legende": "Illustration d'une ceinture d'arbres autour d'une ville, vue du dessus",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   },
   {
    "id": "20",
@@ -251,7 +313,65 @@
    "annee": 2044,
    "futur": true,
    "texte": "La vie revient sur un récif protégé par les pêcheurs.",
-   "image": null
+   "image": {
+    "src": "/images/20.svg",
+    "legende": "Illustration d'un récif restauré dans une zone protégée par des bouées",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
+  },
+  {
+   "id": "21",
+   "salle": "futur",
+   "nom": "Désalinisation solaire de quartier",
+   "annee": 2045,
+   "futur": true,
+   "texte": "Une petite station de quartier rend l'eau de mer potable avec la seule énergie du soleil.",
+   "image": {
+    "src": "/images/21.svg",
+    "legende": "Illustration : la mer, une station sous des panneaux solaires et un robinet d'eau potable",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
+  },
+  {
+   "id": "22",
+   "salle": "futur",
+   "nom": "Maison fraîche en terre crue",
+   "annee": 2045,
+   "futur": true,
+   "texte": "Des murs épais en terre, de l'ombre et des courants d'air gardent la maison fraîche sans climatiseur.",
+   "image": {
+    "src": "/images/22.svg",
+    "legende": "Illustration : maison en terre, tour à vent et air frais qui circule",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   },
+   "ancetre": {
+    "src": "/images/22a.jpg",
+    "legende": "Tour à vent (badgir) du complexe Ganjali Khan à Kerman, en Iran : un rafraîchissement sans électricité, connu depuis des siècles",
+    "auteur": "Bernard Gagnon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Windcatcher_at_Ganjali_Khan_Complex,_Kerman.jpg"
+   }
+  },
+  {
+   "id": "23",
+   "salle": "futur",
+   "nom": "Bibliothèque de toutes les langues",
+   "annee": 2046,
+   "futur": true,
+   "texte": "Chaque langue, même peu écrite, a ses livres, ses dictionnaires et ses voix enregistrées, libres pour tous.",
+   "image": {
+    "src": "/images/23.svg",
+    "legende": "Illustration : étagère de livres, casque et ondes de voix",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   }
  ]
 }

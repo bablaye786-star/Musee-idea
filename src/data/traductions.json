@@ -1,0 +1,263 @@
+{
+ "_note": "Traductions des fiches. Anglais et arabe : à relire par l'équipe. Hassaniya : à remplir seulement par des locuteurs, ne rien inventer.",
+ "en": {
+  "salles": {
+   "eau": "Water and energy",
+   "sante": "Health and care",
+   "savoir": "Knowledge and learning",
+   "terre": "Land, sea and climate",
+   "futur": "Memories of 2046"
+  },
+  "objets": {
+   "01": {
+    "nom": "Noor solar power plant",
+    "texte": "Near Ouarzazate, Morocco, mirrors concentrate the sun's heat to produce electricity.",
+    "legende": "Tower of the Noor III plant with the sun low"
+   },
+   "02": {
+    "nom": "Solar Impulse 2 round-the-world flight",
+    "texte": "A solar-powered aircraft completes a round-the-world trip in several stages.",
+    "legende": "Solar Impulse 2 during testing at Payerne, 2014"
+   },
+   "03": {
+    "nom": "Energy gain from fusion",
+    "texte": "At the NIF laboratory, a fusion reaction releases more energy than the lasers deliver to the target. The whole facility uses far more.",
+    "legende": "Inside the NIF target chamber"
+   },
+   "04": {
+    "nom": "Coastal fog net",
+    "texte": "Nets collect water from the mist coming in from the ocean.",
+    "legende": "Illustration of a fog net: mesh, gutter and tank"
+   },
+   "05": {
+    "nom": "Village solar grid",
+    "texte": "Homes produce and share their electricity.",
+    "legende": "Illustration of a village solar grid: three houses linked to a battery"
+   },
+   "06": {
+    "nom": "Messenger RNA vaccines",
+    "texte": "The first authorised mRNA vaccines protect against severe forms of Covid-19.",
+    "legende": "Vaccine vial, illustrative image"
+   },
+   "07": {
+    "nom": "Malaria vaccine",
+    "texte": "The World Health Organization recommends a first malaria vaccine for children.",
+    "legende": "Vaccination of a child (vaccine not specified)"
+   },
+   "08": {
+    "nom": "First approved CRISPR treatment",
+    "texte": "A treatment that edits genes is approved for blood disorders.",
+    "legende": "3D model of CRISPR-Cas9"
+   },
+   "09": {
+    "nom": "Voice health record",
+    "texte": "Everyone listens to their health record on a basic phone, in their own language.",
+    "legende": "Illustration of a voice health record on a basic phone"
+   },
+   "10": {
+    "nom": "Pocket laboratory",
+    "texte": "A small case makes medical tests possible far from hospitals.",
+    "legende": "Illustration of a pocket laboratory: case, tubes and small screen",
+    "ancetre": "Malaria rapid test used at a health centre in Kenya: a diagnosis in 20 minutes, far from large hospitals"
+   },
+   "11": {
+    "nom": "Raspberry Pi",
+    "texte": "A small, low-cost computer helps people learn programming and electronics.",
+    "legende": "Raspberry Pi Model B, revision 2, released in 2012"
+   },
+   "12": {
+    "nom": "Detection of gravitational waves",
+    "texte": "The LIGO instruments measure a distortion of spacetime for the first time.",
+    "legende": "The LIGO Hanford observatory seen from the air"
+   },
+   "13": {
+    "nom": "James Webb Space Telescope",
+    "texte": "Launched in 2021, it observes the Universe in infrared light.",
+    "legende": "The telescope's mirrors during testing"
+   },
+   "14": {
+    "nom": "Sahel languages translator",
+    "texte": "A small device translates conversations without a connection.",
+    "legende": "Illustration of an offline translator between two languages"
+   },
+   "15": {
+    "nom": "School without a network",
+    "texte": "A local solar-powered server brings lessons to pupils.",
+    "legende": "Illustration of a school without a network: solar server and tablets"
+   },
+   "16": {
+    "nom": "Great Green Wall",
+    "texte": "African countries commit to restoring land across the Sahel.",
+    "legende": "Reforestation project in Senegal, one of the Great Green Wall countries"
+   },
+   "17": {
+    "nom": "Paris Agreement",
+    "texte": "Countries agree to limit warming to well below 2 °C.",
+    "legende": "Illustration: a signed text, the Earth and a thermometer below 2 °C"
+   },
+   "18": {
+    "nom": "High Seas Treaty",
+    "texte": "Countries adopt a treaty to protect marine life beyond national waters.",
+    "legende": "Rough sea in the Gulf of Alaska"
+   },
+   "19": {
+    "nom": "Residents' tree belt",
+    "texte": "Residents plant, water and monitor the trees around their town.",
+    "legende": "Illustration of a tree belt around a town, seen from above"
+   },
+   "20": {
+    "nom": "Restored reef",
+    "texte": "Life returns to a reef protected by fishers.",
+    "legende": "Illustration of a restored reef in an area protected by buoys"
+   },
+   "21": {
+    "nom": "Neighbourhood solar desalination",
+    "texte": "A small neighbourhood station makes seawater drinkable using only the sun's energy.",
+    "legende": "Illustration: the sea, a station under solar panels and a drinking-water tap"
+   },
+   "22": {
+    "nom": "Cool house of raw earth",
+    "texte": "Thick earth walls, shade and airflow keep the house cool without air conditioning.",
+    "legende": "Illustration: earth house, wind tower and cool air flowing through",
+    "ancetre": "Wind catcher (badgir) of the Ganjali Khan complex in Kerman, Iran: cooling without electricity, known for centuries"
+   },
+   "23": {
+    "nom": "Library of every language",
+    "texte": "Every language, even rarely written ones, has its books, dictionaries and recorded voices, free for all.",
+    "legende": "Illustration: bookshelf, headphones and voice waves"
+   }
+  }
+ },
+ "ar": {
+  "salles": {
+   "eau": "الماء والطاقة",
+   "sante": "الصحة والرعاية",
+   "savoir": "المعرفة والتعلم",
+   "terre": "الأرض والبحر والمناخ",
+   "futur": "ذكريات 2046"
+  },
+  "objets": {
+   "01": {
+    "nom": "محطة نور للطاقة الشمسية",
+    "texte": "في المغرب، قرب ورزازات، تركّز المرايا حرارة الشمس لإنتاج الكهرباء.",
+    "legende": "برج محطة نور 3 والشمس منخفضة"
+   },
+   "02": {
+    "nom": "رحلة سولار إمبلس 2 حول العالم",
+    "texte": "طائرة تعمل بالطاقة الشمسية تُكمل رحلة حول العالم على عدة مراحل.",
+    "legende": "سولار إمبلس 2 أثناء التجارب في باييرن، 2014"
+   },
+   "03": {
+    "nom": "ربح الطاقة من الاندماج النووي",
+    "texte": "في مختبر NIF، يُطلق تفاعل اندماج طاقةً أكثر مما تُوصله أشعة الليزر إلى الهدف. لكن المنشأة كلها تستهلك أكثر من ذلك بكثير.",
+    "legende": "داخل حجرة الهدف في مختبر NIF"
+   },
+   "04": {
+    "nom": "شبكة الضباب الساحلية",
+    "texte": "شباك تجمع الماء من الضباب القادم من المحيط.",
+    "legende": "رسم لشبكة ضباب: نسيج ومزراب وخزان"
+   },
+   "05": {
+    "nom": "شبكة القرية الشمسية",
+    "texte": "تُنتج البيوت كهرباءها وتتقاسمها.",
+    "legende": "رسم لشبكة شمسية في قرية: ثلاثة بيوت متصلة ببطارية"
+   },
+   "06": {
+    "nom": "لقاحات الحمض النووي الريبي المرسال",
+    "texte": "أول لقاحات مرخّصة بالحمض النووي الريبي المرسال تحمي من الأشكال الخطيرة لكوفيد-19.",
+    "legende": "قارورة لقاح، صورة توضيحية"
+   },
+   "07": {
+    "nom": "لقاح الملاريا",
+    "texte": "توصي منظمة الصحة العالمية بأول لقاح ضد الملاريا للأطفال.",
+    "legende": "تطعيم طفل (اللقاح غير محدد)"
+   },
+   "08": {
+    "nom": "أول علاج بتقنية كريسبر",
+    "texte": "يُرخَّص علاج يعدّل الجينات لعلاج أمراض الدم.",
+    "legende": "نموذج ثلاثي الأبعاد لكريسبر-كاس9"
+   },
+   "09": {
+    "nom": "دفتر صحي صوتي",
+    "texte": "يستمع كل شخص إلى دفتره الصحي على هاتف بسيط، بلغته.",
+    "legende": "رسم لدفتر صحي صوتي على هاتف بسيط"
+   },
+   "10": {
+    "nom": "مختبر الجيب",
+    "texte": "حقيبة صغيرة تتيح إجراء التحاليل بعيدًا عن المستشفيات.",
+    "legende": "رسم لمختبر الجيب: حقيبة وأنابيب وشاشة صغيرة",
+    "ancetre": "اختبار سريع للملاريا في مركز صحي في كينيا: تشخيص في 20 دقيقة، بعيدًا عن المستشفيات الكبرى"
+   },
+   "11": {
+    "nom": "راسبيري باي",
+    "texte": "حاسوب صغير رخيص يساعد على تعلّم البرمجة والإلكترونيات.",
+    "legende": "راسبيري باي طراز B، المراجعة 2، صدر عام 2012"
+   },
+   "12": {
+    "nom": "رصد موجات الجاذبية",
+    "texte": "تقيس أجهزة LIGO لأول مرة تشوّهًا في الزمكان.",
+    "legende": "مرصد LIGO في هانفورد من الجو"
+   },
+   "13": {
+    "nom": "تلسكوب جيمس ويب",
+    "texte": "أُطلق عام 2021، ويرصد الكون بالأشعة تحت الحمراء.",
+    "legende": "مرايا التلسكوب أثناء الاختبار"
+   },
+   "14": {
+    "nom": "مترجم لغات الساحل",
+    "texte": "جهاز صغير يترجم المحادثات دون اتصال بالإنترنت.",
+    "legende": "رسم لمترجم يعمل دون اتصال بين لغتين"
+   },
+   "15": {
+    "nom": "مدرسة بلا شبكة",
+    "texte": "خادم محلي يعمل بالطاقة الشمسية يوصل الدروس إلى التلاميذ.",
+    "legende": "رسم لمدرسة بلا شبكة: خادم شمسي وأجهزة لوحية"
+   },
+   "16": {
+    "nom": "السور الأخضر العظيم",
+    "texte": "تلتزم دول أفريقية بإصلاح الأراضي عبر منطقة الساحل.",
+    "legende": "مشروع تشجير في السنغال، إحدى دول السور الأخضر العظيم"
+   },
+   "17": {
+    "nom": "اتفاق باريس",
+    "texte": "تتفق الدول على حصر الاحترار في أقل بكثير من درجتين مئويتين.",
+    "legende": "رسم: نص موقَّع والأرض وميزان حرارة تحت درجتين مئويتين"
+   },
+   "18": {
+    "nom": "معاهدة أعالي البحار",
+    "texte": "تعتمد الدول معاهدة لحماية الحياة البحرية خارج المياه الوطنية.",
+    "legende": "بحر هائج في خليج ألاسكا"
+   },
+   "19": {
+    "nom": "حزام أشجار السكان",
+    "texte": "يزرع السكان الأشجار حول مدينتهم ويسقونها ويتابعونها.",
+    "legende": "رسم لحزام أشجار حول مدينة، من الأعلى"
+   },
+   "20": {
+    "nom": "شعاب مرجانية مُستعادة",
+    "texte": "تعود الحياة إلى شعاب مرجانية يحميها الصيادون.",
+    "legende": "رسم لشعاب مرجانية مستعادة في منطقة تحميها العوامات"
+   },
+   "21": {
+    "nom": "تحلية شمسية للحي",
+    "texte": "محطة صغيرة في الحي تجعل مياه البحر صالحة للشرب بطاقة الشمس وحدها.",
+    "legende": "رسم: البحر ومحطة تحت ألواح شمسية وصنبور ماء صالح للشرب"
+   },
+   "22": {
+    "nom": "بيت بارد من الطين",
+    "texte": "جدران سميكة من الطين وظل وتيارات هواء تحافظ على برودة البيت دون مكيّف.",
+    "legende": "رسم: بيت من الطين وبرج رياح وهواء بارد يدور",
+    "ancetre": "برج رياح (بادگير) في مجمع گنجعلي خان في كرمان، إيران: تبريد دون كهرباء، معروف منذ قرون"
+   },
+   "23": {
+    "nom": "مكتبة كل اللغات",
+    "texte": "لكل لغة، حتى القليلة الكتابة، كتبها وقواميسها وأصواتها المسجلة، متاحة للجميع مجانًا.",
+    "legende": "رسم: رف كتب وسماعة وموجات صوت"
+   }
+  }
+ },
+ "hassaniya": {
+  "salles": {},
+  "objets": {}
+ }
+}
