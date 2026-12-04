@@ -21,6 +21,7 @@ export default function APropos() {
         <h2 className="font-titre text-2xl">{t("Réel ou imaginé : notre règle")}</h2>
         <p>{t("Chaque fiche porte une étiquette « réel » ou « imaginé ». Les repères réels (2007 à 2023) ont une source à vérifier sur leur fiche. Les objets imaginés (2029 à 2046) sont des inventions de l'équipe, inspirées de progrès réels ; quand c'est possible, leur fiche montre l'ancêtre réel d'aujourd'hui.")}</p>
         <p>{t("Aucune image du musée n'est générée par une intelligence artificielle : ce sont des photos sous licence libre ou des dessins de l'équipe.")}</p>
+        <p>{t("Les objets imaginés sont montrés en hologramme, au-dessus d'un socle : c'est une façon de dire qu'ils n'existent pas encore. L'hologramme est un dessin de l'équipe passé en lumière cyan ; Nour, la guide d'accueil, est dessinée de la même façon.")}</p>
       </section>
 
       <section className="mt-8 max-w-2xl space-y-3">

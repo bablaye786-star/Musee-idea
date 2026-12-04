@@ -1,6 +1,6 @@
 // Assistante d'accueil « Nour » : salue le visiteur, le reconnaît s'il revient, propose où aller
 // et répond avec le même moteur que le guide (règles + recherche BM25, sur l'appareil). Pas d'IA générative.
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { salles, objets } from "../../data/musee.json";
 import { objetsDe } from "../../salles.js";
 import { useVisite } from "../../visite.js";
@@ -14,6 +14,26 @@ const marquer = () => { try { sessionStorage.setItem(CLE, "vu"); } catch { /* st
 function salutation() {
   const h = new Date().getHours();
   return h >= 5 && h < 18 ? t("Bonjour") : t("Bonsoir");
+}
+
+// Nour apparaît en hologramme : une silhouette de points lumineux, dessinée par l'équipe (aucune photo, aucune image générée).
+function Hologramme({ className = "" }) {
+  const id = useId().replace(/:/g, "");
+  return (
+    <svg viewBox="0 0 60 80" className={`holo-figure ${className}`} aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id={`p${id}`} width="2.6" height="2.6" patternUnits="userSpaceOnUse"><circle cx="1.3" cy="1.3" r=".8" fill="#b4f7ff" /></pattern>
+        <linearGradient id={`f${id}`} x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor="#5ee7ff" stopOpacity=".45" /><stop offset="1" stopColor="#5ee7ff" stopOpacity="0" /></linearGradient>
+        <radialGradient id={`s${id}`}><stop offset="0" stopColor="#c8fbff" /><stop offset=".5" stopColor="#5ee7ff" stopOpacity=".7" /><stop offset="1" stopColor="#5ee7ff" stopOpacity="0" /></radialGradient>
+      </defs>
+      <polygon points="17,76 43,76 58,0 2,0" fill={`url(#f${id})`} />
+      <g className="holo-corps" stroke="#7eeeff" strokeWidth=".7" strokeOpacity=".85" fill={`url(#p${id})`}>
+        <circle cx="30" cy="19" r="9.5" />
+        <path d="M30 32 C19 32 12 38 10 49 L8 72 H52 L50 49 C48 38 41 32 30 32 Z" />
+      </g>
+      <ellipse cx="30" cy="75" rx="21" ry="3.6" fill={`url(#s${id})`} />
+    </svg>
+  );
 }
 
 // Réponse courte : la première fiche trouvée, ou « je ne sais pas » ; le détail reste dans la page Guide.
@@ -63,7 +83,7 @@ export default function Accueil() {
       {ouvert && (
         <section className="nour-panneau" role="dialog" aria-label={t("Nour, la guide d'accueil")} onKeyDown={(e) => { if (e.key === "Escape") setOuvert(false); }}>
           <div className="flex items-start gap-3">
-            <span aria-hidden="true" className="nour-avatar">N</span>
+            <span className="nour-scene"><Hologramme /></span>
             <p className="flex-1">{message}</p>
             <button type="button" onClick={() => setOuvert(false)} className="nour-fermer" aria-label={t("Fermer")}>×</button>
           </div>
@@ -83,7 +103,7 @@ export default function Accueil() {
         </section>
       )}
       <button type="button" className="nour-bouton" onClick={() => { setOuvert(!ouvert); setTimeout(() => champ.current?.focus(), 50); }} aria-expanded={ouvert} aria-label={t("Nour, la guide d'accueil")}>
-        <span aria-hidden="true" className="nour-avatar">N</span><span className="hidden sm:inline">{t("Nour")}</span>
+        <span className="nour-avatar"><Hologramme /></span><span className="hidden sm:inline">{t("Nour")}</span>
       </button>
     </div>
   );

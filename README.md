@@ -2,7 +2,7 @@
 
 Musée numérique des réussites de l'Humanité entre 2006 et 2046. Équipe IDEA (FST, Université de Nouakchott), Nuit de l'Info 2026.
 
-Cinq salles, vingt-trois fiches (des repères réels et des inventions imaginées, toujours signalées comme telles), dont une salle « Souvenirs de 2046 » qui rassemble tous les objets du futur, une visite guidée en neuf étapes, une frise, des expositions permanentes, une exposition éphémère qui change chaque jour, deux collections insolites, une roulette des salles, un jeu de cartes « Vrai ou imaginé ? », Nour (la guide qui accueille le visiteur) et un guide qui répond hors ligne. Interface en français, anglais et arabe, thème sombre ou clair.
+Cinq salles, vingt-trois fiches (des repères réels et des inventions imaginées, toujours signalées comme telles), dont une salle « Souvenirs de 2046 » qui rassemble tous les objets du futur, une visite guidée en neuf étapes, une frise, des expositions permanentes, une exposition éphémère qui change chaque jour, deux collections insolites, une roulette des salles, un jeu de cartes « Vrai ou imaginé ? », Nour (la guide qui accueille le visiteur, dessinée en hologramme) et un guide qui répond hors ligne. Interface en français, anglais et arabe, thème sombre ou clair.
 
 - Site en ligne : (lien à ajouter après le déploiement)
 - Défi CGI « All in sur l'expérience utilisateur » : la roulette et le jeu de cartes, voir `docs/guide-jury-casino.md`
@@ -46,7 +46,7 @@ Cinq entrées seulement, en bas de l'écran sur téléphone et en haut sur ordin
 - Collections insolites : « Qui l'a rendu possible ? » (savants, inventeurs, collectifs, équipes, hasards) et « Du plus petit au plus grand » (d'une molécule aux océans).
 - Souvenirs qui s'effacent : frise (fiches non vues en gris) et exposition éphémère.
 - Accessible à tous : clavier, taille du texte, thème clair ou sombre, trois langues dont l'arabe, hors ligne, lecture vocale.
-- Réel ou imaginé : chaque repère réel porte un lien « Pour vérifier » (Wikipédia, OMS, ONU) ; chaque objet imaginé le dit sur sa fiche. La page « À propos et crédits » explique la règle et liste l'auteur et la licence de chaque photo.
+- Réel ou imaginé : chaque repère réel porte un lien « Pour vérifier » (Wikipédia, OMS, ONU) ; chaque objet imaginé le dit sur sa fiche et apparaît en hologramme au-dessus de son socle (un dessin de l'équipe passé en lumière cyan, pas une image générée). La page « À propos et crédits » explique la règle et liste l'auteur et la licence de chaque photo.
 
 ## Tester hors connexion
 

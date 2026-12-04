@@ -32,6 +32,9 @@ main:focus { outline: none; }
 @keyframes pulse { 0%, 100% { scale: 1; } 50% { scale: 1.08; } }
 @keyframes flotte { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @keyframes balance { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+@keyframes scintille { 0%, 100% { opacity: 1; } 46% { opacity: 1; } 47% { opacity: .55; } 48% { opacity: .95; } 49% { opacity: .7; } 50% { opacity: 1; } }
+@keyframes balayage { from { transform: translateY(-110%); } to { transform: translateY(110%); } }
+@keyframes respire { 0%, 100% { opacity: .55; } 50% { opacity: .9; } }
 @keyframes lumiere { to { background-position: 240px 90px, -105px 270px, 460px 170px; } }
 .page { animation: entre .35s ease-out both; }
 .revele { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
@@ -230,7 +233,7 @@ main:focus { outline: none; }
   .galerie-arrivee .galerie-scene { animation: camera 1.3s cubic-bezier(.2, .7, .2, 1) backwards; }
 
   /* En-tête et barre d'onglets. */
-  .entete { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-inline: -1rem; padding: .6rem 1rem;
+  .entete { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .75rem; margin-inline: -1rem; padding: .6rem 1rem;
     background: var(--barre); border-bottom: 1px solid var(--ligne-or); }
   .onglets { position: fixed; inset-inline: 0; bottom: 0; z-index: 30; background: var(--barre); border-top: 1px solid var(--ligne-or); padding-bottom: env(safe-area-inset-bottom); }
   .onglets ul { display: grid; grid-template-columns: repeat(5, 1fr); max-width: 34rem; margin-inline: auto; }
@@ -285,6 +288,28 @@ main:focus { outline: none; }
     background-size: 260% 100%; animation: reflet 7s linear infinite; }
   .fond-vitrine { background: radial-gradient(ellipse at 50% 15%, #fbf7ef, #d8d0c1); padding: 10px; }
   .fond-vitrine img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; mix-blend-mode: multiply; }
+
+  /* Hologramme : le dessin de l'équipe passe en lumière cyan, avec trame, balayage et faisceau sortant du socle. */
+  .holo, .studio-holo { position: relative; overflow: hidden; isolation: isolate;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 100%, rgb(94 231 255 / .28), transparent 70%),
+      linear-gradient(rgb(94 231 255 / .07) 1px, transparent 1px) 0 0 / 100% 18px,
+      linear-gradient(90deg, rgb(94 231 255 / .07) 1px, transparent 1px) 0 0 / 18px 100%,
+      radial-gradient(ellipse at 50% 40%, #0c2230, #050b10 75%); }
+  .holo img, .studio-holo img { position: relative; z-index: 1; mix-blend-mode: screen;
+    filter: invert(1) sepia(1) saturate(6) hue-rotate(150deg) brightness(1.08) drop-shadow(0 0 5px rgb(94 231 255 / .85));
+    animation: flotte 5s ease-in-out infinite, scintille 6s steps(1) infinite; box-shadow: none; }
+  .holo::before, .studio-holo::before { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgb(94 231 255 / .09) 0 1px, transparent 1px 3px); }
+  .holo::after, .studio-holo::after { content: ""; position: absolute; z-index: 2; inset: 0; height: auto; border-radius: 0; pointer-events: none;
+    background: linear-gradient(transparent 40%, rgb(160 245 255 / .22) 50%, transparent 60%); animation: balayage 4.5s linear infinite; }
+  .studio-holo { border: 1px solid rgb(94 231 255 / .35); }
+  .studio-holo.studio-grand { padding-bottom: 3.4rem; }
+  /* Socle émetteur : lumière cyan qui monte du bas. */
+  .vitrine-socle.studio-holo { box-shadow: inset 0 -10px 18px -10px rgb(94 231 255 / .6); }
+  .studio-grand.studio-holo { box-shadow: inset 0 -26px 30px -22px rgb(94 231 255 / .75), 0 0 0 1px rgb(94 231 255 / .15); }
+  .vitrine-verre .fond-vitrine.holo { padding: 10px; }
+  .vitrine-verre:has(.holo) .cartel { border-top-color: #5ee7ff; box-shadow: 0 -6px 16px -4px rgb(94 231 255 / .7); }
   .vitrine-verre .cartel { margin: 12px -13px 0; padding: .6rem .8rem .7rem; background: linear-gradient(#2c241b, #16110c); border-top: 3px solid #6b583e; }
 
   .photo-salle { opacity: .9; }
@@ -322,8 +347,20 @@ main:focus { outline: none; }
   @media (min-width: 768px) { .nour { bottom: 1.5rem; } }
   .nour-bouton { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .3rem .9rem .3rem .3rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--color-or);
     box-shadow: 0 10px 24px -10px rgb(0 0 0 / .7); font-family: var(--font-titre); }
-  .nour-avatar { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; flex: none; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fbeab2, #c8962f 60%, #7a5418);
-    color: #1b140a; font-family: var(--font-titre); font-size: 1.25rem; font-weight: 600; }
+  .nour-avatar { display: grid; place-items: end center; width: 2.4rem; height: 2.4rem; flex: none; overflow: hidden; border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #0c2230, #050b10 75%); border: 1px solid rgb(94 231 255 / .6); box-shadow: 0 0 12px rgb(94 231 255 / .35); }
+  .nour-avatar .holo-figure { width: 2.1rem; height: 2.4rem; }
+  /* Petite salle de pierre éclairée par une ligne de lumière au sol, où Nour est projetée. */
+  .nour-scene { display: grid; place-items: end center; width: 4.2rem; height: 5.4rem; flex: none; overflow: hidden; border-radius: .7rem;
+    background:
+      linear-gradient(to top, rgb(255 196 120 / .9) 0 2px, transparent 2px),
+      radial-gradient(ellipse 90% 60% at 50% 100%, rgb(255 190 110 / .35), transparent 70%),
+      repeating-linear-gradient(0deg, transparent 0 17px, rgb(0 0 0 / .35) 17px 18px),
+      linear-gradient(160deg, #6b5134, #3a2a1b 60%, #241a11);
+    box-shadow: inset 0 0 0 1px rgb(255 220 170 / .2); }
+  .nour-scene .holo-figure { width: 3.6rem; height: 4.8rem; }
+  .holo-figure { display: block; filter: drop-shadow(0 0 3px rgb(94 231 255 / .9)); }
+  .holo-corps { animation: scintille 5s steps(1) infinite, respire 3.2s ease-in-out infinite; }
   .nour-panneau { width: min(23rem, calc(100vw - 2rem)); padding: 1rem; border-radius: 1.2rem; background: var(--surface); color: var(--color-encre); border: 1px solid var(--color-or);
     box-shadow: 0 24px 40px -16px rgb(0 0 0 / .75); animation: monte .35s ease-out both; }
   .nour-fermer { width: 2.5rem; height: 2.5rem; flex: none; border-radius: 50%; font-size: 1.4rem; line-height: 1; }

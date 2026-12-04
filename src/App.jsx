@@ -146,7 +146,7 @@ function Objet({ objet, etape }) {
       <h1 className="titre mt-2">{f.nom}</h1>
       {image && (
         <figure className="mt-6">
-          <div className={`${studio(image)} studio-grand entree-objet`}>
+          <div className={`${studio(image, objet.futur)} studio-grand entree-objet`}>
             <img src={image.src} alt={f.legende} className="max-h-[26rem] w-auto max-w-full object-contain" onError={(e) => { e.currentTarget.closest("figure").hidden = true; }} />
           </div>
           <figcaption className="mt-3 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
@@ -243,7 +243,7 @@ function Reglages() {
   const langue = useLangue();
   const [theme, basculerTheme] = useTheme();
   return (
-    <div className="flex items-center gap-2">
+    <div className="ms-auto flex flex-wrap items-center justify-end gap-2">
       <span role="status" className="flex items-center gap-1.5 font-mono text-xs" title={enLigne ? t("En ligne") : t("Hors ligne")}>
         <span aria-hidden="true" className={`inline-block h-2.5 w-2.5 rounded-full ${enLigne ? "bg-[#7fc08a]" : "border-2 border-terre"}`} />
         <span className="sr-only sm:not-sr-only">{enLigne ? t("En ligne") : t("Hors ligne")}</span>
@@ -358,7 +358,7 @@ export default function App() {
       <main id="contenu" ref={main} tabIndex={-1} className="pt-8"><div key={`${type}/${id}/${langue}`} className="page">{page}</div></main>
       <footer className="mt-16 flex flex-wrap justify-between gap-3 border-t border-encre/40 pt-4 text-sm">
         <span>{t("Équipe IDEA · FST, Université de Nouakchott · Nuit de l'Info 2026")}</span>
-        <span className="flex gap-4"><a href="#/apropos" className="lien">{t("À propos et crédits")}</a><a href="#/mesures" className="lien">{t("Mesures de frugalité")}</a><a href="https://github.com/bablaye786-star/Musee-idea" className="lien">{t("Code source")}</a></span>
+        <span className="flex flex-wrap gap-x-4 gap-y-2"><a href="#/apropos" className="lien">{t("À propos et crédits")}</a><a href="#/mesures" className="lien">{t("Mesures de frugalité")}</a><a href="https://github.com/bablaye786-star/Musee-idea" className="lien">{t("Code source")}</a></span>
       </footer>
     </div>
   );

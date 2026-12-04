@@ -51,9 +51,9 @@ export default function Galerie({ objets, titre, arrivee = false, lieu = null })
             <article key={o.id} className={`cadre-galerie ${d === 0 ? "cadre-actif" : ""}`} aria-hidden={d !== 0}
               onClick={() => d !== 0 && aller(k)}
               style={{ "--d": d, "--ad": ad, zIndex: 20 - ad, opacity: ad > 2 ? 0 : 1, pointerEvents: ad > 2 ? "none" : undefined }}>
-              {/* Objet réel : tableau dans un cadre doré. Objet imaginé : prototype dans une vitrine en verre, sur un socle. */}
+              {/* Objet réel : tableau dans un cadre doré. Objet imaginé : hologramme projeté dans une vitrine en verre, au-dessus de son socle. */}
               <div className={o.futur ? "vitrine-verre" : "cadre-dore"}>
-                <div className={o.futur ? "fond-vitrine" : `passe-partout ${o.image?.illustration ? "" : "passe-photo"}`}>
+                <div className={o.futur ? "fond-vitrine holo" : `passe-partout ${o.image?.illustration ? "" : "passe-photo"}`}>
                   {o.image && <img src={o.image.src} alt="" loading="lazy" draggable="false" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} />}
                 </div>
                 <div className="cartel">
