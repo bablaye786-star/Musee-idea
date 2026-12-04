@@ -40,6 +40,17 @@ function Jackpot() {
   );
 }
 
+// Compteur d'années : 2006 → 2046 à l'ouverture de l'accueil (fixe si l'appareil demande moins d'animations).
+function Compteur() {
+  const [an, setAn] = useState(() => (matchMedia("(prefers-reduced-motion: reduce)").matches ? 2046 : 2006));
+  useEffect(() => {
+    if (an >= 2046) return;
+    const x = setTimeout(() => setAn((a) => Math.min(2046, a + 1)), 35 + (an - 2006) * 1.5);
+    return () => clearTimeout(x);
+  }, [an]);
+  return <span aria-hidden="true" className="compteur">{an}</span>;
+}
+
 function PourVous() {
   const visite = useVisite();
   const choix = chances(visite).slice(0, 3).map(({ objet }) => ({ objet, r: raison(objet, visite.aimes) }));
@@ -72,6 +83,7 @@ function Accueil() {
         <div className="relative grid items-center gap-8 md:grid-cols-[1.1fr_1fr]">
           <div>
             <p className="font-titre italic text-papier/80">{t("Nouakchott · Catalogue des réussites · 2006 à 2046")}</p>
+            <Compteur />
             <h1 className="titre mt-3 text-papier">{t("Les réussites de l'Humanité, de 2006 à 2046")}</h1>
             <p className="mt-4 text-papier/90">{t("Vous revenez de 2046 et vos souvenirs s'effacent déjà. Cinq salles, vingt-trois objets : certains ont existé, d'autres sont imaginés.")}</p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -173,7 +185,7 @@ function Objet({ objet, etape }) {
       <h1 className="titre mt-2">{f.nom}</h1>
       {image && (
         <figure className="mt-6">
-          <div className={`${studio(image)} studio-grand`}>
+          <div className={`${studio(image)} studio-grand entree-objet`}>
             <img src={image.src} alt={f.legende} className="max-h-[26rem] w-auto max-w-full object-contain" onError={(e) => { e.currentTarget.closest("figure").hidden = true; }} />
           </div>
           <figcaption className="mt-3 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">

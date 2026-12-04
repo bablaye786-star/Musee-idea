@@ -9,7 +9,7 @@
 **Rôle de l'IA** : une recommandation par contenu, calculée sur l'appareil (algorithme classique : mots communs entre fiches, même salle ; pas de modèle génératif, pas d'API). Plus une salle ressemble aux fiches aimées (« J'aime »), plus elle prend de place sur la roue. Après le tirage, « Pourquoi elle ? » explique le choix (fiche aimée la plus proche, mots partagés, même salle). Le même calcul alimente « Choisi pour vous » sur l'accueil et « Le guide vous conseille aussi » sous chaque fiche.
 
 **Références casino** :
-1. Roulette dessinée en SVG (cuvette en bois, piste, losanges et tourelle en laiton, bille), inclinée en 3D CSS ; vue à plat au choix.
+1. Roulette dorée dessinée en SVG (jante en or à 24 rivets, cases couleur pierre précieuse avec numéro et icône de salle, moyeu doré à gemme, aiguille, bille), inclinée en 3D CSS sur une scène sombre aux lumières floues, avec une lueur pendant la rotation ; vue à plat au choix.
 2. Jetons de visite, empilés comme des jetons de casino.
 3. « Miser 1 jeton ».
 4. « Vos chances » : probabilités affichées par salle, comme des cotes.

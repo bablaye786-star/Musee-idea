@@ -5,7 +5,15 @@ import { chances, tirer, raison } from "./conseil.js";
 import { t, fiche, nomSalle, langueActuelle } from "../../i18n.js";
 import { son, useSon } from "./sons.js";
 
-const COULEURS = ["#9c4221", "#1f3a5f", "#26241f", "#5c6b3a", "#9a6a1f"];
+const COULEURS = ["#7d1f2a", "#1f3a5f", "#2b2824", "#1f5c45", "#8a6418"];
+// Icône de chaque salle, dessinée autour de (0, 0) : goutte, croix, livre, feuille, étoile.
+const ICONES = [
+  "M0 -13C6 -4 9 1 9 5A9 9 0 0 1 -9 5C-9 1 -6 -4 0 -13Z",
+  "M-4 -12H4V-4H12V4H4V12H-4V4H-12V-4H-4Z",
+  "M-12 -8Q-6 -11 0 -7Q6 -11 12 -8V9Q6 6 0 10Q-6 6 -12 9ZM0 -7V10",
+  "M-10 10C-10 -6 2 -12 12 -12C12 0 6 10 -10 10ZM-10 10L4 -4",
+  "M0 -13L3 -3L13 0L3 3L0 13L-3 3L-13 0L-3 -3Z",
+];
 const DUREE = 4200;
 
 // La roue est un dessin vectoriel (SVG) : nette sur tout écran, 4K compris, et légère.
@@ -21,52 +29,75 @@ function secteur(r, a, b) {
   return `M200 200L${x1} ${y1}A${r} ${r} 0 ${b - a > 180 ? 1 : 0} 1 ${x2} ${y2}Z`;
 }
 
-// Cuvette fixe : bois, piste de la bille, losanges en laiton.
+// Jante fixe : or, rivets, piste de la bille, aiguille.
 function Cuvette() {
   return (
     <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full">
       <defs>
-        <radialGradient id="bois" cx="50%" cy="45%" r="55%">
-          <stop offset="70%" stopColor="#7a4424" /><stop offset="92%" stopColor="#4a2713" /><stop offset="100%" stopColor="#2e180b" />
-        </radialGradient>
-        <linearGradient id="laiton" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#efdca5" /><stop offset=".5" stopColor="#b8954a" /><stop offset="1" stopColor="#7c5f24" />
+        <linearGradient id="or" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#fbeab2" /><stop offset=".3" stopColor="#c8962f" /><stop offset=".55" stopColor="#f7df98" /><stop offset=".8" stopColor="#8a6119" /><stop offset="1" stopColor="#e2bd62" />
         </linearGradient>
+        <radialGradient id="rivet" cx="35%" cy="30%" r="70%">
+          <stop offset="0" stopColor="#fff6d2" /><stop offset=".5" stopColor="#d4a548" /><stop offset="1" stopColor="#6d4b12" />
+        </radialGradient>
       </defs>
-      <circle cx="200" cy="200" r="198" fill="url(#bois)" />
-      <circle cx="200" cy="200" r="176" fill="#1d1b18" />
-      <circle cx="200" cy="200" r="176" fill="none" stroke="url(#laiton)" strokeWidth="3" />
+      <circle cx="200" cy="200" r="199" fill="url(#or)" />
+      <circle cx="200" cy="200" r="199" fill="none" stroke="#5a3e0e" strokeWidth="2" />
+      <circle cx="200" cy="200" r="172" fill="#15120f" stroke="#6d4b12" strokeWidth="3" />
+      {Array.from({ length: 24 }, (_, i) => { const [x, y] = point(186, i * 15 + 7.5); return <circle key={i} cx={x} cy={y} r="4.5" fill="url(#rivet)" />; })}
       {Array.from({ length: 8 }, (_, i) => {
-        const [x, y] = point(163, i * 45 + 22.5);
-        return <rect key={i} x={x - 4} y={y - 4} width="8" height="8" fill="url(#laiton)" transform={`rotate(${i * 45 + 22.5 + 45} ${x} ${y})`} />;
+        const [x, y] = point(162, i * 45 + 22.5);
+        return <rect key={i} x={x - 4} y={y - 4} width="8" height="8" fill="url(#rivet)" transform={`rotate(${i * 45 + 22.5 + 45} ${x} ${y})`} />;
       })}
     </svg>
   );
 }
 
-// Roue tournante : secteurs à la taille des chances, numéros de salle, tourelle centrale.
+// Roue tournante : cases à la taille des chances, couleur pierre précieuse, numéro et icône de salle, moyeu doré.
 function Plateau({ parts }) {
   let a = 0;
   const arcs = parts.map((p, i) => { const d = { i, a, b: a + p * 360 }; a += p * 360; return d; });
   return (
     <svg viewBox="0 0 400 400" className="absolute inset-0 h-full w-full">
       <defs>
-        <radialGradient id="laiton2" cx="40%" cy="35%" r="70%">
-          <stop offset="0" stopColor="#f6e7b8" /><stop offset=".55" stopColor="#c09a4c" /><stop offset="1" stopColor="#6f531d" />
+        <radialGradient id="moyeu" cx="38%" cy="32%" r="75%">
+          <stop offset="0" stopColor="#fff3c4" /><stop offset=".45" stopColor="#d6a647" /><stop offset="1" stopColor="#5e400e" />
+        </radialGradient>
+        <radialGradient id="gemme" cx="35%" cy="30%" r="70%">
+          <stop offset="0" stopColor="#ffb3a6" /><stop offset=".4" stopColor="#c0281f" /><stop offset="1" stopColor="#4a0808" />
+        </radialGradient>
+        <radialGradient id="ombre-case" cx="50%" cy="50%" r="50%">
+          <stop offset=".55" stopColor="#000" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity=".45" />
         </radialGradient>
       </defs>
-      {arcs.map(({ i, a, b }) => b - a > 0.01 && <path key={i} d={secteur(150, a, b)} fill={COULEURS[i]} />)}
-      {arcs.map(({ i, a }) => { const [x, y] = point(150, a); return <line key={`l${i}`} x1="200" y1="200" x2={x} y2={y} stroke="#d9c48c" strokeWidth="2" />; })}
-      <circle cx="200" cy="200" r="150" fill="none" stroke="#d9c48c" strokeWidth="3" />
-      <circle cx="200" cy="200" r="122" fill="none" stroke="#d9c48c" strokeWidth="1.5" opacity=".7" />
+      {arcs.map(({ i, a, b }) => b - a > 0.01 && <path key={i} d={secteur(152, a, b)} fill={COULEURS[i]} />)}
+      <circle cx="200" cy="200" r="152" fill="url(#ombre-case)" />
+      {arcs.map(({ i, a }) => { const [x, y] = point(152, a); return <line key={`l${i}`} x1="200" y1="200" x2={x} y2={y} stroke="#e8c76f" strokeWidth="3" />; })}
+      <circle cx="200" cy="200" r="152" fill="none" stroke="#e8c76f" strokeWidth="4" />
       {arcs.map(({ i, a, b }) => {
-        if (b - a < 16) return null;
-        const m = (a + b) / 2, [x, y] = point(96, m);
-        return <text key={`n${i}`} x={x} y={y} transform={`rotate(${m} ${x} ${y})`} textAnchor="middle" dominantBaseline="central" fill="#f4efe6" fontFamily="IBM Plex Mono, monospace" fontSize="24" fontWeight="600">{i + 1}</text>;
+        if (b - a < 18) return null;
+        const m = (a + b) / 2, [x, y] = point(128, m), [xi, yi] = point(92, m);
+        return (
+          <g key={`n${i}`}>
+            <text x={x} y={y} transform={`rotate(${m} ${x} ${y})`} textAnchor="middle" dominantBaseline="central" fill="#f7df98" fontFamily="Newsreader, serif" fontSize="28" fontWeight="600">{i + 1}</text>
+            <path d={ICONES[i]} transform={`translate(${xi} ${yi}) rotate(${m}) scale(1.35)`} fill="none" stroke="#f7df98" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
+          </g>
+        );
       })}
-      <circle cx="200" cy="200" r="58" fill="#26241f" stroke="#d9c48c" strokeWidth="2" />
-      <circle cx="200" cy="200" r="30" fill="url(#laiton2)" />
-      {[0, 90, 180, 270].map((r) => <g key={r} transform={`rotate(${r} 200 200)`}><rect x="196" y="136" width="8" height="40" rx="4" fill="url(#laiton2)" /><circle cx="200" cy="134" r="8" fill="url(#laiton2)" /></g>)}
+      <circle cx="200" cy="200" r="54" fill="#1d1915" stroke="#e8c76f" strokeWidth="3" />
+      {[0, 90, 180, 270].map((r) => <g key={r} transform={`rotate(${r} 200 200)`}><rect x="196" y="138" width="8" height="36" rx="4" fill="url(#moyeu)" /><circle cx="200" cy="136" r="8" fill="url(#moyeu)" /></g>)}
+      <circle cx="200" cy="200" r="30" fill="url(#moyeu)" />
+      <circle cx="200" cy="200" r="11" fill="url(#gemme)" />
+    </svg>
+  );
+}
+
+function Aiguille() {
+  return (
+    <svg viewBox="0 0 40 46" className="aiguille" aria-hidden="true">
+      <defs><linearGradient id="or-aiguille" x1="0" x2="1"><stop offset="0" stopColor="#8a6119" /><stop offset=".5" stopColor="#fbeab2" /><stop offset="1" stopColor="#8a6119" /></linearGradient></defs>
+      <path d="M20 44L5 10A15 15 0 1 1 35 10Z" fill="url(#or-aiguille)" stroke="#5a3e0e" strokeWidth="2" />
+      <circle cx="20" cy="14" r="5" fill="#c0281f" stroke="#5a3e0e" strokeWidth="1.5" />
     </svg>
   );
 }
@@ -135,7 +166,8 @@ export default function Roue() {
       </p>
 
       <div className="mt-6 grid items-start gap-8 md:grid-cols-[1fr_16rem]">
-        <div className="flex flex-col items-center">
+        <div className={`scene-roue ${tourne ? "scene-roue-active" : ""}`}>
+          <div aria-hidden="true" className={`relative z-10 -mb-5 transition-transform duration-500 ${plat ? "" : "translate-y-14"}`}><Aiguille /></div>
           <div aria-hidden="true" className={`table-roue ${plat ? "" : "table-roue-3d"}`}>
             <div className="plateau">
               <Cuvette />

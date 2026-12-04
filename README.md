@@ -32,7 +32,7 @@ Autres commandes :
 
 ## Ce que demande le sujet, et où le trouver
 
-- Salles thématiques et expositions permanentes : accueil et page « Expositions ».
+- Salles thématiques et expositions permanentes : accueil et page « Expositions ». Chaque salle s'ouvre sur une galerie 3D (mur sombre, spots, parquet, cadres dorés) qu'on parcourt au doigt, au clavier ou avec les flèches.
 - Visite guidée : bouton « Commencer la visite » (9 étapes, la dernière en 2046).
 - Objets du futur : salle 5 « Souvenirs de 2046 » (13 objets imaginés, de 2029 à 2046, dans l'ordre des dates).
 - Exposition éphémère : page « Expositions », elle change chaque jour à minuit (heure de Nouakchott) et ses images pâlissent au fil des heures.
