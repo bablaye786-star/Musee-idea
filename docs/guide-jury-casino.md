@@ -1,11 +1,26 @@
 # Défi « All in sur l'expérience utilisateur » : guide pour le jury
 
-- **Où** : menu « Roulette » (page `#/roue`). Le bouton « Terminer et jouer » y mène à la fin de chaque parcours.
-- **Mécanique** : chaque nouvelle fiche visitée donne un jeton de visite. On mise un jeton : la roue tourne, la bille tourne en sens inverse puis tombe dans la case d'une salle, et une fiche pas encore vue s'ouvre en vitrine. Aucun argent, aucun gain matériel, aucune mise réelle.
-- **Valeur** : la roue pousse à explorer le musée au lieu de s'arrêter à l'accueil. Les jetons récompensent la visite elle-même.
-- **Rôle de l'IA** : une recommandation par contenu, calculée sur l'appareil. Plus une fiche partage de mots et de salle avec les fiches aimées (bouton « J'aime »), plus sa salle prend de place sur la roue. Après le tirage, l'encadré « Pourquoi elle ? » explique le choix (fiche aimée la plus proche, mots partagés). Ce n'est pas un modèle génératif.
-- **Transparence** : les chances de chaque salle sont affichées en pourcentage sous la roue (comme des cotes), et changent quand on aime des fiches.
-- **Références casino** : roulette, jetons, « Miser 1 jeton », « Vos chances », en-tête « Salle des jeux », page introuvable « Mauvaise pioche ».
-- **3D** : roue dessinée en SVG (cuvette en bois, piste, losanges et tourelle en laiton, bille), nette sur tout écran, 4K compris, pour quelques Ko. Inclinaison en CSS (perspective), sans bibliothèque. Vue à plat au choix, et automatiquement si l'utilisateur réduit les animations.
-- **Accessibilité** : utilisable au clavier, résultat annoncé aux lecteurs d'écran et focus placé sur le lien de la fiche proposée.
-- **Site** : (lien à ajouter)
+**Où** : menu « Roulette » (`#/roue`). Le bouton « Terminer et jouer » y mène à la fin de chaque parcours ; « Tenter la roulette » depuis l'accueil.
+
+**Mécanique** : chaque nouvelle fiche visitée donne un jeton de visite. On mise un jeton : la roue tourne, la bille tourne en sens inverse puis tombe dans la case d'une salle, et une fiche pas encore vue s'ouvre en vitrine. Aucun argent réel, aucun gain matériel.
+
+**Valeur** : la roue pousse à explorer tout le musée au lieu de s'arrêter à l'accueil. Les jetons récompensent la visite elle-même. Les chances affichées rendent la recommandation lisible.
+
+**Rôle de l'IA** : une recommandation par contenu, calculée sur l'appareil (algorithme classique : mots communs entre fiches, même salle ; pas de modèle génératif, pas d'API). Plus une salle ressemble aux fiches aimées (« J'aime »), plus elle prend de place sur la roue. Après le tirage, « Pourquoi elle ? » explique le choix (fiche aimée la plus proche, mots partagés, même salle). Le même calcul alimente « Choisi pour vous » sur l'accueil et « Le guide vous conseille aussi » sous chaque fiche.
+
+**Références casino** :
+1. Roulette dessinée en SVG (cuvette en bois, piste, losanges et tourelle en laiton, bille), inclinée en 3D CSS ; vue à plat au choix.
+2. Jetons de visite, empilés comme des jetons de casino.
+3. « Miser 1 jeton ».
+4. « Vos chances » : probabilités affichées par salle, comme des cotes.
+5. En-tête « Salle des jeux ».
+6. Sons produits par le navigateur : jeton misé, cliquetis de la bille qui ralentit, trois notes au résultat (bouton « Son » pour couper).
+7. **Mode aléatoire** : « Coup de dés » dans le menu ouvre une fiche au hasard.
+8. **Page 404 thématisée** : « Mauvaise pioche », une carte retournée, et « Tirer une autre carte ».
+9. **Jackpot** : quand les 20 fiches ont été vues, « Jackpot ! La collection est complète ».
+10. **Easter egg** : le code Konami (↑ ↑ ↓ ↓ ← → ← → B A) offre 3 jetons « de la maison », une seule fois.
+11. **Easter egg** : taper « jackpot », « all in » ou « roulette » au guide.
+
+**Accessibilité** : clavier, résultat annoncé aux lecteurs d'écran et focus sur la fiche proposée, vue à plat automatique si l'appareil demande moins d'animations, trois langues.
+
+**Lancer** : site en ligne : (lien à ajouter) ; sinon `npm install`, puis `npm run dev` (voir README).

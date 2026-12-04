@@ -2,7 +2,7 @@
 
 Musée numérique des réussites de l'Humanité entre 2006 et 2046. Équipe IDEA (FST, Université de Nouakchott), Nuit de l'Info 2026.
 
-Quatre salles, vingt fiches (des repères réels et des inventions imaginées, toujours signalées comme telles), une visite guidée en huit étapes, une frise, une roulette des salles et un guide qui répond hors ligne.
+Quatre salles, vingt fiches (des repères réels et des inventions imaginées, toujours signalées comme telles), une visite guidée en huit étapes, une frise, des expositions permanentes, une exposition éphémère qui change chaque jour, deux collections insolites, une roulette des salles et un guide qui répond hors ligne. Interface en français, anglais et arabe.
 
 - Site en ligne : (lien à ajouter après le déploiement)
 - Défi CGI « All in sur l'expérience utilisateur » : la roulette, voir `docs/guide-jury-casino.md`
@@ -30,22 +30,36 @@ Autres commandes :
     npm run preview    # sert dist/ ; le mode hors ligne ne marche que dans ce mode ou en ligne
     npm run mesures    # après build : poids du site, poids du cache, temps de réponse du guide
 
+## Ce que demande le sujet, et où le trouver
+
+- Salles thématiques et expositions permanentes : accueil et page « Expositions ».
+- Visite guidée : bouton « Commencer la visite » (8 étapes).
+- Exposition éphémère : page « Expositions », elle change chaque jour à minuit (heure de Nouakchott) et ses images pâlissent au fil des heures.
+- Collections insolites : « Qui l'a rendu possible ? » (savants, inventeurs, collectifs, équipes, hasards) et « Pas encore inventés ».
+- Souvenirs qui s'effacent : frise (fiches non vues en gris) et exposition éphémère.
+- Accessible à tous : clavier, taille du texte, trois langues dont l'arabe, hors ligne, lecture vocale.
+
 ## Tester hors connexion
 
 1. `npm run build`, puis `npm run preview`. Ouvrir l'adresse affichée et attendre le chargement complet.
 2. Outils de développement, onglet Application, Service workers : vérifier que `sw.js` est actif.
 3. Onglet Réseau : cocher « Offline », puis recharger. Le haut de page affiche « Hors ligne ».
 4. Ouvrir une fiche (l'image s'affiche), la roulette, puis le guide et poser une question.
-5. Sur téléphone : ouvrir le site en ligne une fois, passer en mode avion, fermer l'onglet, rouvrir le site.
+5. Ouvrir « Mesures de frugalité » (bas de page) : la ligne « Reçu du réseau pendant cette visite » doit indiquer 0 Ko.
+6. Sur téléphone : ouvrir le site en ligne une fois, passer en mode avion, fermer l'onglet, rouvrir le site.
 
 Pour compter les requêtes : onglet Réseau, recharger une fois en ligne (fichiers marqués « ServiceWorker »), puis hors ligne.
 
 ## Organisation
 
-- `src/App.jsx` : pages (accueil, salles, fiches, visite, frise) et menu
+- `src/App.jsx` : pages (accueil, salles, fiches, visite, frise, 404), menu, réglages
+- `src/pages/` : Expositions et Mesures
+- `src/composants.jsx` : vitrine, étiquette, fond de studio
+- `src/i18n.js`, `src/data/dico.json`, `src/data/traductions.json` : langues (clé = phrase française ; hassaniya prévu, vide)
+- `src/data/expositions.json` : expositions éphémères et familles de la collection insolite
 - `src/data/musee.json` : salles et fiches, avec légende, licence et source de chaque image
-- `src/features/casino/` : la roulette, dessinée en SVG (`conseil.js` : chances, fiches voisines et raisons)
-- `src/features/assistant/` : le guide (`moteur.js` : règles et recherche BM25)
+- `src/features/casino/` : la roulette, dessinée en SVG (`conseil.js` : chances, fiches voisines et raisons ; `sons.js` : sons Web Audio)
+- `src/features/assistant/` : le guide (`moteur.js` : règles et recherche BM25 en français, anglais et arabe)
 - `src/visite.js` : fiches vues, aimées et jetons, gardés dans le navigateur
 - `src/reglages.js` : état du réseau et taille du texte
 - `hors-ligne.js` : écrit le service worker au build
@@ -56,7 +70,7 @@ Pour compter les requêtes : onglet Réseau, recharger une fois en ligne (fichie
 
 ## Accessibilité
 
-Navigation au clavier, lien « Aller au contenu », focus visible, textes alternatifs en français, annonce des résultats aux lecteurs d'écran, taille du texte réglable (A− / A+), roue à plat et toutes les animations coupées si l'appareil demande moins d'animations, boutons d'au moins 44 px.
+Interface en français, anglais et arabe (droite à gauche), navigation au clavier, lien « Aller au contenu », focus visible, textes alternatifs en français, annonce des résultats aux lecteurs d'écran, taille du texte réglable (A− / A+), roue à plat et toutes les animations coupées si l'appareil demande moins d'animations, boutons d'au moins 44 px.
 
 ## Données personnelles
 

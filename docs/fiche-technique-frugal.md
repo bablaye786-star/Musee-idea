@@ -5,59 +5,53 @@ Dépôt : https://github.com/bablaye786-star/Musee-idea · Site : (lien à ajout
 
 ## Cas d'usage
 
-Le guide aide le visiteur à chercher une information, comprendre une fiche, s'orienter dans les salles et construire une visite. Il est dans le menu « Guide » du musée.
+Le guide aide le visiteur du musée national à chercher une information, comprendre une fiche, s'orienter dans les salles et construire une visite, en français, en anglais ou en arabe, même sans connexion. Il est dans le menu « Guide ». Le même calcul propose aussi des fiches sur l'accueil (« Choisi pour vous »), sous chaque fiche (« Le guide vous conseille aussi ») et dans la roulette.
 
 ## Architecture
 
-- Site statique React + Vite + Tailwind. Aucun serveur, aucune clé d'API.
-- Données : `src/data/musee.json` (4 salles, 20 fiches), incluses dans le code du site.
-- Guide : `src/features/assistant/moteur.js`, environ 90 lignes, sans dépendance.
-- Hors ligne : un service worker, écrit au build par `hors-ligne.js`, met en cache tout le site (code, données, images, icônes) dès la première visite.
+- Site statique React + Vite + Tailwind. Aucun serveur, aucune clé d'API, aucun appel réseau pour répondre.
+- Données : `musee.json` (4 salles, 20 fiches) et `traductions.json` (anglais, arabe), incluses dans le code.
+- Guide : `src/features/assistant/moteur.js`, environ 110 lignes, sans dépendance.
+- Hors ligne : un service worker, écrit au build par `hors-ligne.js`, met en cache tout le site (code, données, images, icônes) dès la première visite. Manifest : le site s'installe comme une application.
 
-## Méthode : règles puis recherche, sans modèle
+## Méthode : règles puis recherche, sans modèle génératif
 
-1. **Règles** : une année (« 2015 », « avant 2020 »), une salle (« où est la salle santé ? »), une visite (« une visite de la salle terre »), une demande d'aide.
-2. **Recherche BM25** sur les fiches, avec des racines de mots en français et des mots vides retirés.
-3. **Sources** : chaque réponse renvoie vers ses fiches (titre, année, lien interne). Le guide ne fabrique aucune phrase sur le sujet : il montre le texte des fiches.
+1. **Langue** : arabe si la question contient des lettres arabes, sinon français ou anglais selon les mots reconnus.
+2. **Règles** : une année (« 2015 », « avant 2020 », « قبل ٢٠١٠ »), une salle, une demande de visite, une demande d'aide.
+3. **Recherche BM25** dans un index par langue. Racines simples : accents retirés en français ; pluriels en anglais ; voyelles courtes, article « ال » et quelques suffixes retirés en arabe.
+4. **Sources** : chaque réponse renvoie vers ses fiches (titre, année, lien interne). Le guide montre le texte des fiches et ne rédige rien lui-même.
 
-Pourquoi pas un modèle : avec 20 fiches, une recherche par mots suffit et répond en moins d'une milliseconde. Un petit modèle de recherche sémantique ajouterait plusieurs dizaines de Mo à télécharger, pour un gain faible sur ce volume.
+Pourquoi pas un modèle : avec 20 fiches, une recherche par mots répond en moins d'une milliseconde. Un petit modèle sémantique ajouterait plusieurs dizaines de Mo à télécharger, impossible sur une connexion faible, pour un gain faible sur ce volume.
 
-## Conseils dans le musée
+## Réponses incertaines et données personnelles
 
-Le même calcul de ressemblance (mots communs, même salle) propose « Choisi pour vous » sur l'accueil et « Le guide vous conseille aussi » sous chaque fiche. Chaque conseil affiche sa raison. Aucune donnée ne quitte l'appareil.
+- Aucun mot de la question dans les fiches : « Je ne sais pas », puis les salles proches de la question, ou toutes les salles.
+- Correspondance partielle (moins de 60 % des mots) : « Réponse incertaine » est affiché et lu.
+- Aucun compte, aucune collecte. Historique des questions dans le navigateur, effaçable en un clic.
 
-## Réponses incertaines
+## Mesures
 
-- Aucun mot de la question dans les fiches : « Je ne sais pas », puis les salles qui partagent des mots avec la question, ou toutes les salles.
-- Correspondance partielle (moins de 60 % des mots) : la mention « Réponse incertaine » est affichée et lue.
-- Le guide ne répond jamais sans fiche source.
+La page **« Mesures de frugalité »** (lien en bas de chaque page) mesure en direct, sur l'appareil du visiteur : poids du cache, octets reçus du réseau pendant la visite, temps moyen du guide (900 questions en trois langues), mémoire JavaScript (Chrome et Edge), processeur, mémoire, connexion et écran.
 
-## Frugalité : mesures
+Banc de test de l'équipe (Chromium 158, écran 390 px, 2 cœurs, build de test sans les photos 11, 16 et 18) :
 
-À remplir avec `npm run build` puis `npm run mesures`, sur la machine de l'équipe :
+| Mesure | En ligne, 2e visite | Hors ligne |
+|---|---|---|
+| Reçu du réseau | 0 Ko | 0 Ko (0 requête sur 3) |
+| Temps moyen d'une réponse du guide | 0,03 ms | 0,03 ms |
+| Mémoire JavaScript de la page | — | 9,5 Mo |
+| Cache complet (1re visite) | 1 005 Ko, 24 fichiers | |
 
-| Mesure | Valeur |
-|---|---|
-| JavaScript du site, gzip | (à remplir) |
-| CSS, gzip | (à remplir) |
-| Cache hors ligne total | (à remplir) |
-| Temps moyen d'une réponse du guide | (à remplir) |
-| Données cherchées (musee.json) | (à remplir) |
-| Requêtes réseau, 2e visite | (à remplir, onglet Réseau) |
+À compléter avec le vrai build (`npm run build` puis `npm run mesures`) et un vrai téléphone : (à remplir).
 
-Sur le banc de test de l'équipe (Chromium 158, écran 390 px, build de test) : 0 octet venu du réseau à la deuxième visite, réponse du guide affichée en moins de 1 ms.
+## Accessibilité et inclusion
 
-## Hors ligne : test
-
-Visite en ligne, puis réseau coupé et rechargement : accueil, fiches avec images, roulette et guide fonctionnent. Indicateur « En ligne / Hors ligne » en haut de chaque page. Scénario détaillé dans le README.
-
-## Accessibilité
-
-Clavier, lien d'évitement, focus visible, résultats annoncés aux lecteurs d'écran (`aria-live`), taille du texte réglable, cibles tactiles d'au moins 44 px, lecture vocale de la réponse avec la synthèse vocale du navigateur (hors ligne si l'appareil a une voix française installée). Aucune donnée envoyée ; historique dans le navigateur, effaçable.
+Français, anglais et arabe (mise en page de droite à gauche). Clavier, lien d'évitement, focus visible, résultats annoncés aux lecteurs d'écran, taille du texte réglable, cibles tactiles d'au moins 44 px, animations coupées si l'appareil le demande, lecture vocale de la réponse avec la synthèse vocale du navigateur (hors ligne si une voix est installée sur l'appareil).
 
 ## Limites et perspectives
 
-- Français seulement. Prévu : interface en anglais et en arabe (droite à gauche), puis hassaniya avec des locuteurs pour vérifier les textes.
-- Pas de synonymes : « soleil » ne trouve pas « solaire » si la racine diffère. Piste : petite liste de synonymes écrite à la main.
-- 20 fiches : la méthode reste rapide pour quelques centaines.
+- Hassaniya : la structure est prête (`traductions.json`), mais aucune traduction n'est inventée ; il faut des locuteurs pour l'écrire et la vérifier.
+- Traductions anglaises et arabes écrites pendant la nuit : à relire.
+- Pas de synonymes : « soleil » ne trouve pas toujours « solaire ». Piste : petite liste de synonymes écrite à la main.
+- Saisie vocale non incluse : dans Chrome, elle passe par un serveur, donc pas hors ligne.
 - Tests sur téléphone réel : à faire.
