@@ -7,11 +7,16 @@
   --color-nuit: #a9c0de;
   --color-socle: #2a241d;
   --color-or: #e3c77d;
+  --color-surface: #1f1a14;
   --font-titre: "Newsreader", serif;
   --font-sans: "IBM Plex Sans", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
 }
-body { background: var(--color-papier); color: var(--color-encre); }
+body { background: var(--color-papier); color: var(--color-encre); transition: background .3s, color .3s; }
+:root { color-scheme: dark; --surface: var(--color-surface); --barre: rgb(20 17 14 / .93); --ligne-or: rgb(227 199 125 / .35); }
+/* Thème clair : catalogue papier. Les scènes photo et les jeux gardent leur fond sombre. */
+[data-theme="clair"] { color-scheme: light; --color-papier: #f4efe6; --color-encre: #1b1a17; --color-nuit: #1f3a5f; --color-socle: #e6e1d8; --color-or: #7a4f10;
+  --color-surface: #fbf8f2; --barre: rgb(244 239 230 / .94); --ligne-or: rgb(122 79 16 / .35); }
 :focus-visible { outline: 3px solid #ecd592; outline-offset: 3px; }
 main:focus { outline: none; }
 /* Animations : discrètes, et toutes coupées si l'utilisateur réduit les animations. */
@@ -21,10 +26,19 @@ main:focus { outline: none; }
 @keyframes nuages-depart { from { opacity: .95; transform: scale(1.35); } }
 @keyframes nuages-arrivee { 35% { opacity: 0; } to { opacity: .97; transform: scale(1.1); } }
 @keyframes camera { from { transform: rotateX(62deg) translateY(-18%) scale(.72); opacity: 0; } }
+@keyframes travelling { from { transform: scale(1.02); } to { transform: scale(1.1) translateX(-1.5%); } }
+@keyframes reflet { from { background-position: 160% 0; } to { background-position: -120% 0; } }
 @keyframes zoom { from { scale: 1.12; opacity: 0; } }
 @keyframes pulse { 0%, 100% { scale: 1; } 50% { scale: 1.08; } }
 @keyframes flotte { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @keyframes balance { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+@keyframes scintille { 0%, 100% { opacity: 1; } 46% { opacity: 1; } 47% { opacity: .55; } 48% { opacity: .95; } 49% { opacity: .7; } 50% { opacity: 1; } }
+@keyframes balayage { from { transform: translateY(-110%); } to { transform: translateY(110%); } }
+@keyframes respire { 0%, 100% { opacity: .55; } 50% { opacity: .9; } }
+@keyframes dechire { 0% { transform: none; } 18% { transform: rotate(-3deg) translate(2px, -2px); } 32% { transform: rotate(2deg); } 100% { transform: translate(60px, 110vh) rotate(38deg); opacity: .6; } }
+@keyframes dechire-bas { 0% { transform: none; } 18% { transform: rotate(-2deg) translateY(2px); } 32% { transform: rotate(1.5deg); } 100% { transform: translate(30px, 110vh) rotate(24deg); opacity: .6; } }
+@keyframes tampon { 0% { opacity: 0; transform: rotate(-14deg) scale(2.2); } 60% { opacity: 1; transform: rotate(-14deg) scale(.94); } 100% { opacity: 1; transform: rotate(-14deg) scale(1); } }
+@keyframes entree-musee { to { transform: translateY(-14px) scale(1.04); opacity: 0; } }
 @keyframes lumiere { to { background-position: 240px 90px, -105px 270px, 460px 170px; } }
 .page { animation: entre .35s ease-out both; }
 .revele { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
@@ -44,15 +58,15 @@ main:focus { outline: none; }
   .bouton { transition: background .2s, transform .15s; }
   .bouton:hover:not(:disabled) { background: linear-gradient(#f7dc92, #d9a441); transform: translateY(-1px); }
   .bouton:active:not(:disabled) { transform: translateY(1px); }
-  .bouton-trait { min-height: 3rem; border-radius: 999px; border: 1.5px solid rgb(239 230 212 / .45); padding: .5rem 1.1rem; transition: border-color .2s, background .2s; }
+  .bouton-trait { min-height: 3rem; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--color-encre) 45%, transparent); padding: .5rem 1.1rem; transition: border-color .2s, background .2s; }
   .bouton-trait:hover { border-color: var(--color-or); }
   .bouton-trait[aria-pressed="true"] { background: var(--color-or); border-color: var(--color-or); color: #1b140a; }
-  .touche { min-width: 2.75rem; min-height: 2.75rem; border-radius: 999px; border: 1.5px solid rgb(239 230 212 / .45); font-family: var(--font-mono); }
+  .touche { min-width: 2.75rem; min-height: 2.75rem; border-radius: 999px; border: 1.5px solid color-mix(in srgb, var(--color-encre) 45%, transparent); font-family: var(--font-mono); }
   .touche:disabled { opacity: .45; }
   .touche:hover:not(:disabled) { border-color: var(--color-or); color: var(--color-or); }
 
   /* En-tête de planche, comme sur les gravures de catalogue. */
-  .planche { font-family: var(--font-titre); font-style: italic; font-size: 1.05rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; border-bottom: 1px solid rgb(227 199 125 / .35); padding-bottom: .35rem; color: var(--color-or); }
+  .planche { font-family: var(--font-titre); font-style: italic; font-size: 1.05rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; border-bottom: 1px solid var(--ligne-or); padding-bottom: .35rem; color: var(--color-or); }
 
   /* Objet posé sur un fond neutre, comme une photo d'inventaire. */
   /* Studio photo de musée : objet seul, lumière par le haut, ombre au sol.
@@ -100,7 +114,7 @@ main:focus { outline: none; }
   .scene-roue .lien { color: var(--color-papier); }
   .aiguille { width: 2.6rem; filter: drop-shadow(0 4px 4px rgb(0 0 0 / .6)); }
   .jeton { display: block; width: 2.6rem; height: 1.1rem; border-radius: 50%; background: #9c2a22; border: 2px dashed #f4efe6; box-shadow: 0 0 0 2px #c8962f; }
-  .vitrine-resultat { border: 1.5px solid var(--color-or); border-radius: 1rem; padding: 1rem; background: #1f1a14; animation: monte .5s ease-out both; }
+  .vitrine-resultat { border: 1.5px solid var(--color-or); border-radius: 1rem; padding: 1rem; background: var(--surface); animation: monte .5s ease-out both; }
 
   /* Accueil en vitrine : salle sombre, lumière tamisée qui passe lentement, objet sur piédestal. */
   .scene { position: relative; overflow: hidden; background: radial-gradient(ellipse at 70% 30%, #2b2116, #0d0b09 70%); color: #f4efe6; margin-inline: -1rem; padding: 2.5rem 1.25rem; }
@@ -149,7 +163,7 @@ main:focus { outline: none; }
   .compteur { display: block; margin-top: .5rem; font-family: var(--font-mono); font-size: clamp(2.8rem, 12vw, 4.5rem); line-height: 1; letter-spacing: .04em;
     color: #ecd592; text-shadow: 0 0 24px rgb(255 205 120 / .35); font-variant-numeric: tabular-nums; }
   .entree-objet img { animation: zoom 1.1s cubic-bezier(.2, .7, .2, 1) both; }
-  .jackpot { border: 1.5px solid var(--color-or); border-radius: 1rem; background: #1f1a14; padding: .75rem 1rem; animation: monte .5s ease-out both; }
+  .jackpot { border: 1.5px solid var(--color-or); border-radius: 1rem; background: var(--surface); padding: .75rem 1rem; animation: monte .5s ease-out both; }
   .toast { position: fixed; inset-inline: 1rem; bottom: 5.5rem; border-radius: 1rem; z-index: 20; max-width: 28rem; margin-inline: auto; background: var(--color-encre); color: var(--color-papier); padding: .9rem 1.1rem; animation: monte .3s ease-out both; }
   .carte { width: 8.5rem; aspect-ratio: 5 / 7; flex: none; display: grid; grid-template-rows: auto 1fr auto; padding: .6rem .7rem; border: 2px solid var(--color-encre); border-radius: .6rem;
     background: #fbf8f2; color: #1b1a17; box-shadow: 6px 6px 0 rgb(0 0 0 / .4); font-family: var(--font-mono); font-weight: 600; rotate: -4deg; }
@@ -223,11 +237,11 @@ main:focus { outline: none; }
   .galerie-arrivee .galerie-scene { animation: camera 1.3s cubic-bezier(.2, .7, .2, 1) backwards; }
 
   /* En-tête et barre d'onglets. */
-  .entete { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-inline: -1rem; padding: .6rem 1rem;
-    background: rgb(20 17 14 / .92); border-bottom: 1px solid rgb(227 199 125 / .25); }
-  .onglets { position: fixed; inset-inline: 0; bottom: 0; z-index: 30; background: rgb(20 17 14 / .96); border-top: 1px solid rgb(227 199 125 / .3); padding-bottom: env(safe-area-inset-bottom); }
+  .entete { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .75rem; margin-inline: -1rem; padding: .6rem 1rem;
+    background: var(--barre); border-bottom: 1px solid var(--ligne-or); }
+  .onglets { position: fixed; inset-inline: 0; bottom: 0; z-index: 30; background: var(--barre); border-top: 1px solid var(--ligne-or); padding-bottom: env(safe-area-inset-bottom); }
   .onglets ul { display: grid; grid-template-columns: repeat(5, 1fr); max-width: 34rem; margin-inline: auto; }
-  .onglets a { display: flex; flex-direction: column; align-items: center; gap: .15rem; min-height: 3.6rem; padding: .45rem .2rem; font-size: .75rem; color: rgb(239 230 212 / .75); transition: color .2s; }
+  .onglets a { display: flex; flex-direction: column; align-items: center; gap: .15rem; min-height: 3.6rem; padding: .45rem .2rem; font-size: .75rem; color: color-mix(in srgb, var(--color-encre) 75%, transparent); transition: color .2s; }
   .onglets a:hover { color: var(--color-encre); }
   .onglets a[aria-current="page"] { color: var(--color-or); }
   .onglets a[aria-current="page"] svg { filter: drop-shadow(0 0 6px rgb(227 199 125 / .6)); }
@@ -237,8 +251,179 @@ main:focus { outline: none; }
     .onglets a { flex-direction: row; gap: .4rem; min-height: 2.75rem; padding: .3rem .8rem; font-size: .95rem; border-radius: 999px; }
     .onglets a[aria-current="page"] { background: rgb(227 199 125 / .12); }
   }
-  .carte-lien { display: flex; flex-direction: column; gap: .25rem; padding: 1.1rem 1.2rem; border-radius: 1rem; border: 1px solid rgb(227 199 125 / .3); background: #1f1a14; transition: border-color .2s, transform .2s; }
+  .carte-lien { display: flex; flex-direction: column; gap: .25rem; padding: 1.1rem 1.2rem; border-radius: 1rem; border: 1px solid var(--ligne-or); background: var(--surface); transition: border-color .2s, transform .2s; }
   .carte-lien:hover { border-color: var(--color-or); transform: translateY(-2px); }
+
+  /* Accueil : une vraie salle de musée en photo, texte à gauche, lent travelling de caméra. */
+  .hero { position: relative; isolation: isolate; overflow: hidden; margin-inline: -1rem; min-height: min(88vh, 48rem); display: flex; flex-direction: column; justify-content: center;
+    padding: 3rem 1.5rem 5.5rem; color: #f4efe6; background: #1a140e; }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--fond) center / cover no-repeat; animation: travelling 24s ease-in-out infinite alternate; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, rgb(12 9 6 / .96) 0%, rgb(12 9 6 / .8) 40%, rgb(12 9 6 / .25) 78%, rgb(12 9 6 / .4) 100%), linear-gradient(0deg, rgb(12 9 6 / .95), transparent 30%); }
+  [dir="rtl"] .hero::after { background: linear-gradient(270deg, rgb(12 9 6 / .96) 0%, rgb(12 9 6 / .8) 40%, rgb(12 9 6 / .25) 78%, rgb(12 9 6 / .4) 100%), linear-gradient(0deg, rgb(12 9 6 / .95), transparent 30%); }
+  @media (max-width: 640px) { .hero::after, [dir="rtl"] .hero::after { background: linear-gradient(180deg, rgb(12 9 6 / .5), rgb(12 9 6 / .93) 55%); } .hero { justify-content: flex-end; } }
+  .hero-texte { max-width: 36rem; }
+  .hero-sur { display: flex; align-items: center; gap: .6rem; font-size: .75rem; letter-spacing: .22em; text-transform: uppercase; color: #ecd592; }
+  .hero-titre { margin-top: .6rem; font-family: var(--font-titre); font-size: clamp(2.6rem, 6.5vw, 4.4rem); line-height: 1.05; }
+  .hero-intro { margin-top: 1.1rem; font-family: var(--font-titre); font-size: 1.2rem; line-height: 1.45; color: rgb(244 239 230 / .88); }
+  .bouton-hero { display: inline-flex; align-items: center; gap: .9rem; min-height: 3.2rem; padding: .7rem 1.6rem; border-radius: 999px; border: 1px solid rgb(244 239 230 / .8);
+    font-family: var(--font-titre); font-size: 1.1rem; transition: background .25s, color .25s, gap .25s; }
+  .bouton-hero:hover { background: #f4efe6; color: #1b140a; gap: 1.2rem; }
+  .lien-hero { font-size: .95rem; text-decoration: underline; text-underline-offset: 5px; color: rgb(244 239 230 / .85); }
+  .hero-bas { position: absolute; inset-inline: 1.5rem; bottom: 2.4rem; display: flex; align-items: center; gap: .8rem; color: #ecd592; font-size: .7rem; letter-spacing: .25em; text-transform: uppercase; }
+  .hero-ligne { flex: 1; height: 1px; background: rgb(236 213 146 / .45); }
+  .hero-credit { position: absolute; inset-inline-end: 1.5rem; bottom: .7rem; font-size: .7rem; color: rgb(244 239 230 / .6); }
+  .hero .compteur { margin-top: .9rem; font-size: clamp(2rem, 7vw, 3rem); }
+
+  /* Salles : la vraie salle en photo derrière les objets. */
+  .galerie-photo { background: #16110c; }
+  .galerie-photo::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--fond) center / cover no-repeat; filter: saturate(.9); animation: travelling 30s ease-in-out infinite alternate; }
+  .galerie-photo::after { inset: 0; transform: none; background: radial-gradient(ellipse 60% 55% at 50% 40%, rgb(12 9 6 / .25), rgb(12 9 6 / .82)); }
+  .galerie-photo .galerie-spots { display: none; }
+  .galerie-credit { margin: .6rem 1rem 0; text-align: center; font-size: .7rem; color: rgb(244 239 230 / .65); }
+
+  /* Vitrine en verre sur socle, pour les objets imaginés (prototypes de 2046). */
+  .vitrine-verre { position: relative; padding: 12px 12px 0; border-radius: 3px 3px 0 0; border: 1px solid rgb(255 255 255 / .5);
+    background: linear-gradient(135deg, rgb(255 255 255 / .24), rgb(255 255 255 / .05) 35%, rgb(255 255 255 / .02) 60%, rgb(255 255 255 / .18));
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / .12), 0 30px 34px -18px rgb(0 0 0 / .9); }
+  .vitrine-verre::before { content: ""; position: absolute; inset: -7px -2px auto; height: 7px; border-radius: 3px 3px 0 0; background: linear-gradient(90deg, #3a3026, #8a7656, #3a3026);
+    box-shadow: 0 8px 18px rgb(255 228 170 / .45); }
+  .vitrine-verre::after { content: ""; position: absolute; inset: 0 0 3.6rem; pointer-events: none; background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / .28) 47%, transparent 58%);
+    background-size: 260% 100%; animation: reflet 7s linear infinite; }
+  .fond-vitrine { background: radial-gradient(ellipse at 50% 15%, #fbf7ef, #d8d0c1); padding: 10px; }
+  .fond-vitrine img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; mix-blend-mode: multiply; }
+
+  /* Hologramme : le dessin de l'équipe passe en lumière cyan, avec trame, balayage et faisceau sortant du socle. */
+  .holo, .studio-holo { position: relative; overflow: hidden; isolation: isolate;
+    background:
+      radial-gradient(ellipse 70% 55% at 50% 100%, rgb(94 231 255 / .28), transparent 70%),
+      linear-gradient(rgb(94 231 255 / .07) 1px, transparent 1px) 0 0 / 100% 18px,
+      linear-gradient(90deg, rgb(94 231 255 / .07) 1px, transparent 1px) 0 0 / 18px 100%,
+      radial-gradient(ellipse at 50% 40%, #0c2230, #050b10 75%); }
+  .holo img, .studio-holo img { position: relative; z-index: 1; mix-blend-mode: screen;
+    filter: invert(1) sepia(1) saturate(6) hue-rotate(150deg) brightness(1.08) drop-shadow(0 0 5px rgb(94 231 255 / .85));
+    animation: flotte 5s ease-in-out infinite, scintille 6s steps(1) infinite; box-shadow: none; }
+  .holo::before, .studio-holo::before { content: ""; position: absolute; z-index: 2; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(0deg, rgb(94 231 255 / .09) 0 1px, transparent 1px 3px); }
+  .holo::after, .studio-holo::after { content: ""; position: absolute; z-index: 2; inset: 0; height: auto; border-radius: 0; pointer-events: none;
+    background: linear-gradient(transparent 40%, rgb(160 245 255 / .22) 50%, transparent 60%); animation: balayage 4.5s linear infinite; }
+  .studio-holo { border: 1px solid rgb(94 231 255 / .35); }
+  .studio-holo.studio-grand { padding-bottom: 3.4rem; }
+  /* Socle émetteur : lumière cyan qui monte du bas. */
+  .vitrine-socle.studio-holo { box-shadow: inset 0 -10px 18px -10px rgb(94 231 255 / .6); }
+  .studio-grand.studio-holo { box-shadow: inset 0 -26px 30px -22px rgb(94 231 255 / .75), 0 0 0 1px rgb(94 231 255 / .15); }
+  .vitrine-verre .fond-vitrine.holo { padding: 10px; }
+  .vitrine-verre:has(.holo) .cartel { border-top-color: #5ee7ff; box-shadow: 0 -6px 16px -4px rgb(94 231 255 / .7); }
+  .vitrine-verre .cartel { margin: 12px -13px 0; padding: .6rem .8rem .7rem; background: linear-gradient(#2c241b, #16110c); border-top: 3px solid #6b583e; }
+
+  .photo-salle { opacity: .9; }
+  .contour-salle { fill: none; stroke: #0b0907; stroke-width: 6; pointer-events: none; transition: stroke .3s; }
+  .piece:hover .contour-salle, .piece:focus-visible .contour-salle, .piece-cible .contour-salle { stroke: #e3c77d; stroke-width: 8; }
+  .piece:hover .photo-salle, .piece:focus-visible .photo-salle { opacity: 1; filter: brightness(1.2); }
+  .plan-credit { padding: .4rem 1rem .6rem; font-size: .7rem; color: rgb(244 239 230 / .6); }
+
+  /* Jeu de cartes « Vrai ou imaginé ? » : cartes qui se retournent en 3D, tapis de jeu. */
+  .jeu-cartes { margin-top: 3.5rem; }
+  .table-cartes { display: grid; grid-template-columns: repeat(3, minmax(0, 10rem)); justify-content: center; gap: clamp(.5rem, 3vw, 1.5rem); margin-top: 1.5rem; perspective: 1000px; }
+  .carte-jeu { position: relative; display: block; width: 100%; aspect-ratio: 5 / 7; transform-style: preserve-3d; transition: transform .7s cubic-bezier(.2, .75, .2, 1); border-radius: .8rem; }
+  .carte-jeu:hover:not(.carte-retournee) { transform: translateY(-6px) rotate(-1deg); }
+  .carte-retournee { transform: rotateY(180deg); }
+  .carte-active.carte-retournee { transform: rotateY(180deg) translateY(-8px); }
+  .carte-dos, .carte-face { position: absolute; inset: 0; border-radius: .8rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; box-shadow: 0 14px 22px -10px rgb(0 0 0 / .7); }
+  .carte-dos { display: grid; place-items: center; border: 2px solid #c8962f;
+    background: radial-gradient(circle at 50% 50%, transparent 30%, rgb(0 0 0 / .25) 31%, transparent 33%), repeating-linear-gradient(45deg, #7d1f2a 0 8px, #6a1922 8px 16px); }
+  .carte-dos span { padding: .3rem .5rem; border: 1px solid #e3c77d; border-radius: .4rem; background: #1b1712; color: #ecd592; font-family: var(--font-mono); font-size: .8rem; letter-spacing: .1em; }
+  .carte-face { transform: rotateY(180deg); display: flex; flex-direction: column; gap: .3rem; padding: .55rem; text-align: start; background: #fbf8f2; color: #1b1a17; border: 2px solid #c8962f; }
+  .carte-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .35rem; background: #e6e1d8; }
+  .carte-nom { font-family: var(--font-titre); font-size: clamp(.8rem, 3.2vw, 1.05rem); line-height: 1.15; }
+  .carte-verdict { margin-top: auto; font-family: var(--font-mono); font-size: .75rem; font-weight: 600; }
+  .carte-gagne .carte-face { box-shadow: 0 0 0 3px #3f8f5a, 0 14px 22px -10px rgb(0 0 0 / .7); }
+  .carte-gagne .carte-verdict { color: #2f7a48; }
+  .carte-perdu .carte-face { box-shadow: 0 0 0 3px #a33a2c, 0 14px 22px -10px rgb(0 0 0 / .7); }
+  .carte-perdu .carte-verdict { color: #a33a2c; }
+  .tapis { margin-top: 1.25rem; padding: 1rem 1.2rem; border-radius: 1rem; min-height: 5.5rem; color: #f4efe6;
+    background: radial-gradient(ellipse at 50% 0%, #1f5c45, #123a2b 70%); border: 1px solid rgb(227 199 125 / .4); }
+  .tapis .text-nuit { color: #cfe3d6; }
+  .tapis .bouton-trait { border-color: #f4efe6; }
+
+  /* Nour, l'assistante d'accueil. */
+  .nour { position: fixed; inset-inline-end: 1rem; bottom: 5.2rem; z-index: 35; display: flex; flex-direction: column; align-items: flex-end; gap: .6rem; }
+  @media (min-width: 768px) { .nour { bottom: 1.5rem; } }
+  .nour-bouton { display: inline-flex; align-items: center; gap: .5rem; min-height: 3rem; padding: .3rem .9rem .3rem .3rem; border-radius: 999px; background: var(--surface); border: 1px solid var(--color-or);
+    box-shadow: 0 10px 24px -10px rgb(0 0 0 / .7); font-family: var(--font-titre); }
+  .nour-avatar { display: grid; place-items: end center; width: 2.4rem; height: 2.4rem; flex: none; overflow: hidden; border-radius: 50%;
+    background: radial-gradient(circle at 50% 40%, #0c2230, #050b10 75%); border: 1px solid rgb(94 231 255 / .6); box-shadow: 0 0 12px rgb(94 231 255 / .35); }
+  .nour-avatar .holo-figure { width: 2.1rem; height: 2.4rem; }
+  /* Petite salle de pierre éclairée par une ligne de lumière au sol, où Nour est projetée. */
+  .nour-scene { display: grid; place-items: end center; width: 4.2rem; height: 5.4rem; flex: none; overflow: hidden; border-radius: .7rem;
+    background:
+      linear-gradient(to top, rgb(255 196 120 / .9) 0 2px, transparent 2px),
+      radial-gradient(ellipse 90% 60% at 50% 100%, rgb(255 190 110 / .35), transparent 70%),
+      repeating-linear-gradient(0deg, transparent 0 17px, rgb(0 0 0 / .35) 17px 18px),
+      linear-gradient(160deg, #6b5134, #3a2a1b 60%, #241a11);
+    box-shadow: inset 0 0 0 1px rgb(255 220 170 / .2); }
+  .nour-scene .holo-figure { width: 3.6rem; height: 4.8rem; }
+  .holo-figure { display: block; filter: drop-shadow(0 0 3px rgb(94 231 255 / .9)); }
+  .holo-corps { animation: scintille 5s steps(1) infinite, respire 3.2s ease-in-out infinite; }
+  .nour-panneau { width: min(23rem, calc(100vw - 2rem)); padding: 1rem; border-radius: 1.2rem; background: var(--surface); color: var(--color-encre); border: 1px solid var(--color-or);
+    box-shadow: 0 24px 40px -16px rgb(0 0 0 / .75); animation: monte .35s ease-out both; }
+  .nour-fermer { width: 2.5rem; height: 2.5rem; flex: none; border-radius: 50%; font-size: 1.4rem; line-height: 1; }
+  @media (max-width: 640px) { .hero-actions { padding-inline-end: 4.5rem; } }
+  .nour-fermer:hover { background: color-mix(in srgb, var(--color-encre) 12%, transparent); }
+
+  /* Billetterie : ticket papier à couper avant d'entrer. */
+  .billetterie { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 4.5rem 1rem 2rem; text-align: center; color: #f4efe6; overflow: hidden;
+    background: linear-gradient(rgb(10 8 6 / .78), rgb(10 8 6 / .92)), var(--fond) center / cover, #14110e; }
+  .billetterie-langues { position: absolute; top: .9rem; inset-inline-end: 1rem; display: flex; gap: .4rem; }
+  .billetterie-langue { min-height: 2.75rem; padding: 0 .8rem; border-radius: 999px; border: 1px solid rgb(244 239 230 / .35); font-size: .9rem; }
+  .billetterie-langue[aria-pressed="true"] { border-color: #e3c77d; color: #e3c77d; }
+  .billetterie-accueil { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: #e3c77d; }
+  .billetterie-titre { font-family: var(--font-titre); font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.1; }
+  .billetterie-aide { max-width: 26rem; font-size: .85rem; color: rgb(244 239 230 / .7); }
+  .billetterie-bouton { margin-top: .4rem; }
+  .billet { display: flex; width: min(34rem, 100%); margin-top: .5rem; color: #2b2116; text-align: start; filter: drop-shadow(0 24px 30px rgb(0 0 0 / .6)); }
+  .billet-corps, .billet-talon { position: relative; background: linear-gradient(180deg, #f8f0dc, #ecdfc2);
+    background-image: linear-gradient(180deg, #f8f0dc, #ecdfc2), repeating-linear-gradient(45deg, transparent 0 6px, rgb(120 90 40 / .05) 6px 7px); background-blend-mode: multiply; }
+  .billet-corps { flex: 1; min-width: 0; padding: 1rem 1.1rem 1rem; border-radius: .6rem 0 0 .6rem; border: 1px solid #c9b48a; border-inline-end: 0; overflow: hidden; }
+  .billet-corps::before { content: ""; position: absolute; inset: .4rem; border: 1px solid rgb(138 100 24 / .45); border-radius: .35rem; pointer-events: none; }
+  .billet-musee { font-family: var(--font-titre); font-size: 1.6rem; line-height: 1; color: #7d1f2a; }
+  .billet-sous { margin-top: .25rem; font-size: .72rem; letter-spacing: .04em; }
+  .billet-type { display: inline-block; margin-top: .6rem; padding: .1rem .5rem; background: #2b2116; color: #f3e2b5; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; }
+  .billet-infos { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: .2rem 1.2rem; margin-top: .7rem; }
+  .billet-infos dt { font-family: var(--font-mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+  .billet-infos dd { font-size: .9rem; font-weight: 600; }
+  .billet-note { margin-top: .5rem; font-size: .78rem; }
+  .billet-bas { display: flex; align-items: center; gap: .7rem; margin-top: .6rem; }
+  .billet-code { width: 7.5rem; height: 1.6rem; color: #2b2116; }
+  .billet-num { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; }
+  .billet-perfo { position: relative; width: 0; border-inline-start: 2px dashed #b49a6a; background: #ecdfc2; }
+  .billet-ciseaux { position: absolute; top: -1.6rem; left: -.75rem; width: 1.5rem; height: 1.5rem; color: #e3c77d; }
+  .billet-talon { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; width: 7rem; padding: .8rem .4rem; border-radius: 0 .6rem .6rem 0; border: 1px solid #c9b48a; border-inline-start: 0; color: #2b2116; cursor: pointer; transform-origin: 0 100%; }
+  [dir="rtl"] .billet-corps { border-radius: 0 .6rem .6rem 0; }
+  [dir="rtl"] .billet-talon { border-radius: .6rem 0 0 .6rem; transform-origin: 100% 100%; }
+  [dir="rtl"] .billet-ciseaux { left: auto; right: -.75rem; }
+  .billet-talon-titre { font-family: var(--font-mono); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; }
+  .billet-talon-num { font-family: var(--font-mono); font-size: .7rem; writing-mode: vertical-rl; }
+  .billet-talon-an { font-family: var(--font-titre); font-size: 1.4rem; color: #7d1f2a; }
+  .billet-tampon { position: absolute; inset-inline-end: 1rem; top: 1.1rem; padding: .15rem .5rem; border: 3px double #b0283a; border-radius: .3rem; color: #b0283a;
+    font-family: var(--font-mono); font-size: .85rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: 0; transform: rotate(-14deg); pointer-events: none; }
+  .billet-coupe .billet-tampon { animation: tampon .35s ease-out forwards; }
+  .billet-coupe .billet-talon { animation: dechire .9s .3s ease-in forwards; }
+  .billet-coupe .billet { animation: entree-musee .45s 1s ease-in forwards; }
+  /* L'arabe ne s'espace pas lettre par lettre : les lettres doivent rester liées. */
+  [dir="rtl"] .billetterie-accueil, [dir="rtl"] .billet-type, [dir="rtl"] .billet-infos dt, [dir="rtl"] .billet-talon-titre, [dir="rtl"] .billet-tampon { letter-spacing: 0; }
+  @media (max-width: 480px) {
+    .billet { flex-direction: column; width: min(20rem, 100%); }
+    .billet-corps { border-radius: .6rem .6rem 0 0; border: 1px solid #c9b48a; border-bottom: 0; }
+    .billet-perfo { width: auto; height: 0; border-inline-start: 0; border-top: 2px dashed #b49a6a; }
+    .billet-ciseaux { top: -.75rem; left: -1.7rem; right: auto; }
+    [dir="rtl"] .billet-ciseaux { left: auto; right: -1.7rem; }
+    .billet-talon, [dir="rtl"] .billet-talon { flex-direction: row; width: auto; justify-content: space-between; padding: .7rem 1.1rem; border-radius: 0 0 .6rem .6rem; border: 1px solid #c9b48a; border-top: 0; transform-origin: 0 0; }
+    [dir="rtl"] .billet-corps { border-radius: .6rem .6rem 0 0; }
+    .billet-talon-num { writing-mode: horizontal-tb; }
+    .billet-coupe .billet-talon { animation-name: dechire-bas; }
+    .billet-infos { grid-template-columns: repeat(2, auto); }
+  }
 
   .evitement { position: absolute; inset-inline-start: -999px; top: .5rem; background: var(--color-encre); color: var(--color-papier); padding: .75rem 1rem; z-index: 10; }
   .evitement:focus { inset-inline-start: .5rem; }

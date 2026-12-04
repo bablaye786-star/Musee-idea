@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { objetsDe } from "./salles.js";
 import { useVisite } from "./visite.js";
-import { t, nomSalle } from "./i18n.js";
+import { t, tr, nomSalle } from "./i18n.js";
 import { salles } from "./data/musee.json";
+import lieux from "./data/lieux.json";
 
 // Deux plans du même bâtiment : en largeur (ordinateur, 1000 × 700) et en hauteur (téléphone, 600 × 1000).
 const PLANS = {
@@ -68,17 +69,20 @@ export default function Plan() {
             <pattern id="coupole" width="26" height="26" patternUnits="userSpaceOnUse">
               <path d="M13 0L26 13L13 26L0 13Z" fill="none" stroke="#8c7a5a" strokeWidth="1.3" /><circle cx="13" cy="13" r="2.2" fill="#f3dfae" opacity=".55" />
             </pattern>
-            <radialGradient id="lumiere-atrium"><stop offset="0" stopColor="#f6dfa4" stopOpacity=".45" /><stop offset="1" stopColor="#f6dfa4" stopOpacity="0" /></radialGradient>
+            <linearGradient id="voile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0c0a08" stopOpacity=".85" /><stop offset=".45" stopColor="#0c0a08" stopOpacity=".35" /><stop offset="1" stopColor="#0c0a08" stopOpacity=".75" /></linearGradient>
+            <radialGradient id="lumiere-atrium"><stop offset=".6" stopColor="#0c0a08" stopOpacity="0" /><stop offset="1" stopColor="#0c0a08" stopOpacity=".6" /></radialGradient>
           </defs>
           <rect width={P.l} height={P.h} fill="#191612" />
           <rect x="20" y="20" width={P.l - 40} height={P.h - 40} fill="url(#dalles)" />
-          {/* Atrium à coupole ajourée */}
-          <circle cx={ax} cy={ay} r={ar} fill="url(#coupole)" stroke="#a88b55" strokeWidth="3" />
-          <circle cx={ax} cy={ay} r={ar} fill="url(#lumiere-atrium)" />
+          {/* Atrium : photo réelle d'une verrière de musée */}
+          <clipPath id="clip-atrium"><circle cx={ax} cy={ay} r={ar} /></clipPath>
+          <circle cx={ax} cy={ay} r={ar} fill="#2d2924" />
+          <image href={lieux.atrium.src} x={ax - ar} y={ay - ar} width={ar * 2} height={ar * 2} preserveAspectRatio="xMidYMid slice" clipPath="url(#clip-atrium)" />
+          <circle cx={ax} cy={ay} r={ar} fill="url(#lumiere-atrium)" stroke="#e3c77d" strokeWidth="4" />
           <text x={ax} y={ay + 6} textAnchor="middle" className="plan-legende">{t("Atrium")}</text>
           {/* Annotations, comme sur un relevé d'architecte */}
-          <path d={`M${ax + ar * 0.7} ${ay - ar * 0.7}l40 -30h30`} className="plan-annotation" />
-          <text x={ax + ar * 0.7 + 74} y={ay - ar * 0.7 - 26} className="plan-annotation-texte">{t("coupole ajourée")}</text>
+          {P.l > P.h && <path d={`M${ax} ${ay + ar}v22`} className="plan-annotation" />}
+          {P.l > P.h && <text x={ax} y={ay + ar + 42} textAnchor="middle" className="plan-annotation-texte">{t("verrière")}</text>}
           <path d={`M${P.l / 2} ${P.h - 20}v16`} className="plan-annotation" />
           <text x={P.l / 2 + 10} y={P.h - 6} className="plan-annotation-texte">{t("entrée")}</text>
           {salles.map((s, i) => {
@@ -88,7 +92,11 @@ export default function Plan() {
             return (
               <a key={s.id} href={`#/salle/${s.id}`} className={`piece ${cible?.id === s.id ? "piece-cible" : ""}`} onClick={(e) => plonger(e, s.id)}
                 aria-label={t("Salle {n} : {nom}, {vus} sur {total} objets vus", { n: i + 1, nom: nomSalle(s.id), vus: n, total: liste.length })}>
+                <clipPath id={`clip-${s.id}`}><rect x={p.x} y={p.y} width={p.w} height={p.h} /></clipPath>
                 <rect x={p.x} y={p.y} width={p.w} height={p.h} className={s.id === "futur" ? "sol sol-futur" : "sol"} />
+                <image href={lieux.salles[s.id].src} x={p.x} y={p.y} width={p.w} height={p.h} preserveAspectRatio="xMidYMid slice" clipPath={`url(#clip-${s.id})`} className="photo-salle" />
+                <rect x={p.x} y={p.y} width={p.w} height={p.h} fill="url(#voile)" clipPath={`url(#clip-${s.id})`} />
+                <rect x={p.x} y={p.y} width={p.w} height={p.h} className="contour-salle" />
                 <text x={p.x + 18} y={p.y + 34} className="plan-numero">{t("Salle {n}", { n: i + 1 })}</text>
                 <text x={p.x + 18} y={p.y + 66} className="plan-nom">{nomSalle(s.id)}</text>
                 <Vitrines p={p} liste={liste} vus={vus} />
@@ -102,6 +110,7 @@ export default function Plan() {
         </svg>
       </div>
       <div aria-hidden="true" className={`nuages ${cible ? "nuages-plonge" : ""}`} />
+      <p className="plan-credit">{t("Atrium")} : {tr(lieux.atrium.legende)}. {lieux.atrium.auteur}, <a href={lieux.atrium.page} className="underline underline-offset-2">{lieux.atrium.licence}</a></p>
     </div>
   );
 }

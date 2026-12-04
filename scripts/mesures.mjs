@@ -4,6 +4,7 @@
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { gzipSync } from "node:zlib";
+import { register } from "node:module";
 
 const DIST = process.argv[2] ?? "dist";
 if (!existsSync(DIST)) { console.error(`Dossier ${DIST} absent : lancer d'abord « npm run build ».`); process.exit(1); }
@@ -28,16 +29,14 @@ const enCache = liste.map((u) => (u === "/" ? "/index.html" : u)).map((u) => lig
 console.log(`\n2. Cache hors ligne : ${liste.length} adresses, ${ko(somme(enCache, "brut"))} (sans compression).`);
 console.log("   Polices .woff exclues : les navigateurs récents utilisent .woff2.");
 
-// Le guide est chargé par Vite pour lire musee.json comme dans le site.
-const { createServer } = await import("vite");
-const serveur = await createServer({ server: { middlewareMode: true }, appType: "custom", logLevel: "error" });
-const { repondre } = await serveur.ssrLoadModule("/src/features/assistant/moteur.js");
+// Le guide est chargé directement ; json-esm.mjs lit les .json comme Vite.
+register("./json-esm.mjs", import.meta.url);
+const { repondre } = await import("../src/features/assistant/moteur.js");
 const questions = ["Comment avoir de l'eau avec le brouillard ?", "Un vaccin contre le paludisme", "Qu'est-ce qui date de 2015 ?", "avant 2010", "bonjour", "où est la salle santé ?", "une visite de la salle terre", "recette du couscous", "les étoiles et l'univers", "énergie du soleil au Maroc"];
 for (let i = 0; i < 200; i++) repondre(questions[i % questions.length]);
 const N = 5000, t = performance.now();
 for (let i = 0; i < N; i++) repondre(questions[i % questions.length]);
 const ms = (performance.now() - t) / N;
-await serveur.close();
 const donnees = readFileSync("src/data/musee.json").length;
 
 console.log("\n3. Guide (Node, cette machine)");

@@ -2,7 +2,7 @@
 // CSS 3D seulement (aucune bibliothèque). Clavier (flèches), glisser au doigt, boutons et points ; annonce pour lecteur d'écran.
 import { useRef, useState } from "react";
 import { useVisite, aimer } from "./visite.js";
-import { t, fiche } from "./i18n.js";
+import { t, tr, fiche } from "./i18n.js";
 
 const Chevron = ({ sens }) => (
   <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" className="galerie-chevron">
@@ -15,7 +15,7 @@ const Coeur = ({ plein }) => (
   </svg>
 );
 
-export default function Galerie({ objets, titre, arrivee = false }) {
+export default function Galerie({ objets, titre, arrivee = false, lieu = null }) {
   const [i, setI] = useState(0);
   const { aimes } = useVisite();
   const depart = useRef(null);
@@ -30,7 +30,8 @@ export default function Galerie({ objets, titre, arrivee = false }) {
   };
 
   return (
-    <section className={`galerie ${arrivee ? "galerie-arrivee" : ""}`} aria-roledescription={t("carrousel")} aria-label={titre} onKeyDown={touche}>
+    <section className={`galerie ${arrivee ? "galerie-arrivee" : ""} ${lieu ? "galerie-photo" : ""}`} style={lieu ? { "--fond": `url(${lieu.src})` } : undefined}
+      aria-roledescription={t("carrousel")} aria-label={titre} onKeyDown={touche}>
       <div aria-hidden="true" className="galerie-spots" />
       <div className="galerie-scene"
         onPointerDown={(e) => { depart.current = e.clientX; }}
@@ -50,8 +51,9 @@ export default function Galerie({ objets, titre, arrivee = false }) {
             <article key={o.id} className={`cadre-galerie ${d === 0 ? "cadre-actif" : ""}`} aria-hidden={d !== 0}
               onClick={() => d !== 0 && aller(k)}
               style={{ "--d": d, "--ad": ad, zIndex: 20 - ad, opacity: ad > 2 ? 0 : 1, pointerEvents: ad > 2 ? "none" : undefined }}>
-              <div className="cadre-dore">
-                <div className={`passe-partout ${o.image?.illustration ? "" : "passe-photo"}`}>
+              {/* Objet réel : tableau dans un cadre doré. Objet imaginé : hologramme projeté dans une vitrine en verre, au-dessus de son socle. */}
+              <div className={o.futur ? "vitrine-verre" : "cadre-dore"}>
+                <div className={o.futur ? "fond-vitrine holo" : `passe-partout ${o.image?.illustration ? "" : "passe-photo"}`}>
                   {o.image && <img src={o.image.src} alt="" loading="lazy" draggable="false" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} />}
                 </div>
                 <div className="cartel">
@@ -76,6 +78,7 @@ export default function Galerie({ objets, titre, arrivee = false }) {
           <li key={o.id}><button type="button" onClick={() => aller(k)} aria-label={t("Objet {n} : {nom}", { n: k + 1, nom: fiche(o).nom })} aria-current={k === i ? "true" : undefined} /></li>
         ))}
       </ol>
+      {lieu && <p className="galerie-credit">{t("Salle photographiée")} : {tr(lieu.legende)}. {lieu.auteur}, <a href={lieu.page} className="underline underline-offset-2">{lieu.licence}</a></p>}
       <p className="sr-only" aria-live="polite">{t("{n} sur {total} : {nom}", { n: i + 1, total: n, nom: fiche(actif).nom })}</p>
     </section>
   );

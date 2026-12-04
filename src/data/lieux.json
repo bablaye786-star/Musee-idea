@@ -1,0 +1,71 @@
+{
+ "_note": "Photos réelles de salles de musée (Wikimedia Commons), téléchargées par scripts/images.ps1. Aucune image générée par IA.",
+ "atrium": {
+  "src": "/images/lieu-atrium.jpg",
+  "legende": {
+   "fr": "La Great Court du British Museum à Londres, sous sa verrière",
+   "en": "The Great Court of the British Museum in London, under its glass roof",
+   "ar": "الفناء الكبير في المتحف البريطاني بلندن، تحت سقفه الزجاجي"
+  },
+  "auteur": "Andrew Dunn",
+  "licence": "CC BY-SA 2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:British_Museum_Great_Court_roof.jpg"
+ },
+ "salles": {
+  "eau": {
+   "src": "/images/lieu-eau.jpg",
+   "legende": {
+    "fr": "Couloir de la Galerie des Offices, Florence",
+    "en": "Hallway of the Uffizi Gallery, Florence",
+    "ar": "رواق معرض أوفيزي، فلورنسا"
+   },
+   "auteur": "Petar Milošević",
+   "licence": "CC BY-SA 4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Uffizi_Gallery_hallway.JPG"
+  },
+  "sante": {
+   "src": "/images/lieu-sante.jpg",
+   "legende": {
+    "fr": "La Grande Galerie du Louvre vers 1840, gravure de Thomas Allom",
+    "en": "The Grand Gallery of the Louvre around 1840, engraving by Thomas Allom",
+    "ar": "الرواق الكبير في متحف اللوفر نحو 1840، نقش توماس ألوم"
+   },
+   "auteur": "Thomas Allom",
+   "licence": "Domaine public",
+   "page": "https://commons.wikimedia.org/wiki/File:Grande_Galerie_Louvre_by_Thomas_Allom.jpg"
+  },
+  "savoir": {
+   "src": "/images/lieu-savoir.jpg",
+   "legende": {
+    "fr": "La Long Room de la bibliothèque de Trinity College, Dublin",
+    "en": "The Long Room of the Trinity College library, Dublin",
+    "ar": "القاعة الطويلة في مكتبة كلية ترينيتي، دبلن"
+   },
+   "auteur": "Diliff",
+   "licence": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg"
+  },
+  "terre": {
+   "src": "/images/lieu-terre.jpg",
+   "legende": {
+    "fr": "Le grand hall du Natural History Museum, Londres",
+    "en": "The main hall of the Natural History Museum, London",
+    "ar": "القاعة الرئيسية في متحف التاريخ الطبيعي، لندن"
+   },
+   "auteur": "Diliff",
+   "licence": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Natural_History_Museum_Main_Hall,_London,_UK_-_Diliff.jpg"
+  },
+  "futur": {
+   "src": "/images/lieu-futur.jpg",
+   "legende": {
+    "fr": "La Great Court du British Museum, verre et acier, Londres",
+    "en": "The Great Court of the British Museum, glass and steel, London",
+    "ar": "الفناء الكبير في المتحف البريطاني، زجاج وفولاذ، لندن"
+   },
+   "auteur": "Diliff",
+   "licence": "CC BY-SA 3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:British_Museum_Great_Court,_London,_UK_-_Diliff.jpg"
+  }
+ }
+}

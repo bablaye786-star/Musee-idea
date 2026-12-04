@@ -172,7 +172,7 @@ export default function Assistant() {
       <form className="mt-6 flex flex-wrap gap-2" onSubmit={(e) => { e.preventDefault(); demander(question); }}>
         <label htmlFor="q" className="sr-only">{t("Votre question")}</label>
         <input id="q" ref={champ} value={question} onChange={(e) => setQuestion(e.target.value)} placeholder={t("Votre question, en français, anglais ou arabe")} autoComplete="off" dir="auto"
-          className="min-h-12 min-w-0 flex-1 rounded-full border-[1.5px] border-encre/50 bg-[#1f1a14] px-5 py-3 placeholder:text-encre/50" />
+          className="min-h-12 min-w-0 flex-1 rounded-full border-[1.5px] border-encre/50 bg-[var(--surface)] px-5 py-3 placeholder:text-encre/50" />
         <button className="bouton">{t("Demander")}</button>
       </form>
       <p className="mt-4 text-sm">{t("Exemples :")}</p>
