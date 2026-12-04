@@ -185,7 +185,6 @@
   "Tous les objets de la salle": "All the objects in the room",
   "Plan du musée vu du dessus": "Museum map seen from above",
   "Atrium": "Atrium",
-  "coupole ajourée": "latticed dome",
   "entrée": "entrance",
   "Salle {n} : {nom}, {vus} sur {total} objets vus": "Room {n}: {nom}, {vus} of {total} objects seen",
   "Touchez une salle : la caméra descend jusqu'à elle.": "Tap a room: the camera flies down to it.",
@@ -196,7 +195,12 @@
   "Permanentes, éphémère du jour, collections insolites": "Permanent, today's temporary show, unusual collections",
   "Les objets de 2006 à 2046, dans l'ordre": "The objects from 2006 to 2046, in order",
   "Une fiche au hasard": "A random item",
-  "Ce que le site consomme, mesuré en direct": "What the site uses, measured live"
+  "Ce que le site consomme, mesuré en direct": "What the site uses, measured live",
+  "Les réussites de l'Humanité · 2006 → 2046": "Humanity's achievements · 2006 → 2046",
+  "Explorer le musée": "Explore the museum",
+  "Découvrir · Salles · Roulette · Guide": "Discover · Rooms · Roulette · Guide",
+  "Salle photographiée": "Room photographed",
+  "verrière": "glass roof"
  },
  "ar": {
   ", dans la même salle": "، في القاعة نفسها",
@@ -383,7 +387,6 @@
   "Tous les objets de la salle": "كل أشياء القاعة",
   "Plan du musée vu du dessus": "خريطة المتحف من الأعلى",
   "Atrium": "البهو",
-  "coupole ajourée": "قبة مخرّمة",
   "entrée": "المدخل",
   "Salle {n} : {nom}, {vus} sur {total} objets vus": "القاعة {n}: {nom}، شوهد {vus} من {total}",
   "Touchez une salle : la caméra descend jusqu'à elle.": "المس قاعة: تنزل الكاميرا إليها.",
@@ -394,6 +397,11 @@
   "Permanentes, éphémère du jour, collections insolites": "دائمة، معرض اليوم المؤقت، مجموعات غير مألوفة",
   "Les objets de 2006 à 2046, dans l'ordre": "الأشياء من 2006 إلى 2046 بالترتيب",
   "Une fiche au hasard": "بطاقة عشوائية",
-  "Ce que le site consomme, mesuré en direct": "ما يستهلكه الموقع، مقيس مباشرة"
+  "Ce que le site consomme, mesuré en direct": "ما يستهلكه الموقع، مقيس مباشرة",
+  "Les réussites de l'Humanité · 2006 → 2046": "إنجازات البشرية · 2006 ← 2046",
+  "Explorer le musée": "استكشف المتحف",
+  "Découvrir · Salles · Roulette · Guide": "اكتشف · القاعات · الروليت · الدليل",
+  "Salle photographiée": "القاعة المصوَّرة",
+  "verrière": "سقف زجاجي"
  }
 }

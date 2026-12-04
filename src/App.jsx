@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { salles, objets } from "./data/musee.json";
 import { useVisite, voir, aimer, cadeau } from "./visite.js";
 import { useEnLigne, useTaille, TAILLES } from "./reglages.js";
-import { t, fiche, nomSalle, useLangue, choisirLangue, LANGUES, langueActuelle } from "./i18n.js";
+import { t, tr, fiche, nomSalle, useLangue, choisirLangue, LANGUES, langueActuelle } from "./i18n.js";
 import { Etiquette, Vitrine, Rangee, trouver, numSalle, statut, studio } from "./composants.jsx";
 import Roue from "./features/casino";
 import { chances, raison, voisins } from "./features/casino/conseil.js";
@@ -12,6 +12,7 @@ import Mesures from "./pages/Mesures.jsx";
 import { objetsDe, SALLE_FUTUR } from "./salles.js";
 import Galerie from "./galerie.jsx";
 import Plan from "./plan.jsx";
+import lieux from "./data/lieux.json";
 
 // Deux objets par salle (un repère réel, une invention), puis la salle 2046 pour finir.
 const parcours = ["01", "04", "07", "09", "13", "15", "16", "20", "23"];
@@ -40,6 +41,13 @@ function Jackpot() {
     </p>
   );
 }
+
+const Etincelle = () => (
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" className="inline-block shrink-0 align-[-3px]"><path d="M12 1.5C12.8 8.5 15.5 11.2 22.5 12C15.5 12.8 12.8 15.5 12 22.5C11.2 15.5 8.5 12.8 1.5 12C8.5 11.2 11.2 8.5 12 1.5Z" fill="currentColor" /></svg>
+);
+const Fleche = () => (
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" className="rtl:-scale-x-100"><path d="M4 12h15M14 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
 
 // Compteur d'années : 2006 → 2046 à l'ouverture de l'accueil (fixe si l'appareil demande moins d'animations).
 function Compteur() {
@@ -79,26 +87,19 @@ function Accueil() {
   return (
     <>
       <Jackpot />
-      <section className="scene">
-        <div aria-hidden="true" className="lumiere" />
-        <div className="relative grid items-center gap-8 md:grid-cols-[1.1fr_1fr]">
-          <div>
-            <p className="font-titre italic text-[#f4efe6]/80">{t("Nouakchott · Catalogue des réussites · 2006 à 2046")}</p>
-            <Compteur />
-            <h1 className="titre mt-3 text-[#f4efe6]">{t("Les réussites de l'Humanité, de 2006 à 2046")}</h1>
-            <p className="mt-4 text-[#f4efe6]/90">{t("Vous revenez de 2046 et vos souvenirs s'effacent déjà. Cinq salles, vingt-trois objets : certains ont existé, d'autres sont imaginés.")}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href="#/visite/1" className="bouton">{t("Commencer la visite")}</a>
-              <a href="#/roue" className="bouton-clair">{t("Tenter la roulette")}</a>
-            </div>
+      <section className="hero" style={{ "--fond": `url(${lieux.salles.eau.src})` }}>
+        <div className="hero-texte">
+          <p className="hero-sur"><Etincelle /> {t("Les réussites de l'Humanité · 2006 → 2046")}</p>
+          <Compteur />
+          <h1 className="hero-titre">{t("Les réussites de l'Humanité, de 2006 à 2046")}</h1>
+          <p className="hero-intro">{t("Vous revenez de 2046 et vos souvenirs s'effacent déjà. Cinq salles, vingt-trois objets : certains ont existé, d'autres sont imaginés.")}</p>
+          <div className="mt-7 flex flex-wrap items-center gap-4">
+            <a href="#/visite/1" className="bouton-hero">{t("Explorer le musée")} <Fleche /></a>
+            <a href="#/roue" className="lien-hero">{t("Tenter la roulette")}</a>
           </div>
-          <figure className="piedestal hidden md:block">
-            <span className="studio studio-noir block">
-              <img src="/images/13.jpg" alt={t("Miroirs du télescope James Webb en essai")} className="aspect-[3/2] w-full object-cover" />
-            </span>
-            <figcaption className="mt-3"><Etiquette className="balance">N° 13 · {fiche(trouver("13")).nom} · 2021</Etiquette></figcaption>
-          </figure>
         </div>
+        <p aria-hidden="true" className="hero-bas"><Etincelle /><span className="hero-ligne" /><span>{t("Découvrir · Salles · Roulette · Guide")}</span></p>
+        <p className="hero-credit">{t("Photo")} : {tr(lieux.salles.eau.legende)}, {lieux.salles.eau.auteur}, <a className="lien" href={lieux.salles.eau.page}>{lieux.salles.eau.licence}</a></p>
       </section>
 
       <h2 className="mt-10 font-titre text-3xl">{t("Plan du musée")}</h2>
@@ -111,7 +112,7 @@ function Accueil() {
           <a href="#/expos" className="lien text-sm">{t("Toutes les expositions")}</a>
         </div>
       </section>
-      <div className="mt-4"><Galerie objets={enVitrine.map(trouver)} titre={t("En vitrine")} /></div>
+      <div className="mt-4"><Galerie objets={enVitrine.map(trouver)} titre={t("En vitrine")} lieu={lieux.salles.savoir} /></div>
 
       <PourVous />
 
@@ -136,14 +137,14 @@ function Ligne({ o, vu }) {
   );
 }
 
-function Liste({ titre, texte, liste, planche, galerie = false }) {
+function Liste({ titre, texte, liste, planche, galerie = false, lieu = null }) {
   const { vus } = useVisite();
   return (
     <>
       {planche && <p className="planche">{planche}</p>}
       <h1 className="titre mt-2">{titre}</h1>
       {texte && <p className="mt-3 max-w-xl">{texte}</p>}
-      {galerie && <div className="mt-6"><Galerie arrivee objets={liste} titre={titre} /></div>}
+      {galerie && <div className="mt-6"><Galerie arrivee objets={liste} titre={titre} lieu={lieu} /></div>}
       {galerie && <h2 className="mt-10 font-titre text-2xl">{t("Tous les objets de la salle")}</h2>}
       <ul className="mt-6 divide-y divide-encre/30 border-y border-encre/30">
         {liste.map((o) => <Ligne key={o.id} o={o} vu={vus.includes(o.id)} />)}
@@ -353,7 +354,7 @@ export default function App() {
   const objet = trouver(type === "visite" ? parcours[id - 1] : id);
   let page = <Perdu />;
   if (!type) page = <Accueil />;
-  else if (type === "salle" && salle) page = <Liste galerie planche={t("Salle {n}", { n: numSalle(id) })} titre={nomSalle(id)} texte={id === SALLE_FUTUR ? t("Tous les objets imaginés, de 2029 à 2046 : ils n'existent pas encore en 2026. À vous de les construire.") : null} liste={objetsDe(id)} />;
+  else if (type === "salle" && salle) page = <Liste galerie lieu={lieux.salles[id]} planche={t("Salle {n}", { n: numSalle(id) })} titre={nomSalle(id)} texte={id === SALLE_FUTUR ? t("Tous les objets imaginés, de 2029 à 2046 : ils n'existent pas encore en 2026. À vous de les construire.") : null} liste={objetsDe(id)} />;
   else if (type === "frise") page = <Liste titre={t("La frise, 2006 à 2046")} texte={t("Les souvenirs non visités s'effacent. Ouvrez une fiche pour lui rendre ses couleurs.")} liste={[...objets].sort((a, b) => a.annee - b.annee)} />;
   else if ((type === "objet" || type === "visite") && objet) page = <Objet key={objet.id} objet={objet} etape={type === "visite" ? Number(id) : 0} />;
   else if (type === "expos") page = <Expositions />;

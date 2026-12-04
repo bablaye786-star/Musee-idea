@@ -8,7 +8,14 @@ $images = @(
   @{ n = "18"; f = "Line3862_-_Flickr_-_NOAA_Photo_Library.jpg"; w = "?width=1280" },
   # Ancêtres réels des objets imaginés (affichés « Aujourd'hui, déjà » sur la fiche)
   @{ n = "10a"; f = "Malaria_rapid_diagnostic_test_3.jpg"; w = "?width=900" },
-  @{ n = "22a"; f = "Windcatcher_at_Ganjali_Khan_Complex,_Kerman.jpg"; w = "?width=900" }
+  @{ n = "22a"; f = "Windcatcher_at_Ganjali_Khan_Complex,_Kerman.jpg"; w = "?width=900" },
+  # Vraies salles de musée (fonds des salles, accueil, atrium du plan)
+  @{ n = "lieu-atrium"; f = "British_Museum_Great_Court_roof.jpg"; w = "?width=700" },
+  @{ n = "lieu-eau"; f = "Uffizi_Gallery_hallway.JPG"; w = "?width=1280" },
+  @{ n = "lieu-sante"; f = "Grande_Galerie_Louvre_by_Thomas_Allom.jpg"; w = "?width=1100" },
+  @{ n = "lieu-savoir"; f = "Long_Room_Interior,_Trinity_College_Dublin,_Ireland_-_Diliff.jpg"; w = "?width=1100" },
+  @{ n = "lieu-terre"; f = "Natural_History_Museum_Main_Hall,_London,_UK_-_Diliff.jpg"; w = "?width=1100" },
+  @{ n = "lieu-futur"; f = "British_Museum_Great_Court,_London,_UK_-_Diliff.jpg"; w = "?width=1100" }
 )
 foreach ($i in $images) {
   $url = "https://commons.wikimedia.org/wiki/Special:FilePath/$($i.f)$($i.w)"
