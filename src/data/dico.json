@@ -174,7 +174,15 @@
   "Vous revenez de 2046 et vos souvenirs s'effacent déjà. Cinq salles, vingt-trois objets : certains ont existé, d'autres sont imaginés.": "You are back from 2046 and your memories are already fading. Five rooms, twenty-three objects: some existed, others are imagined.",
   "Aujourd'hui, déjà": "Already today",
   "Le point de départ réel de cet objet imaginé": "The real starting point of this imagined object",
-  "Aujourd'hui · réel": "Today · real"
+  "Aujourd'hui · réel": "Today · real",
+  "carrousel": "carousel",
+  "Voir la fiche": "See the item",
+  "Objet précédent": "Previous object",
+  "Objet suivant": "Next object",
+  "J'aime « {nom} »": "Like “{nom}”",
+  "Objet {n} : {nom}": "Object {n}: {nom}",
+  "{n} sur {total} : {nom}": "{n} of {total}: {nom}",
+  "Tous les objets de la salle": "All the objects in the room"
  },
  "ar": {
   ", dans la même salle": "، في القاعة نفسها",
@@ -350,6 +358,14 @@
   "Vous revenez de 2046 et vos souvenirs s'effacent déjà. Cinq salles, vingt-trois objets : certains ont existé, d'autres sont imaginés.": "عدتَ من عام 2046 وذكرياتك بدأت تتلاشى. خمس قاعات وثلاثة وعشرون شيئًا: بعضها وُجد فعلًا، وبعضها متخيَّل.",
   "Aujourd'hui, déjà": "اليوم بالفعل",
   "Le point de départ réel de cet objet imaginé": "نقطة الانطلاق الحقيقية لهذا الشيء المتخيَّل",
-  "Aujourd'hui · réel": "اليوم · حقيقي"
+  "Aujourd'hui · réel": "اليوم · حقيقي",
+  "carrousel": "عرض دوّار",
+  "Voir la fiche": "اعرض البطاقة",
+  "Objet précédent": "الشيء السابق",
+  "Objet suivant": "الشيء التالي",
+  "J'aime « {nom} »": "أعجبني «{nom}»",
+  "Objet {n} : {nom}": "الشيء {n}: {nom}",
+  "{n} sur {total} : {nom}": "{n} من {total}: {nom}",
+  "Tous les objets de la salle": "كل أشياء القاعة"
  }
 }

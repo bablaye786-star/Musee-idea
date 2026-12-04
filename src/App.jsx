@@ -10,6 +10,7 @@ import Assistant from "./features/assistant";
 import Expositions from "./pages/Expositions.jsx";
 import Mesures from "./pages/Mesures.jsx";
 import { objetsDe, SALLE_FUTUR } from "./salles.js";
+import Galerie from "./galerie.jsx";
 
 // Deux objets par salle (un repère réel, une invention), puis la salle 2046 pour finir.
 const parcours = ["01", "04", "07", "09", "13", "15", "16", "20", "23"];
@@ -92,10 +93,8 @@ function Accueil() {
           <h2 id="en-vitrine" className="font-titre text-3xl">{t("En vitrine")}</h2>
           <a href="#/expos" className="lien text-sm">{t("Toutes les expositions")}</a>
         </div>
-        <Rangee label={t("En vitrine")}>
-          {enVitrine.map((id) => <li key={id}><Vitrine o={trouver(id)} /></li>)}
-        </Rangee>
       </section>
+      <div className="mt-4"><Galerie objets={enVitrine.map(trouver)} titre={t("En vitrine")} /></div>
 
       <PourVous />
 
@@ -137,14 +136,16 @@ function Ligne({ o, vu }) {
   );
 }
 
-function Liste({ titre, texte, liste, planche }) {
+function Liste({ titre, texte, liste, planche, galerie = false }) {
   const { vus } = useVisite();
   return (
     <>
       {planche && <p className="planche">{planche}</p>}
       <h1 className="titre mt-2">{titre}</h1>
       {texte && <p className="mt-3 max-w-xl">{texte}</p>}
-      <ul className="mt-8 divide-y divide-encre/30 border-y border-encre/30">
+      {galerie && <div className="mt-6"><Galerie objets={liste} titre={titre} /></div>}
+      {galerie && <h2 className="mt-10 font-titre text-2xl">{t("Tous les objets de la salle")}</h2>}
+      <ul className="mt-6 divide-y divide-encre/30 border-y border-encre/30">
         {liste.map((o) => <Ligne key={o.id} o={o} vu={vus.includes(o.id)} />)}
       </ul>
     </>
@@ -310,7 +311,7 @@ export default function App() {
   const objet = trouver(type === "visite" ? parcours[id - 1] : id);
   let page = <Perdu />;
   if (!type) page = <Accueil />;
-  else if (type === "salle" && salle) page = <Liste planche={t("Salle {n}", { n: numSalle(id) })} titre={nomSalle(id)} texte={id === SALLE_FUTUR ? t("Tous les objets imaginés, de 2029 à 2046 : ils n'existent pas encore en 2026. À vous de les construire.") : null} liste={objetsDe(id)} />;
+  else if (type === "salle" && salle) page = <Liste galerie planche={t("Salle {n}", { n: numSalle(id) })} titre={nomSalle(id)} texte={id === SALLE_FUTUR ? t("Tous les objets imaginés, de 2029 à 2046 : ils n'existent pas encore en 2026. À vous de les construire.") : null} liste={objetsDe(id)} />;
   else if (type === "frise") page = <Liste titre={t("La frise, 2006 à 2046")} texte={t("Les souvenirs non visités s'effacent. Ouvrez une fiche pour lui rendre ses couleurs.")} liste={[...objets].sort((a, b) => a.annee - b.annee)} />;
   else if ((type === "objet" || type === "visite") && objet) page = <Objet key={objet.id} objet={objet} etape={type === "visite" ? Number(id) : 0} />;
   else if (type === "expos") page = <Expositions />;

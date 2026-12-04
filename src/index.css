@@ -15,6 +15,7 @@ main:focus { outline: none; }
 /* Animations : discrètes, et toutes coupées si l'utilisateur réduit les animations. */
 @keyframes entre { from { opacity: 0; transform: translateY(8px); } }
 @keyframes monte { from { opacity: 0; transform: translateY(16px); } }
+@keyframes flotte { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
 @keyframes balance { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
 @keyframes lumiere { to { background-position: 240px 90px, -105px 270px, 460px 170px; } }
 .page { animation: entre .35s ease-out both; }
@@ -129,6 +130,46 @@ main:focus { outline: none; }
     background: #fbf8f2; box-shadow: 6px 6px 0 rgb(27 26 23 / .2); font-family: var(--font-mono); font-weight: 600; rotate: -4deg; }
   .carte strong { place-self: center; font-family: var(--font-titre); font-size: 3.5rem; color: var(--color-terre); }
   .carte span:last-child { justify-self: end; rotate: 180deg; }
+
+  /* Galerie 3D : mur sombre, spots au plafond, parquet en perspective, cadres dorés avec passe-partout. */
+  .galerie { --carte: min(14rem, 56vw); --pas: min(11rem, 34vw); --sens: 1; position: relative; overflow: hidden; margin-inline: -1rem; padding: 2.2rem 0 1.4rem;
+    background: linear-gradient(#24211d, #1a1815 64%, #4a3019 64.2%, #6c4426); color: var(--color-papier); isolation: isolate; }
+  [dir="rtl"] .galerie { --sens: -1; }
+  .galerie::after { content: ""; position: absolute; inset: 64% -30% 0; z-index: -1; transform-origin: top; transform: perspective(500px) rotateX(48deg);
+    background: linear-gradient(rgb(0 0 0 / .55), rgb(0 0 0 / 0) 55%), repeating-linear-gradient(90deg, #8b5b34 0 46px, #74492a 46px 48px, #946338 48px 94px, #6c4426 94px 96px); }
+  .galerie-spots { position: absolute; inset: 0 0 36%; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 18% 70% at 50% 0%, rgb(255 226 170 / .22), transparent 70%),
+      radial-gradient(ellipse 12% 55% at 18% 0%, rgb(255 226 170 / .1), transparent 70%), radial-gradient(ellipse 12% 55% at 82% 0%, rgb(255 226 170 / .1), transparent 70%),
+      radial-gradient(circle at 50% 4px, #fff4d6 0 3px, transparent 4px), radial-gradient(circle at 18% 4px, #fff4d6 0 2px, transparent 3px), radial-gradient(circle at 82% 4px, #fff4d6 0 2px, transparent 3px); }
+  .galerie-scene { position: relative; height: calc(var(--carte) * 1.25 + 6.2rem); perspective: 1100px; touch-action: pan-y; user-select: none; }
+  .galerie-socle { position: absolute; left: 50%; bottom: -1.1rem; width: calc(var(--carte) * 1.8); height: 2.6rem; transform: translateX(-50%); border-radius: 50%;
+    background: radial-gradient(ellipse at 50% 40%, #6e4d2e, #3b2817 60%, #1d140c); box-shadow: 0 10px 22px rgb(0 0 0 / .6); }
+  .cadre-galerie { position: absolute; left: 50%; top: 0; width: var(--carte); margin-inline-start: calc(var(--carte) / -2); cursor: pointer;
+    transform: translateX(calc(var(--d) * var(--pas) * var(--sens))) translateZ(calc(var(--ad) * -150px)) rotateY(calc(var(--d) * var(--sens) * -30deg));
+    filter: brightness(calc(1 - var(--ad) * .28)); transition: transform .7s cubic-bezier(.2, .75, .2, 1), filter .5s, opacity .4s; }
+  [dir="rtl"] .cadre-galerie { margin-inline-start: 0; margin-left: calc(var(--carte) / -2); }
+  .cadre-actif { cursor: default; }
+  .cadre-actif .cadre-dore { animation: flotte 5s ease-in-out infinite; }
+  .cadre-dore { padding: 7px; background: linear-gradient(145deg, #f3dc95, #a87d2d 35%, #f6e3a5 55%, #7d5a1c 80%, #d6b260);
+    box-shadow: 0 28px 34px -16px rgb(0 0 0 / .9), inset 0 0 0 1px rgb(0 0 0 / .35); }
+  .passe-partout { background: var(--color-papier); padding: 10px; }
+  .passe-partout img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; mix-blend-mode: multiply; }
+  .passe-photo img { object-fit: cover; mix-blend-mode: normal; }
+  .cartel { background: #1b1a17; padding: .45rem .6rem .6rem; }
+  .cartel > span:first-child { color: #e3c77d; }
+  .cartel-lien { display: inline-block; margin-top: .3rem; font-size: .85rem; color: #ecd592; text-decoration: underline; text-underline-offset: 3px; }
+  .galerie-nav { display: flex; align-items: center; gap: .25rem; width: fit-content; max-width: calc(100% - 2rem); margin: 2.2rem auto 0; padding: .25rem;
+    border: 1px solid rgb(244 239 230 / .3); border-radius: 999px; background: rgb(20 18 15 / .7); }
+  .galerie-nav button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 999px; transition: background .2s; }
+  .galerie-nav button:hover, .galerie-nav button[aria-pressed="true"] { background: rgb(244 239 230 / .14); color: #ecd592; }
+  [dir="rtl"] .galerie-chevron { transform: scaleX(-1); }
+  .galerie-titre { padding-inline: .6rem; font-family: var(--font-titre); font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .galerie-points { display: flex; justify-content: center; gap: .1rem; margin-top: .6rem; }
+  .galerie-points button { width: 1.6rem; height: 1.6rem; display: grid; place-items: center; }
+  .galerie-points button::before { content: ""; width: .45rem; height: .45rem; border-radius: 50%; background: rgb(244 239 230 / .35); transition: width .3s, background .3s; }
+  .galerie-points button[aria-current="true"]::before { width: 1.2rem; border-radius: 1rem; background: #ecd592; }
+  .galerie :focus-visible { outline-color: #ecd592; }
+  @media (min-width: 640px) { .galerie { --carte: 14rem; --pas: 11.5rem; } }
 
   .evitement { position: absolute; inset-inline-start: -999px; top: .5rem; background: var(--color-encre); color: var(--color-papier); padding: .75rem 1rem; z-index: 10; }
   .evitement:focus { inset-inline-start: .5rem; }
