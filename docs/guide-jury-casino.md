@@ -23,6 +23,7 @@
 10. **Easter egg** : le code Konami (↑ ↑ ↓ ↓ ← → ← → B A) offre 3 jetons « de la maison », une seule fois.
 11. **Easter egg** : taper « jackpot », « all in » ou « roulette » au guide.
 12. **Cartes** : donne de trois cartes au dos rouge, retournement en 3D, tapis vert, pari « Réel » ou « Imaginé », score, « Nouvelle donne ».
+13. **Ticket d'entrée** : à l'arrivée, on coupe son ticket (numéro, code-barres, tampon « Bonne visite », talon qui se détache) ; il comprend un premier jeton offert par la maison.
 
 **Accessibilité** : clavier, résultat annoncé aux lecteurs d'écran et focus sur la fiche proposée, vue à plat automatique si l'appareil demande moins d'animations, trois langues.
 

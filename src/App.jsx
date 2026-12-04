@@ -10,6 +10,7 @@ import Assistant from "./features/assistant";
 import Expositions from "./pages/Expositions.jsx";
 import Mesures from "./pages/Mesures.jsx";
 import APropos from "./pages/APropos.jsx";
+import Billet, { dejaEntre } from "./pages/Billet.jsx";
 import JeuCartes from "./features/casino/cartes.jsx";
 import Nour from "./features/assistant/accueil.jsx";
 import { objetsDe, SALLE_FUTUR } from "./salles.js";
@@ -323,7 +324,14 @@ function useApparition(cle) {
   }, [cle]);
 }
 
+// Avant d'entrer, on coupe son ticket (une fois par session).
 export default function App() {
+  const [entre, setEntre] = useState(dejaEntre);
+  if (!entre) return <Billet onEntrer={() => setEntre(true)} />;
+  return <Musee />;
+}
+
+function Musee() {
   const [[type = "", id], main] = useRoute();
   const langue = useLangue();
   const [message, setMessage] = useState("");

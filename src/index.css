@@ -35,6 +35,10 @@ main:focus { outline: none; }
 @keyframes scintille { 0%, 100% { opacity: 1; } 46% { opacity: 1; } 47% { opacity: .55; } 48% { opacity: .95; } 49% { opacity: .7; } 50% { opacity: 1; } }
 @keyframes balayage { from { transform: translateY(-110%); } to { transform: translateY(110%); } }
 @keyframes respire { 0%, 100% { opacity: .55; } 50% { opacity: .9; } }
+@keyframes dechire { 0% { transform: none; } 18% { transform: rotate(-3deg) translate(2px, -2px); } 32% { transform: rotate(2deg); } 100% { transform: translate(60px, 110vh) rotate(38deg); opacity: .6; } }
+@keyframes dechire-bas { 0% { transform: none; } 18% { transform: rotate(-2deg) translateY(2px); } 32% { transform: rotate(1.5deg); } 100% { transform: translate(30px, 110vh) rotate(24deg); opacity: .6; } }
+@keyframes tampon { 0% { opacity: 0; transform: rotate(-14deg) scale(2.2); } 60% { opacity: 1; transform: rotate(-14deg) scale(.94); } 100% { opacity: 1; transform: rotate(-14deg) scale(1); } }
+@keyframes entree-musee { to { transform: translateY(-14px) scale(1.04); opacity: 0; } }
 @keyframes lumiere { to { background-position: 240px 90px, -105px 270px, 460px 170px; } }
 .page { animation: entre .35s ease-out both; }
 .revele { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
@@ -366,6 +370,60 @@ main:focus { outline: none; }
   .nour-fermer { width: 2.5rem; height: 2.5rem; flex: none; border-radius: 50%; font-size: 1.4rem; line-height: 1; }
   @media (max-width: 640px) { .hero-actions { padding-inline-end: 4.5rem; } }
   .nour-fermer:hover { background: color-mix(in srgb, var(--color-encre) 12%, transparent); }
+
+  /* Billetterie : ticket papier à couper avant d'entrer. */
+  .billetterie { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; padding: 4.5rem 1rem 2rem; text-align: center; color: #f4efe6; overflow: hidden;
+    background: linear-gradient(rgb(10 8 6 / .78), rgb(10 8 6 / .92)), var(--fond) center / cover, #14110e; }
+  .billetterie-langues { position: absolute; top: .9rem; inset-inline-end: 1rem; display: flex; gap: .4rem; }
+  .billetterie-langue { min-height: 2.75rem; padding: 0 .8rem; border-radius: 999px; border: 1px solid rgb(244 239 230 / .35); font-size: .9rem; }
+  .billetterie-langue[aria-pressed="true"] { border-color: #e3c77d; color: #e3c77d; }
+  .billetterie-accueil { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .25em; text-transform: uppercase; color: #e3c77d; }
+  .billetterie-titre { font-family: var(--font-titre); font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.1; }
+  .billetterie-aide { max-width: 26rem; font-size: .85rem; color: rgb(244 239 230 / .7); }
+  .billetterie-bouton { margin-top: .4rem; }
+  .billet { display: flex; width: min(34rem, 100%); margin-top: .5rem; color: #2b2116; text-align: start; filter: drop-shadow(0 24px 30px rgb(0 0 0 / .6)); }
+  .billet-corps, .billet-talon { position: relative; background: linear-gradient(180deg, #f8f0dc, #ecdfc2);
+    background-image: linear-gradient(180deg, #f8f0dc, #ecdfc2), repeating-linear-gradient(45deg, transparent 0 6px, rgb(120 90 40 / .05) 6px 7px); background-blend-mode: multiply; }
+  .billet-corps { flex: 1; min-width: 0; padding: 1rem 1.1rem 1rem; border-radius: .6rem 0 0 .6rem; border: 1px solid #c9b48a; border-inline-end: 0; overflow: hidden; }
+  .billet-corps::before { content: ""; position: absolute; inset: .4rem; border: 1px solid rgb(138 100 24 / .45); border-radius: .35rem; pointer-events: none; }
+  .billet-musee { font-family: var(--font-titre); font-size: 1.6rem; line-height: 1; color: #7d1f2a; }
+  .billet-sous { margin-top: .25rem; font-size: .72rem; letter-spacing: .04em; }
+  .billet-type { display: inline-block; margin-top: .6rem; padding: .1rem .5rem; background: #2b2116; color: #f3e2b5; font-family: var(--font-mono); font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; }
+  .billet-infos { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: .2rem 1.2rem; margin-top: .7rem; }
+  .billet-infos dt { font-family: var(--font-mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+  .billet-infos dd { font-size: .9rem; font-weight: 600; }
+  .billet-note { margin-top: .5rem; font-size: .78rem; }
+  .billet-bas { display: flex; align-items: center; gap: .7rem; margin-top: .6rem; }
+  .billet-code { width: 7.5rem; height: 1.6rem; color: #2b2116; }
+  .billet-num { font-family: var(--font-mono); font-size: .75rem; letter-spacing: .1em; }
+  .billet-perfo { position: relative; width: 0; border-inline-start: 2px dashed #b49a6a; background: #ecdfc2; }
+  .billet-ciseaux { position: absolute; top: -1.6rem; left: -.75rem; width: 1.5rem; height: 1.5rem; color: #e3c77d; }
+  .billet-talon { flex: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; width: 7rem; padding: .8rem .4rem; border-radius: 0 .6rem .6rem 0; border: 1px solid #c9b48a; border-inline-start: 0; color: #2b2116; cursor: pointer; transform-origin: 0 100%; }
+  [dir="rtl"] .billet-corps { border-radius: 0 .6rem .6rem 0; }
+  [dir="rtl"] .billet-talon { border-radius: .6rem 0 0 .6rem; transform-origin: 100% 100%; }
+  [dir="rtl"] .billet-ciseaux { left: auto; right: -.75rem; }
+  .billet-talon-titre { font-family: var(--font-mono); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; }
+  .billet-talon-num { font-family: var(--font-mono); font-size: .7rem; writing-mode: vertical-rl; }
+  .billet-talon-an { font-family: var(--font-titre); font-size: 1.4rem; color: #7d1f2a; }
+  .billet-tampon { position: absolute; inset-inline-end: 1rem; top: 1.1rem; padding: .15rem .5rem; border: 3px double #b0283a; border-radius: .3rem; color: #b0283a;
+    font-family: var(--font-mono); font-size: .85rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; opacity: 0; transform: rotate(-14deg); pointer-events: none; }
+  .billet-coupe .billet-tampon { animation: tampon .35s ease-out forwards; }
+  .billet-coupe .billet-talon { animation: dechire .9s .3s ease-in forwards; }
+  .billet-coupe .billet { animation: entree-musee .45s 1s ease-in forwards; }
+  /* L'arabe ne s'espace pas lettre par lettre : les lettres doivent rester liées. */
+  [dir="rtl"] .billetterie-accueil, [dir="rtl"] .billet-type, [dir="rtl"] .billet-infos dt, [dir="rtl"] .billet-talon-titre, [dir="rtl"] .billet-tampon { letter-spacing: 0; }
+  @media (max-width: 480px) {
+    .billet { flex-direction: column; width: min(20rem, 100%); }
+    .billet-corps { border-radius: .6rem .6rem 0 0; border: 1px solid #c9b48a; border-bottom: 0; }
+    .billet-perfo { width: auto; height: 0; border-inline-start: 0; border-top: 2px dashed #b49a6a; }
+    .billet-ciseaux { top: -.75rem; left: -1.7rem; right: auto; }
+    [dir="rtl"] .billet-ciseaux { left: auto; right: -1.7rem; }
+    .billet-talon, [dir="rtl"] .billet-talon { flex-direction: row; width: auto; justify-content: space-between; padding: .7rem 1.1rem; border-radius: 0 0 .6rem .6rem; border: 1px solid #c9b48a; border-top: 0; transform-origin: 0 0; }
+    [dir="rtl"] .billet-corps { border-radius: .6rem .6rem 0 0; }
+    .billet-talon-num { writing-mode: horizontal-tb; }
+    .billet-coupe .billet-talon { animation-name: dechire-bas; }
+    .billet-infos { grid-template-columns: repeat(2, auto); }
+  }
 
   .evitement { position: absolute; inset-inline-start: -999px; top: .5rem; background: var(--color-encre); color: var(--color-papier); padding: .75rem 1rem; z-index: 10; }
   .evitement:focus { inset-inline-start: .5rem; }

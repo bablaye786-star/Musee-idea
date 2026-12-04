@@ -20,7 +20,7 @@ Il faut Node.js 20.19 ou plus (22 conseillé) et Git. Vérifier : `node -v` et `
     powershell -ExecutionPolicy Bypass -File scripts\images.ps1
     npm run dev
 
-Sur Windows PowerShell 5, lancer les commandes une par une : `&&` n'y fonctionne pas. La ligne `scripts\images.ps1` télécharge les photos de Wikimedia Commons qui ne sont pas dans le dépôt (objets 11, 16, 18, ancêtres 10 et 22, photos des salles), une seule fois.
+Sur Windows PowerShell 5, lancer les commandes une par une : `&&` n'y fonctionne pas. La ligne `scripts\images.ps1` télécharge les photos de Wikimedia Commons qui ne sont pas dans le dépôt (objets 11, 16, 18, ancêtres 10 et 22, photos des salles), une seule fois. Ces photos sont sous licence libre : il faut les envoyer sur GitHub (`git add public/images`) avant de déployer, sinon le site en ligne n'aura pas les photos des salles.
 
 Ouvrir l'adresse affichée (en général http://localhost:5173). Pour tester sur téléphone, sur le même Wi-Fi : `npm run dev -- --host`, puis ouvrir l'adresse « Network ».
 
@@ -34,6 +34,8 @@ Autres commandes :
 Les mêmes étapes (installation propre, tests, build, mesures) tournent sur GitHub à chaque envoi : `.github/workflows/ci.yml`, onglet « Actions » du dépôt.
 
 ## Navigation
+
+Comme dans un vrai musée, on coupe d'abord son ticket d'entrée : gratuit, sans inscription, en un geste, dans les trois langues. Il comprend un jeton pour la roulette et reste valable jusqu'à la fermeture de l'onglet. Le lien demandé (par exemple `#/roue`) s'ouvre juste après.
 
 Cinq entrées seulement, en bas de l'écran sur téléphone et en haut sur ordinateur : Plan (accueil), Visite, Roulette, Guide, Plus (expositions, frise, coup de dés, mesures, à propos). L'accueil montre le plan du musée vu du ciel : toucher une salle fait plonger la caméra jusqu'à elle, puis la galerie de la salle s'ouvre à hauteur d'yeux. Sous le plan, le jeu de cartes. À la première visite de la session, Nour se présente en bas de l'écran ; on la ferme d'un geste et on la rappelle avec son bouton. Le soleil ou la lune, en haut, change de thème.
 
@@ -53,7 +55,7 @@ Cinq entrées seulement, en bas de l'écran sur téléphone et en haut sur ordin
 1. `npm run build`, puis `npm run preview`. Ouvrir l'adresse affichée et attendre le chargement complet.
 2. Outils de développement, onglet Application, Service workers : vérifier que `sw.js` est actif.
 3. Onglet Réseau : cocher « Offline », puis recharger. Le haut de page affiche « Hors ligne ».
-4. Ouvrir une fiche (l'image s'affiche), la roulette, puis le guide et poser une question.
+4. Ouvrir un nouvel onglet sur le site : le ticket d'entrée s'affiche hors ligne. Le couper, ouvrir une fiche (l'image s'affiche), la roulette, puis le guide et poser une question.
 5. Ouvrir « Mesures de frugalité » (bas de page) : la ligne « Reçu du réseau pendant cette visite » doit indiquer 0 Ko.
 6. Sur téléphone : ouvrir le site en ligne une fois, passer en mode avion, fermer l'onglet, rouvrir le site.
 

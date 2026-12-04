@@ -12,6 +12,7 @@ Le guide aide le visiteur du musée national à chercher une information, compre
 - Site statique React + Vite + Tailwind. Aucun serveur, aucune clé d'API, aucun appel réseau pour répondre.
 - Données : `musee.json` (5 salles, 23 fiches) et `traductions.json` (anglais, arabe), incluses dans le code.
 - Guide : `src/features/assistant/moteur.js`, environ 110 lignes, sans dépendance.
+- Ticket d'entrée : composant local, sans donnée envoyée ; il s'affiche aussi hors ligne.
 - Hors ligne : un service worker, écrit au build par `hors-ligne.js`, met en cache tout le site (code, données, images, icônes) dès la première visite. Manifest : le site s'installe comme une application.
 
 ## Méthode : règles puis recherche, sans modèle génératif
