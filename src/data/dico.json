@@ -171,7 +171,10 @@
   "La visite guidée passe par les cinq salles en neuf étapes. Vous pouvez aussi choisir une salle.": "The guided tour goes through the five rooms in nine steps. You can also choose a room.",
   "Les objets du musée rangés selon ceux qui les ont fait naître : savants, inventeurs, collectifs, équipes… ou hasard.": "The museum's objects sorted by who brought them to life: scientists, inventors, collectives, teams… or chance.",
   "Tous les objets imaginés, de 2029 à 2046 : ils n'existent pas encore en 2026. À vous de les construire.": "All the imagined objects, from 2029 to 2046: they do not exist yet in 2026. It is up to you to build them.",
-  "Vous revenez de 2046 et vos souvenirs s'effacent déjà. Cinq salles, vingt-trois objets : certains ont existé, d'autres sont imaginés.": "You are back from 2046 and your memories are already fading. Five rooms, twenty-three objects: some existed, others are imagined."
+  "Vous revenez de 2046 et vos souvenirs s'effacent déjà. Cinq salles, vingt-trois objets : certains ont existé, d'autres sont imaginés.": "You are back from 2046 and your memories are already fading. Five rooms, twenty-three objects: some existed, others are imagined.",
+  "Aujourd'hui, déjà": "Already today",
+  "Le point de départ réel de cet objet imaginé": "The real starting point of this imagined object",
+  "Aujourd'hui · réel": "Today · real"
  },
  "ar": {
   ", dans la même salle": "، في القاعة نفسها",
@@ -344,6 +347,9 @@
   "La visite guidée passe par les cinq salles en neuf étapes. Vous pouvez aussi choisir une salle.": "تمر الزيارة المرشدة بالقاعات الخمس في تسع محطات. يمكنك أيضًا اختيار قاعة.",
   "Les objets du musée rangés selon ceux qui les ont fait naître : savants, inventeurs, collectifs, équipes… ou hasard.": "أشياء المتحف مرتبة حسب من أوجدها: علماء، مخترعون، مجموعات، فرق… أو الصدفة.",
   "Tous les objets imaginés, de 2029 à 2046 : ils n'existent pas encore en 2026. À vous de les construire.": "كل الأشياء المتخيَّلة، من 2029 إلى 2046: لا توجد بعد في 2026. البناء عليكم.",
-  "Vous revenez de 2046 et vos souvenirs s'effacent déjà. Cinq salles, vingt-trois objets : certains ont existé, d'autres sont imaginés.": "عدتَ من عام 2046 وذكرياتك بدأت تتلاشى. خمس قاعات وثلاثة وعشرون شيئًا: بعضها وُجد فعلًا، وبعضها متخيَّل."
+  "Vous revenez de 2046 et vos souvenirs s'effacent déjà. Cinq salles, vingt-trois objets : certains ont existé, d'autres sont imaginés.": "عدتَ من عام 2046 وذكرياتك بدأت تتلاشى. خمس قاعات وثلاثة وعشرون شيئًا: بعضها وُجد فعلًا، وبعضها متخيَّل.",
+  "Aujourd'hui, déjà": "اليوم بالفعل",
+  "Le point de départ réel de cet objet imaginé": "نقطة الانطلاق الحقيقية لهذا الشيء المتخيَّل",
+  "Aujourd'hui · réel": "اليوم · حقيقي"
  }
 }

@@ -190,6 +190,18 @@ function Objet({ objet, etape }) {
       <button type="button" onClick={() => aimer(objet.id)} aria-pressed={aime} className="bouton-trait mt-5">
         {aime ? t("Aimé, retirer") : t("J'aime")}
       </button>
+      {objet.ancetre && (
+        <figure className="mt-8">
+          <p className="planche"><span>{t("Aujourd'hui, déjà")}</span><span>{t("Le point de départ réel de cet objet imaginé")}</span></p>
+          <div className="studio studio-noir studio-grand mt-3">
+            <img src={objet.ancetre.src} alt={f.ancetre} loading="lazy" className="max-h-[22rem] w-auto max-w-full object-contain" onError={(e) => { e.currentTarget.closest("figure").hidden = true; }} />
+          </div>
+          <figcaption className="mt-3 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
+            <Etiquette>{t("Aujourd'hui · réel")}</Etiquette>
+            <span className="min-w-0 flex-1 basis-56">{f.ancetre}. {t("Photo")} : {objet.ancetre.auteur}. <a href={objet.ancetre.page} className="lien">{t("Source")}</a>, {objet.ancetre.licence}.</span>
+          </figcaption>
+        </figure>
+      )}
       <section className="mt-12" aria-labelledby="conseils">
         <h2 id="conseils" className="font-titre text-2xl">{t("Le guide vous conseille aussi")}</h2>
         <p className="text-sm">{t("Fiches les plus proches de celle-ci : mots en commun et même salle, calculés sur votre appareil.")}</p>

@@ -46,6 +46,6 @@ export const tr = (o) => (o && typeof o === "object" ? o[langue] ?? o.fr : o);
 // Fiche et salle dans la langue choisie.
 export function fiche(o) {
   const x = trad[langue]?.objets?.[o.id];
-  return { nom: x?.nom ?? o.nom, texte: x?.texte ?? o.texte, legende: x?.legende ?? o.image?.legende };
+  return { nom: x?.nom ?? o.nom, texte: x?.texte ?? o.texte, legende: x?.legende ?? o.image?.legende, ancetre: x?.ancetre ?? o.ancetre?.legende };
 }
 export const nomSalle = (id) => trad[langue]?.salles?.[id] ?? salles.find((s) => s.id === id)?.nom;

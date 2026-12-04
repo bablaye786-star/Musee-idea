@@ -57,7 +57,8 @@
    "10": {
     "nom": "Pocket laboratory",
     "texte": "A small case makes medical tests possible far from hospitals.",
-    "legende": "Illustration of a pocket laboratory: case, tubes and small screen"
+    "legende": "Illustration of a pocket laboratory: case, tubes and small screen",
+    "ancetre": "Malaria rapid test used at a health centre in Kenya: a diagnosis in 20 minutes, far from large hospitals"
    },
    "11": {
     "nom": "Raspberry Pi",
@@ -117,7 +118,8 @@
    "22": {
     "nom": "Cool house of raw earth",
     "texte": "Thick earth walls, shade and airflow keep the house cool without air conditioning.",
-    "legende": "Illustration: earth house, wind tower and cool air flowing through"
+    "legende": "Illustration: earth house, wind tower and cool air flowing through",
+    "ancetre": "Wind catcher (badgir) of the Ganjali Khan complex in Kerman, Iran: cooling without electricity, known for centuries"
    },
    "23": {
     "nom": "Library of every language",
@@ -183,7 +185,8 @@
    "10": {
     "nom": "مختبر الجيب",
     "texte": "حقيبة صغيرة تتيح إجراء التحاليل بعيدًا عن المستشفيات.",
-    "legende": "رسم لمختبر الجيب: حقيبة وأنابيب وشاشة صغيرة"
+    "legende": "رسم لمختبر الجيب: حقيبة وأنابيب وشاشة صغيرة",
+    "ancetre": "اختبار سريع للملاريا في مركز صحي في كينيا: تشخيص في 20 دقيقة، بعيدًا عن المستشفيات الكبرى"
    },
    "11": {
     "nom": "راسبيري باي",
@@ -243,7 +246,8 @@
    "22": {
     "nom": "بيت بارد من الطين",
     "texte": "جدران سميكة من الطين وظل وتيارات هواء تحافظ على برودة البيت دون مكيّف.",
-    "legende": "رسم: بيت من الطين وبرج رياح وهواء بارد يدور"
+    "legende": "رسم: بيت من الطين وبرج رياح وهواء بارد يدور",
+    "ancetre": "برج رياح (بادگير) في مجمع گنجعلي خان في كرمان، إيران: تبريد دون كهرباء، معروف منذ قرون"
    },
    "23": {
     "nom": "مكتبة كل اللغات",

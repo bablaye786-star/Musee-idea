@@ -164,6 +164,13 @@
     "licence": "MIT, équipe IDEA",
     "page": "https://github.com/bablaye786-star/Musee-idea",
     "illustration": true
+   },
+   "ancetre": {
+    "src": "/images/10a.jpg",
+    "legende": "Test rapide du paludisme utilisé dans un centre de santé au Kenya : un diagnostic en 20 minutes, loin des grands hôpitaux",
+    "auteur": "USAID Kenya",
+    "licence": "Domaine public",
+    "page": "https://commons.wikimedia.org/wiki/File:Malaria_rapid_diagnostic_test_3.jpg"
    }
   },
   {
@@ -342,6 +349,13 @@
     "licence": "MIT, équipe IDEA",
     "page": "https://github.com/bablaye786-star/Musee-idea",
     "illustration": true
+   },
+   "ancetre": {
+    "src": "/images/22a.jpg",
+    "legende": "Tour à vent (badgir) du complexe Ganjali Khan à Kerman, en Iran : un rafraîchissement sans électricité, connu depuis des siècles",
+    "auteur": "Bernard Gagnon",
+    "licence": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Windcatcher_at_Ganjali_Khan_Complex,_Kerman.jpg"
    }
   },
   {
