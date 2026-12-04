@@ -171,9 +171,10 @@
    "texte": "Un petit ordinateur peu coûteux aide à apprendre la programmation et l'électronique.",
    "image": {
     "src": "/images/11.jpg",
-    "legende": "Raspberry Pi 4, modèle plus récent que celui de 2012",
-    "licence": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Side.jpg"
+    "legende": "Raspberry Pi modèle B, révision 2, sortie en 2012",
+    "auteur": "Tors",
+    "licence": "CC BY-SA 3.0 DE",
+    "page": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Model_B_Rev._2.jpg"
    }
   },
   {
@@ -243,9 +244,10 @@
    "texte": "Des pays africains s'engagent à restaurer les terres à travers le Sahel.",
    "image": {
     "src": "/images/16.jpg",
-    "legende": "Le Sahara et le Sahel vus par satellite",
+    "legende": "Projet de reboisement au Sénégal, l'un des pays de la Grande Muraille verte",
+    "auteur": "McGahuey, USAID",
     "licence": "Domaine public",
-    "page": "https://commons.wikimedia.org/wiki/File:Sahara_satellite_hires.jpg"
+    "page": "https://commons.wikimedia.org/wiki/File:Senegal_reforestation.jpg"
    }
   },
   {
@@ -255,7 +257,13 @@
    "annee": 2015,
    "futur": false,
    "texte": "Les États conviennent de limiter le réchauffement bien en dessous de 2 °C.",
-   "image": null
+   "image": {
+    "src": "/images/17.svg",
+    "legende": "Illustration : un texte signé, la Terre et un thermomètre sous 2 °C",
+    "licence": "MIT, équipe IDEA",
+    "page": "https://github.com/bablaye786-star/Musee-idea",
+    "illustration": true
+   }
   },
   {
    "id": "18",
@@ -266,9 +274,10 @@
    "texte": "Les États adoptent un traité pour protéger la vie marine hors des eaux nationales.",
    "image": {
     "src": "/images/18.jpg",
-    "legende": "Aires marines protégées en 2022 (avant le traité)",
-    "licence": "CC BY-SA 4.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Global_Marine_Protected_Areas_as_of_Nov_2022.png"
+    "legende": "Mer agitée dans le golfe d'Alaska",
+    "auteur": "Terry McTigue, NOAA",
+    "licence": "Domaine public",
+    "page": "https://commons.wikimedia.org/wiki/File:Line3862_-_Flickr_-_NOAA_Photo_Library.jpg"
    }
   },
   {

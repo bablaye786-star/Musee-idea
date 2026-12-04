@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img">
+<title>Accord de Paris : un texte signé, une Terre et un thermomètre bloqué sous 2 °C</title>
+<rect width="600" height="400" fill="#FBF8F2"/>
+<g fill="none" stroke="#1B1A17" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<path d="M70 60 H250 L280 90 V340 H70 Z"/><path d="M250 60 V90 H280"/>
+<path d="M95 110 H255 M95 130 H255 M95 150 H230 M95 170 H255 M95 190 H200" stroke-width="1.5"/>
+<path d="M95 250 c15 -20 25 10 40 -8 s20 12 35 -4" stroke="#1F3A5F"/>
+<path d="M95 290 c12 -14 20 12 34 -2 s24 -10 40 6" stroke="#1F3A5F"/>
+<path d="M185 270 c10 -18 22 8 32 -6 s16 10 30 -2" stroke="#1F3A5F"/>
+<circle cx="365" cy="200" r="95"/>
+<path d="M270 200 H460 M365 105 C315 140 315 260 365 295 M365 105 C415 140 415 260 365 295" stroke-width="1.5"/>
+<path d="M295 150 C335 165 395 165 435 150 M295 250 C335 235 395 235 435 250" stroke-width="1.5"/>
+<path d="M540 90 V290 a18 18 0 1 0 20 0 V90 a10 10 0 0 0 -20 0 Z" fill="#FBF8F2"/>
+<path d="M550 300 V200" stroke="#9C4221" stroke-width="8"/><circle cx="550" cy="305" r="10" fill="#9C4221" stroke="none"/>
+<path d="M532 170 H568" stroke="#9C4221" stroke-dasharray="5 5" stroke-width="2"/>
+</g>
+<g font-family="IBM Plex Mono, monospace" font-size="15" fill="#1B1A17">
+<text x="95" y="90">2015</text><text x="472" y="175">2 °C</text><text x="472" y="205">1,5 °C</text>
+</g>
+<path d="M532 200 H568" stroke="#1F3A5F" stroke-width="2" fill="none"/>
+</svg>

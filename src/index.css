@@ -12,15 +12,29 @@
 body { background: var(--color-papier); color: var(--color-encre); }
 :focus-visible { outline: 3px solid var(--color-nuit); outline-offset: 3px; }
 main:focus { outline: none; }
+/* Animations : discrètes, et toutes coupées si l'utilisateur réduit les animations. */
+@keyframes entre { from { opacity: 0; transform: translateY(8px); } }
+@keyframes monte { from { opacity: 0; transform: translateY(16px); } }
+@keyframes balance { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
+@keyframes lumiere { to { background-position: 240px 90px, -140px 220px; } }
+.page { animation: entre .35s ease-out both; }
+.revele { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.revele.vu { opacity: 1; transform: none; }
+.rangee > li:nth-child(2) .revele, .grid > li:nth-child(2) .revele { transition-delay: .08s; }
+.rangee > li:nth-child(3) .revele, .grid > li:nth-child(3) .revele { transition-delay: .16s; }
+.rangee > li:nth-child(4) .revele { transition-delay: .24s; }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation: none !important; scroll-behavior: auto !important; }
+  .revele { opacity: 1; transform: none; }
 }
 @layer components {
   .titre { font-family: var(--font-titre); font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.1; }
   .lien { text-decoration: underline; text-underline-offset: 4px; }
   .lien:hover { color: var(--color-terre); }
   .bouton { display: inline-block; min-height: 3rem; background: var(--color-terre); color: var(--color-papier); padding: .75rem 1.25rem; font-weight: 600; }
+  .bouton { transition: background .2s, transform .15s; }
   .bouton:hover:not(:disabled) { background: var(--color-encre); }
+  .bouton:active:not(:disabled) { transform: translateY(1px); }
   .bouton-trait { min-height: 3rem; border: 2px solid var(--color-encre); padding: .5rem 1rem; }
   .bouton-trait[aria-pressed="true"] { background: var(--color-encre); color: var(--color-papier); }
   .touche { min-width: 2.75rem; min-height: 2.75rem; border: 2px solid var(--color-encre); font-family: var(--font-mono); }
@@ -43,17 +57,47 @@ main:focus { outline: none; }
     clip-path: polygon(var(--coin) 0, calc(100% - var(--coin)) 0, 100% var(--coin), 100% calc(100% - var(--coin)), calc(100% - var(--coin)) 100%, var(--coin) 100%, 0 calc(100% - var(--coin)), 0 var(--coin)); }
 
   /* Roulette : la même roue, vue de face (secours 2D) ou inclinée comme sur une table de jeu (3D CSS). */
-  .table-roue { width: 16rem; height: 16rem; margin-top: -.25rem; }
-  .table-roue-3d { perspective: 900px; height: 12.5rem; }
-  .plateau { position: relative; width: 16rem; height: 16rem; transform-style: preserve-3d; transition: transform .4s ease-out; }
-  .table-roue-3d .plateau { transform: translateY(-1.6rem) rotateX(48deg); }
-  .roue { position: relative; width: 100%; height: 100%; border-radius: 50%; border: 4px solid var(--color-encre); }
+  .table-roue { width: min(18rem, 82vw); aspect-ratio: 1; }
+  .table-roue-3d { perspective: 1000px; aspect-ratio: 1 / .74; }
+  .plateau { position: relative; width: 100%; aspect-ratio: 1; transform-style: preserve-3d; transition: transform .5s ease-out; }
+  .table-roue-3d .plateau { transform: translateY(-9%) rotateX(46deg); }
   /* Épaisseur de la roue : un disque placé sous elle, dans l'espace 3D. */
-  .table-roue-3d .plateau::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #5a2a14; transform: translateZ(-14px); }
-  .numero { position: absolute; left: 50%; top: 50%; width: 2rem; height: 2rem; margin: -1rem; display: grid; place-items: center;
-    border-radius: 50%; background: var(--color-papier); color: var(--color-encre); font-family: var(--font-mono); font-weight: 600; }
-  .moyeu { position: absolute; left: 50%; top: 50%; width: 2.5rem; height: 2.5rem; margin: -1.25rem; border-radius: 50%;
-    background: var(--color-papier); border: 4px solid var(--color-encre); }
+  .table-roue-3d .plateau::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #2e180b; transform: translateZ(-16px); }
+  .roue-tourne, .orbite { position: absolute; inset: 0; transition-property: transform; transition-timing-function: cubic-bezier(.12, .62, .2, 1); }
+  .bille { position: absolute; left: 50%; top: 9.3%; width: 5%; aspect-ratio: 1; margin: -2.5% 0 0 -2.5%; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff, #e8e2d6 45%, #9a958b); box-shadow: 0 1px 2px rgb(0 0 0 / .5); transition: top .6s cubic-bezier(.5, 0, .7, 1.4); }
+  .bille-posee { top: 16%; }
+  .jeton { display: block; width: 2.6rem; height: 1.1rem; border-radius: 50%; background: var(--color-terre); border: 2px dashed var(--color-papier); box-shadow: 0 0 0 2px var(--color-encre); }
+  .vitrine-resultat { border: 2px solid var(--color-encre); padding: 1rem; background: #fbf8f2; animation: monte .5s ease-out both; }
+
+  /* Accueil en vitrine : salle sombre, lumière tamisée qui passe lentement, objet sur piédestal. */
+  .scene { position: relative; overflow: hidden; background: var(--color-encre); color: var(--color-papier); margin-inline: -1rem; padding: 2.5rem 1.25rem; }
+  .scene :focus-visible { outline-color: var(--color-papier); }
+  .lumiere { position: absolute; inset: 0; opacity: .9;
+    background-image: radial-gradient(circle, rgb(244 239 230 / .13) 0 13px, transparent 15px), radial-gradient(circle, rgb(244 239 230 / .08) 0 8px, transparent 10px);
+    background-size: 120px 90px, 70px 110px; background-position: 0 0, 35px 50px; animation: lumiere 70s linear infinite; }
+  .piedestal { background: var(--color-socle); padding: 1.1rem; box-shadow: 0 34px 40px -24px rgb(0 0 0 / .75); }
+  .piedestal:hover .balance { animation: balance 1.6s ease-in-out infinite; }
+  .balance { transform-origin: 1.2rem 0; }
+  .bouton-clair { display: inline-block; min-height: 3rem; padding: .75rem 1.25rem; border: 2px solid var(--color-papier); color: var(--color-papier); font-weight: 600; transition: background .2s, color .2s; }
+  .bouton-clair:hover { background: var(--color-papier); color: var(--color-encre); }
+
+  .rangee { display: grid; grid-auto-flow: column; grid-auto-columns: min(15rem, 72%); gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .5rem .25rem 1rem; }
+  .rangee > li { scroll-snap-align: start; }
+  .vitrine { display: block; }
+  .vitrine-socle { display: block; overflow: hidden; background: var(--color-socle); padding: .9rem; transition: transform .35s ease, box-shadow .35s ease; }
+  .vitrine-socle img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; mix-blend-mode: multiply; transition: transform .6s ease; }
+  .vitrine:hover .vitrine-socle, .vitrine:focus-visible .vitrine-socle { transform: translateY(-5px); box-shadow: 0 16px 24px -14px rgb(27 26 23 / .5); }
+  .vitrine:hover img { transform: scale(1.05); }
+  .vitrine-etiquette { position: relative; margin: -.85rem 0 0 .6rem; transform-origin: 1.2rem 0; }
+  .vitrine:hover .vitrine-etiquette { animation: balance 1.2s ease-in-out; }
+
+  .salle { transition: background .25s, color .25s; }
+  .salle:hover { background: var(--color-nuit); color: var(--color-papier); }
+  .jauge { display: block; height: 4px; background: rgb(27 26 23 / .15); }
+  .jauge > span { display: block; height: 100%; background: var(--color-terre); transition: width .8s ease; }
+  .ligne { transition: color .2s, transform .2s; }
+  .ligne:hover { color: var(--color-terre); transform: translateX(4px); }
 
   .evitement { position: absolute; left: -999px; top: .5rem; background: var(--color-encre); color: var(--color-papier); padding: .75rem 1rem; z-index: 10; }
   .evitement:focus { left: .5rem; }

@@ -8,7 +8,7 @@ Quatre salles, vingt fiches (des repères réels et des inventions imaginées, t
 - Défi CGI « All in sur l'expérience utilisateur » : la roulette, voir `docs/guide-jury-casino.md`
 - Défi FST-UN « Frugal AI Challenge » : le guide, voir `docs/fiche-technique-frugal.md`
 
-Le guide et la recommandation de la roulette sont des algorithmes classiques (recherche BM25, similarité de mots). Ce ne sont pas des modèles génératifs.
+Le guide, les conseils « Choisi pour vous » et « Le guide vous conseille aussi », et la recommandation de la roulette sont des algorithmes classiques (règles, recherche BM25, similarité de mots), calculés sur l'appareil. Ce ne sont pas des modèles génératifs. Chaque conseil affiche sa raison.
 
 ## Lancer le projet
 
@@ -17,7 +17,10 @@ Il faut Node.js 20.19 ou plus (22 conseillé) et Git. Vérifier : `node -v` et `
     git clone https://github.com/bablaye786-star/Musee-idea.git
     cd Musee-idea
     npm install
+    powershell -ExecutionPolicy Bypass -File scripts\images.ps1
     npm run dev
+
+Sur Windows PowerShell 5, lancer les commandes une par une : `&&` n'y fonctionne pas. La ligne `scripts\images.ps1` télécharge trois photos de Wikimedia Commons (une seule fois).
 
 Ouvrir l'adresse affichée (en général http://localhost:5173). Pour tester sur téléphone, sur le même Wi-Fi : `npm run dev -- --host`, puis ouvrir l'adresse « Network ».
 
@@ -29,7 +32,7 @@ Autres commandes :
 
 ## Tester hors connexion
 
-1. `npm run build && npm run preview`, ouvrir l'adresse affichée et attendre le chargement complet.
+1. `npm run build`, puis `npm run preview`. Ouvrir l'adresse affichée et attendre le chargement complet.
 2. Outils de développement, onglet Application, Service workers : vérifier que `sw.js` est actif.
 3. Onglet Réseau : cocher « Offline », puis recharger. Le haut de page affiche « Hors ligne ».
 4. Ouvrir une fiche (l'image s'affiche), la roulette, puis le guide et poser une question.
@@ -41,18 +44,19 @@ Pour compter les requêtes : onglet Réseau, recharger une fois en ligne (fichie
 
 - `src/App.jsx` : pages (accueil, salles, fiches, visite, frise) et menu
 - `src/data/musee.json` : salles et fiches, avec légende, licence et source de chaque image
-- `src/features/casino/` : la roulette (`conseil.js` calcule les chances)
+- `src/features/casino/` : la roulette, dessinée en SVG (`conseil.js` : chances, fiches voisines et raisons)
 - `src/features/assistant/` : le guide (`moteur.js` : règles et recherche BM25)
 - `src/visite.js` : fiches vues, aimées et jetons, gardés dans le navigateur
 - `src/reglages.js` : état du réseau et taille du texte
 - `hors-ligne.js` : écrit le service worker au build
 - `public/` : images, icônes, manifest
 - `scripts/mesures.mjs` : mesures pour la fiche technique
+- `scripts/images.ps1` : téléchargement des photos 11, 16 et 18
 - `master/` : originaux en 3000 x 2000 px des dessins (non utilisés par le site)
 
 ## Accessibilité
 
-Navigation au clavier, lien « Aller au contenu », focus visible, textes alternatifs en français, annonce des résultats aux lecteurs d'écran, taille du texte réglable (A− / A+), roue à plat si les animations sont réduites, boutons d'au moins 44 px.
+Navigation au clavier, lien « Aller au contenu », focus visible, textes alternatifs en français, annonce des résultats aux lecteurs d'écran, taille du texte réglable (A− / A+), roue à plat et toutes les animations coupées si l'appareil demande moins d'animations, boutons d'au moins 44 px.
 
 ## Données personnelles
 

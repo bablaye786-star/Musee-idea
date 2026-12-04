@@ -22,6 +22,10 @@ Le guide aide le visiteur à chercher une information, comprendre une fiche, s'o
 
 Pourquoi pas un modèle : avec 20 fiches, une recherche par mots suffit et répond en moins d'une milliseconde. Un petit modèle de recherche sémantique ajouterait plusieurs dizaines de Mo à télécharger, pour un gain faible sur ce volume.
 
+## Conseils dans le musée
+
+Le même calcul de ressemblance (mots communs, même salle) propose « Choisi pour vous » sur l'accueil et « Le guide vous conseille aussi » sous chaque fiche. Chaque conseil affiche sa raison. Aucune donnée ne quitte l'appareil.
+
 ## Réponses incertaines
 
 - Aucun mot de la question dans les fiches : « Je ne sais pas », puis les salles qui partagent des mots avec la question, ou toutes les salles.
@@ -30,7 +34,7 @@ Pourquoi pas un modèle : avec 20 fiches, une recherche par mots suffit et répo
 
 ## Frugalité : mesures
 
-À remplir avec `npm run build && npm run mesures`, sur la machine de l'équipe :
+À remplir avec `npm run build` puis `npm run mesures`, sur la machine de l'équipe :
 
 | Mesure | Valeur |
 |---|---|

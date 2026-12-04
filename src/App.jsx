@@ -3,6 +3,7 @@ import { salles, objets } from "./data/musee.json";
 import { useVisite, voir, aimer } from "./visite.js";
 import { useEnLigne, useTaille, TAILLES } from "./reglages.js";
 import Roue from "./features/casino";
+import { chances, raison, voisins } from "./features/casino/conseil.js";
 import Assistant from "./features/assistant";
 
 // Deux objets par salle : un repère réel et une invention.
@@ -27,22 +28,79 @@ function Etiquette({ children, className = "" }) {
   return <span className={`etiquette ${className}`}><span>{children}</span></span>;
 }
 
+// Objets mis en vitrine sur l'accueil : réels et imaginés, des quatre salles.
+const enVitrine = ["01", "04", "06", "09", "12", "14", "18", "20"];
+
+function Vitrine({ o, raisonTexte }) {
+  return (
+    <a href={`#/objet/${o.id}`} className="vitrine revele">
+      <span className="vitrine-socle">
+        {o.image ? <img src={o.image.src} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} /> : <span aria-hidden="true" className="block aspect-[4/3]" />}
+      </span>
+      <Etiquette className="vitrine-etiquette">N° {o.id} · {o.annee}</Etiquette>
+      <span className="mt-2 block font-titre text-xl leading-tight">{o.nom}</span>
+      <span className="block text-sm text-nuit">{raisonTexte ?? (o.futur ? "Invention imaginée" : "Repère réel")}</span>
+    </a>
+  );
+}
+
+function PourVous() {
+  const visite = useVisite();
+  const choix = chances(visite).slice(0, 3).map(({ objet }) => ({ objet, r: raison(objet, visite.aimes) }));
+  return (
+    <section className="mt-14" aria-labelledby="pour-vous">
+      <h2 id="pour-vous" className="font-titre text-3xl">Choisi pour vous</h2>
+      <p className="mt-1 max-w-xl text-sm">
+        {visite.aimes.length
+          ? "Le guide compare les mots des fiches que vous aimez avec les autres, sur votre appareil. Il explique chaque choix."
+          : "Aimez une fiche (bouton « J'aime ») : le guide choisira ensuite des fiches qui lui ressemblent, et dira pourquoi."}
+      </p>
+      <ul className="rangee mt-5 sm:grid-flow-row sm:grid-cols-3">
+        {choix.map(({ objet, r }) => (
+          <li key={objet.id}>
+            <Vitrine o={objet} raisonTexte={r ? `Comme « ${r.fiche.nom} »${r.mots.length ? ` : ${r.mots.join(", ")}` : ", même salle"}` : null} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function Accueil() {
   const { vus } = useVisite();
   return (
     <>
-      <div className="grid items-center gap-8 md:grid-cols-2">
-        <div>
-          <p className="planche">Nouakchott · Catalogue des réussites · 2006 à 2046</p>
-          <h1 className="titre mt-3">Les réussites de l'Humanité, de 2006 à 2046</h1>
-          <p className="mt-4">Quatre salles, vingt objets. Certains ont existé, d'autres sont imaginés.</p>
-          <a href="#/visite/1" className="bouton mt-6">Commencer la visite</a>
+      <section className="scene">
+        <div aria-hidden="true" className="lumiere" />
+        <div className="relative grid items-center gap-8 md:grid-cols-[1.1fr_1fr]">
+          <div>
+            <p className="font-titre italic text-papier/80">Nouakchott · Catalogue des réussites · 2006 à 2046</p>
+            <h1 className="titre mt-3 text-papier">Les réussites de l'Humanité, de 2006 à 2046</h1>
+            <p className="mt-4 text-papier/90">Quatre salles, vingt objets. Certains ont existé, d'autres sont imaginés.</p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a href="#/visite/1" className="bouton">Commencer la visite</a>
+              <a href="#/roue" className="bouton-clair">Tenter la roulette</a>
+            </div>
+          </div>
+          <figure className="piedestal">
+            <img src="/images/13.jpg" alt="Miroirs du télescope James Webb en essai" className="aspect-[3/2] w-full object-cover" />
+            <figcaption className="mt-3"><Etiquette className="balance">N° 13 · Télescope James Webb · 2021</Etiquette></figcaption>
+          </figure>
         </div>
-        <figure className="socle">
-          <img src="/images/13.jpg" alt="Miroirs du télescope James Webb en essai" className="aspect-[3/2] w-full object-cover" />
-          <figcaption className="mt-3"><Etiquette>N° 13 · Télescope James Webb · 2021</Etiquette></figcaption>
-        </figure>
-      </div>
+      </section>
+
+      <section className="mt-12" aria-labelledby="en-vitrine">
+        <div className="flex items-end justify-between gap-4">
+          <h2 id="en-vitrine" className="font-titre text-3xl">En vitrine</h2>
+          <a href="#/frise" className="lien text-sm">Toute la frise</a>
+        </div>
+        <ul className="rangee mt-5">
+          {enVitrine.map((id) => <li key={id}><Vitrine o={trouver(id)} /></li>)}
+        </ul>
+      </section>
+
+      <PourVous />
+
       <h2 className="mt-14 font-titre text-3xl">Plan du musée</h2>
       <ul className="mt-4 grid grid-cols-2 gap-1 bg-encre p-1">
         {salles.map((s, i) => {
@@ -50,10 +108,11 @@ function Accueil() {
           const n = liste.filter((o) => vus.includes(o.id)).length;
           return (
             <li key={s.id} className="bg-papier">
-              <a href={`#/salle/${s.id}`} className="flex h-full min-h-40 flex-col justify-between gap-4 p-4 hover:bg-nuit hover:text-papier">
+              <a href={`#/salle/${s.id}`} className="salle flex h-full min-h-40 flex-col justify-between gap-4 p-4">
                 <span className="font-mono text-sm">Salle {i + 1}</span>
                 <span className="font-titre text-2xl leading-tight">{s.nom}</span>
                 <span className="font-mono text-xs">{n} / {liste.length} vus</span>
+                <span aria-hidden="true" className="jauge"><span style={{ width: `${(n / liste.length) * 100}%` }} /></span>
               </a>
             </li>
           );
@@ -65,8 +124,8 @@ function Accueil() {
 
 function Ligne({ o, vu }) {
   return (
-    <li>
-      <a href={`#/objet/${o.id}`} className="flex items-center gap-4 py-3 hover:text-terre">
+    <li className="revele">
+      <a href={`#/objet/${o.id}`} className="ligne flex items-center gap-4 py-3">
         {o.image
           ? <img src={o.image.src} alt="" className={`h-16 w-20 shrink-0 bg-socle object-cover ${vu ? "" : "opacity-40 grayscale"}`} />
           : <span aria-hidden="true" className="h-16 w-20 shrink-0 border border-dashed border-encre/50" />}
@@ -113,13 +172,13 @@ function Objet({ objet, etape }) {
       <h1 className="titre mt-2">{objet.nom}</h1>
       {image && (
         <figure className={`mt-6 ${image.illustration ? "socle socle-imagine" : "socle"}`}>
-          <img src={image.src} alt={image.legende} className="max-h-[28rem] w-full object-contain" />
+          <img src={image.src} alt={image.legende} className="max-h-[28rem] w-full object-contain" onError={(e) => { e.currentTarget.closest("figure").hidden = true; }} />
           <figcaption className="mt-3 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
             <Etiquette>N° {objet.id} · {objet.annee} · {objet.futur ? "imaginé" : "réel"}</Etiquette>
             <span className="min-w-0 flex-1 basis-56">
               {image.legende}. {image.illustration
                 ? <>Dessin de l'équipe IDEA, <a href={image.page} className="lien">code source</a>, licence {image.licence}.</>
-                : <><a href={image.page} className="lien">Auteur et source</a>, {image.licence}.</>}
+                : <>{image.auteur && <>Photo : {image.auteur}. </>}<a href={image.page} className="lien">Source</a>, {image.licence}.</>}
             </span>
           </figcaption>
         </figure>
@@ -129,6 +188,15 @@ function Objet({ objet, etape }) {
       <button type="button" onClick={() => aimer(objet.id)} aria-pressed={aime} className="bouton-trait mt-5">
         {aime ? "Aimé, retirer" : "J'aime"}
       </button>
+      <section className="mt-12" aria-labelledby="conseils">
+        <h2 id="conseils" className="font-titre text-2xl">Le guide vous conseille aussi</h2>
+        <p className="text-sm">Fiches les plus proches de celle-ci : mots en commun et même salle, calculés sur votre appareil.</p>
+        <ul className="rangee mt-4 sm:grid-flow-row sm:grid-cols-3">
+          {voisins(objet).map((v) => (
+            <li key={v.objet.id}><Vitrine o={v.objet} raisonTexte={v.mots.length ? `En commun : ${v.mots.join(", ")}` : v.objet.salle === objet.salle ? "Même salle" : "Thème voisin"} /></li>
+          ))}
+        </ul>
+      </section>
       <nav aria-label="Objets voisins" className="mt-10 flex justify-between gap-4">
         {i > 0 ? <a className="lien py-3" href={base(i - 1)}>Précédent</a> : <span />}
         {i < suite.length - 1 ? <a className="bouton" href={base(i + 1)}>Suivant</a> : <a className="bouton" href="#/roue">Terminer et jouer</a>}
@@ -166,8 +234,22 @@ function Reglages() {
 
 const menu = [["frise", "Frise"], ["roue", "Roulette"], ["guide", "Guide"]];
 
+// Fait apparaître doucement les éléments « revele » quand ils entrent à l'écran.
+function useApparition(cle) {
+  useEffect(() => {
+    const elements = document.querySelectorAll(".revele:not(.vu)");
+    if (!("IntersectionObserver" in window)) { elements.forEach((e) => e.classList.add("vu")); return; }
+    const obs = new IntersectionObserver((entrees) => entrees.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add("vu"); obs.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -5% 0px" });
+    elements.forEach((e) => obs.observe(e));
+    return () => obs.disconnect();
+  }, [cle]);
+}
+
 export default function App() {
   const [[type = "", id], main] = useRoute();
+  useApparition(`${type}/${id}`);
   const salle = salles.find((s) => s.id === id);
   const objet = trouver(type === "visite" ? parcours[id - 1] : id);
   let page = <Perdu />;
@@ -193,7 +275,7 @@ export default function App() {
           </ul>
         </nav>
       </header>
-      <main id="contenu" ref={main} tabIndex={-1} className="pt-8">{page}</main>
+      <main id="contenu" ref={main} tabIndex={-1} className="pt-8"><div key={`${type}/${id}`} className="page">{page}</div></main>
     </div>
   );
 }
