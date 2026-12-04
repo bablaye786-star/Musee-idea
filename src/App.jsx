@@ -23,6 +23,9 @@ function useRoute() {
   return [hash.replace(/^#\/?/, "").split("/"), main];
 }
 
+// Fond de studio : photo sur fond noir éclairé par le haut, dessin sur fond gris continu.
+const studio = (image) => `studio ${image?.illustration ? "studio-gris" : "studio-noir"}`;
+
 // Étiquette d'inventaire, comme celles attachées aux objets de musée.
 function Etiquette({ children, className = "" }) {
   return <span className={`etiquette ${className}`}><span>{children}</span></span>;
@@ -34,7 +37,7 @@ const enVitrine = ["01", "04", "06", "09", "12", "14", "18", "20"];
 function Vitrine({ o, raisonTexte }) {
   return (
     <a href={`#/objet/${o.id}`} className="vitrine revele">
-      <span className="vitrine-socle">
+      <span className={`vitrine-socle ${studio(o.image)}`}>
         {o.image ? <img src={o.image.src} alt="" loading="lazy" onError={(e) => { e.currentTarget.style.visibility = "hidden"; }} /> : <span aria-hidden="true" className="block aspect-[4/3]" />}
       </span>
       <Etiquette className="vitrine-etiquette">N° {o.id} · {o.annee}</Etiquette>
@@ -83,7 +86,9 @@ function Accueil() {
             </div>
           </div>
           <figure className="piedestal">
-            <img src="/images/13.jpg" alt="Miroirs du télescope James Webb en essai" className="aspect-[3/2] w-full object-cover" />
+            <span className="studio studio-noir block">
+              <img src="/images/13.jpg" alt="Miroirs du télescope James Webb en essai" className="aspect-[3/2] w-full object-cover" />
+            </span>
             <figcaption className="mt-3"><Etiquette className="balance">N° 13 · Télescope James Webb · 2021</Etiquette></figcaption>
           </figure>
         </div>
@@ -171,8 +176,10 @@ function Objet({ objet, etape }) {
       </p>
       <h1 className="titre mt-2">{objet.nom}</h1>
       {image && (
-        <figure className={`mt-6 ${image.illustration ? "socle socle-imagine" : "socle"}`}>
-          <img src={image.src} alt={image.legende} className="max-h-[28rem] w-full object-contain" onError={(e) => { e.currentTarget.closest("figure").hidden = true; }} />
+        <figure className="mt-6">
+          <div className={`${studio(image)} studio-grand`}>
+            <img src={image.src} alt={image.legende} className="max-h-[26rem] w-auto max-w-full object-contain" onError={(e) => { e.currentTarget.closest("figure").hidden = true; }} />
+          </div>
           <figcaption className="mt-3 flex flex-wrap items-start gap-x-4 gap-y-2 text-sm">
             <Etiquette>N° {objet.id} · {objet.annee} · {objet.futur ? "imaginé" : "réel"}</Etiquette>
             <span className="min-w-0 flex-1 basis-56">

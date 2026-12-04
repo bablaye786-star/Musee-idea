@@ -171,7 +171,7 @@ export default function Roue() {
         {gagne && (
           <section className="vitrine-resultat mt-8 grid gap-4 sm:grid-cols-[12rem_1fr]">
             {gagne.objet.image
-              ? <img src={gagne.objet.image.src} alt="" className="aspect-[4/3] w-full bg-socle object-cover" />
+              ? <span className={`studio ${gagne.objet.image.illustration ? "studio-gris" : "studio-noir"} block`}><img src={gagne.objet.image.src} alt="" className="aspect-[4/3] w-full object-cover" /></span>
               : <span aria-hidden="true" className="aspect-[4/3] w-full border border-dashed border-encre/50" />}
             <div>
               <p className="font-mono text-sm">Salle {salles.indexOf(salleGagnee) + 1} · {salleGagnee.nom}</p>
