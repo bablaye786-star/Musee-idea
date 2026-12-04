@@ -1,6 +1,6 @@
 # Musée 2046
 
-Musée numérique des réussites de l'Humanité entre 2006 et 2046. Équipe IDEA (FST, Université de Nouakchott), Nuit de l'Info 2026.
+Musée numérique des réussites de l'Humanité entre 2006 et 2046. Équipe SahaFile (FST, Université de Nouakchott), Nuit de l'Info 2026.
 
 Cinq salles, vingt-trois fiches (des repères réels et des inventions imaginées, toujours signalées comme telles), dont une salle « Souvenirs de 2046 » qui rassemble tous les objets du futur, une visite guidée en neuf étapes, une frise, des expositions permanentes, une exposition éphémère qui change chaque jour, deux collections insolites, une roulette des salles, un jeu de cartes « Vrai ou imaginé ? », Nour (la guide qui accueille le visiteur, dessinée en hologramme) et un guide qui répond hors ligne. Interface en français, anglais et arabe, thème sombre ou clair.
 
@@ -35,7 +35,7 @@ Les mêmes étapes (installation propre, tests, build, mesures) tournent sur Git
 
 ## Navigation
 
-Comme dans un vrai musée, on coupe d'abord son ticket d'entrée : gratuit, sans inscription, en un geste, dans les trois langues. Il comprend un jeton pour la roulette et reste valable jusqu'à la fermeture de l'onglet. Le lien demandé (par exemple `#/roue`) s'ouvre juste après.
+Comme dans un vrai musée, on coupe d'abord son ticket d'entrée : gratuit, sans inscription, en un geste, dans les trois langues. Il comprend un jeton pour la roulette et reste valable jusqu'à la fermeture de l'onglet. Le lien demandé (par exemple `#/roue`) s'ouvre juste après. Le règlement intérieur (neuf articles : entrée, horaires, réel ou imaginé, photos, jeux, guide, vie privée, accessibilité, silence) se lit depuis le ticket, le pied de page et « Plus ».
 
 Cinq entrées seulement, en bas de l'écran sur téléphone et en haut sur ordinateur : Plan (accueil), Visite, Roulette, Guide, Plus (expositions, frise, coup de dés, mesures, à propos). L'accueil montre le plan du musée vu du ciel : toucher une salle fait plonger la caméra jusqu'à elle, puis la galerie de la salle s'ouvre à hauteur d'yeux. Sous le plan, le jeu de cartes. À la première visite de la session, Nour se présente en bas de l'écran ; on la ferme d'un geste et on la rappelle avec son bouton. Le soleil ou la lune, en haut, change de thème.
 
@@ -64,7 +64,7 @@ Pour compter les requêtes : onglet Réseau, recharger une fois en ligne (fichie
 ## Organisation
 
 - `src/App.jsx` : pages (accueil, salles, fiches, visite, frise, 404), menu, réglages
-- `src/pages/` : Expositions, Mesures, À propos et crédits
+- `src/pages/` : Billet (ticket d'entrée), Règlement intérieur, Expositions, Mesures, À propos et crédits
 - `src/composants.jsx` : vitrine, étiquette, fond de studio
 - `src/i18n.js`, `src/data/dico.json`, `src/data/traductions.json` : langues (clé = phrase française ; hassaniya prévu, vide)
 - `src/data/expositions.json` : expositions éphémères et familles de la collection insolite
@@ -82,6 +82,8 @@ Pour compter les requêtes : onglet Réseau, recharger une fois en ligne (fichie
 - `master/` : originaux en 3000 x 2000 px des dessins (non utilisés par le site)
 
 ## Accessibilité
+
+Polices servies par le site, sans appel réseau : Playfair Display (titres), Source Sans 3 (texte), Noto Sans Arabic (arabe), IBM Plex Mono (étiquettes).
 
 Interface en français, anglais et arabe (droite à gauche), navigation au clavier, lien « Aller au contenu », focus visible, textes alternatifs en français, annonce des résultats aux lecteurs d'écran, taille du texte réglable (bouton Aa, trois tailles), thème clair ou sombre, roue à plat et toutes les animations coupées si l'appareil demande moins d'animations, boutons d'au moins 44 px.
 

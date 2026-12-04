@@ -21,7 +21,7 @@ foreach ($i in $images) {
   $url = "https://commons.wikimedia.org/wiki/Special:FilePath/$($i.f)$($i.w)"
   $out = "public\images\$($i.n).jpg"
   try {
-    Invoke-WebRequest -Uri $url -OutFile $out -UserAgent "MuseeIDEA/1.0 (Nuit de l'Info 2026)"
+    Invoke-WebRequest -Uri $url -OutFile $out -UserAgent "MuseeSahaFile/1.0 (Nuit de l'Info 2026)"
     "OK    {0} : {1:N0} Ko" -f $out, ((Get-Item $out).Length / 1KB)
   } catch {
     "ECHEC {0} ({1}) : verifier le nom exact sur Commons" -f $out, $i.f

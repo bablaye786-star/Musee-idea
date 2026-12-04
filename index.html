@@ -8,10 +8,15 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icone.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icone-192.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Musée 2046" />
+    <meta property="og:description" content="Cinq salles, vingt-trois objets, des repères réels et des inventions de 2046. En français, anglais et arabe, même hors ligne." />
     <title>Musée 2046</title>
+    <script>try { var th = localStorage.getItem("musee2046-theme"); if (th) document.documentElement.dataset.theme = th; } catch (e) {}</script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript><p style="padding:2rem;font-family:sans-serif">Le Musée 2046 a besoin de JavaScript pour s'ouvrir.</p></noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -48,12 +48,12 @@ export default function APropos() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-sm">{t("Dessins de l'équipe IDEA (licence MIT) : fiches n° {liste}.", { liste: dessins.map((o) => o.id).join(", ") })}</p>
+        <p className="mt-3 text-sm">{t("Dessins de l'équipe SahaFile (licence MIT) : fiches n° {liste}.", { liste: dessins.map((o) => o.id).join(", ") })}</p>
       </section>
 
       <section className="mt-8 max-w-2xl space-y-2">
         <h2 className="font-titre text-2xl">{t("Équipe et code")}</h2>
-        <p>{t("Équipe IDEA, Faculté des Sciences et Techniques, Université de Nouakchott. Nuit de l'Info 2026. Code sous licence MIT.")} <a className="lien" href="https://github.com/bablaye786-star/Musee-idea">{t("Code source")}</a></p>
+        <p>{t("Équipe SahaFile, Faculté des Sciences et Techniques, Université de Nouakchott. Nuit de l'Info 2026. Code sous licence MIT.")} <a className="lien" href="https://github.com/bablaye786-star/Musee-idea">{t("Code source")}</a></p>
       </section>
     </>
   );

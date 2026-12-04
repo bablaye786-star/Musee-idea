@@ -1,11 +1,11 @@
 # Brouillon du mail au défi CGI
 
 À : defiCGI.nuitdelinfo@gmail.com
-Objet : Défi « All in sur l'expérience utilisateur », équipe IDEA (FST, Université de Nouakchott)
+Objet : Défi « All in sur l'expérience utilisateur », équipe SahaFile (FST, Université de Nouakchott)
 
 Bonjour,
 
-Voici la participation de l'équipe IDEA au défi « All in sur l'expérience utilisateur ».
+Voici la participation de l'équipe SahaFile au défi « All in sur l'expérience utilisateur ».
 
 Emplacement et usage : la roulette est dans le menu « Roulette » de notre musée numérique (sujet national) ; le jeu de cartes « Vrai ou imaginé ? » est sur l'accueil. Chaque nouvelle fiche visitée et chaque bon pari aux cartes donnent un jeton ; un jeton lance la roue.
 
@@ -18,4 +18,4 @@ Références casino : roulette en SVG inclinée en 3D, jetons, « Miser 1 jeton 
 Lancement : site en ligne : (lien) ; code : https://github.com/bablaye786-star/Musee-idea (README, section « Lancer le projet »). Le guide détaillé est dans docs/guide-jury-casino.md.
 
 Cordialement,
-L'équipe IDEA
+L'équipe SahaFile

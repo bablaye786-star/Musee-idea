@@ -1,6 +1,6 @@
 # Fiche technique : le guide du Musée 2046
 
-Équipe IDEA, FST, Université de Nouakchott. Frugal AI Challenge, Nuit de l'Info 2026.
+Équipe SahaFile, FST, Université de Nouakchott. Frugal AI Challenge, Nuit de l'Info 2026.
 Dépôt : https://github.com/bablaye786-star/Musee-idea · Site : (lien à ajouter)
 
 ## Cas d'usage

@@ -11,6 +11,7 @@ import Expositions from "./pages/Expositions.jsx";
 import Mesures from "./pages/Mesures.jsx";
 import APropos from "./pages/APropos.jsx";
 import Billet, { dejaEntre } from "./pages/Billet.jsx";
+import Reglement from "./pages/Reglement.jsx";
 import JeuCartes from "./features/casino/cartes.jsx";
 import Nour from "./features/assistant/accueil.jsx";
 import { objetsDe, SALLE_FUTUR } from "./salles.js";
@@ -154,7 +155,7 @@ function Objet({ objet, etape }) {
             {etiquette}
             <span className="min-w-0 flex-1 basis-56">
               {f.legende}. {image.illustration
-                ? <>{t("Dessin de l'équipe IDEA")}, <a href={image.page} className="lien">{t("code source")}</a>, {t("licence")} {image.licence}.</>
+                ? <>{t("Dessin de l'équipe SahaFile")}, <a href={image.page} className="lien">{t("code source")}</a>, {t("licence")} {image.licence}.</>
                 : <>{image.auteur && <>{t("Photo")} : {image.auteur}. </>}<a href={image.page} className="lien">{t("Source")}</a>, {image.licence}.</>}
             </span>
           </figcaption>
@@ -251,7 +252,7 @@ function Reglages() {
       </span>
       <label htmlFor="langue" className="sr-only">{t("Langue")}</label>
       <select id="langue" value={langue} onChange={(e) => choisirLangue(e.target.value)} className="touche bg-papier px-2 text-sm">
-        {LANGUES.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.code.toUpperCase()} · {l.nom}</option>)}
+        {LANGUES.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.nom}</option>)}
       </select>
       <button type="button" onClick={() => setN((n + 1) % TAILLES.length)} className="touche px-2" aria-label={t("Taille du texte : {n} %, toucher pour changer", { n: TAILLES[n] })}>
         <span aria-hidden="true">A<span className="text-[0.75em]">a</span></span>
@@ -298,6 +299,7 @@ function Onglets({ type }) {
 function PagePlus() {
   const liens = [["#/expos", "Expositions", "Permanentes, éphémère du jour, collections insolites"], ["#/frise", "Frise", "Les objets de 2006 à 2046, dans l'ordre"],
     ["#/hasard", "Coup de dés", "Une fiche au hasard"], ["#/mesures", "Mesures de frugalité", "Ce que le site consomme, mesuré en direct"],
+    ["#/reglement", "Règlement intérieur", "Les règles du musée, affichées à l'entrée"],
     ["#/apropos", "À propos et crédits", "Méthode, sources, photos, données personnelles"]];
   return (
     <>
@@ -353,11 +355,12 @@ function Musee() {
   else if (type === "hasard") page = <Hasard />;
   else if (type === "plus") page = <PagePlus />;
   else if (type === "apropos") page = <APropos />;
+  else if (type === "reglement") page = <Reglement />;
   return (
     <div className="mx-auto max-w-5xl px-4 pb-28 md:pb-10">
       <a href="#contenu" onClick={(e) => { e.preventDefault(); main.current?.focus(); }} className="evitement">{t("Aller au contenu")}</a>
       <header className="entete">
-        <a href="#/" className="font-titre text-2xl">{t("Musée 2046")}</a>
+        <a href="#/" className="whitespace-nowrap font-titre text-xl sm:text-2xl">{t("Musée 2046")}</a>
         <Onglets type={type} />
         <Reglages />
       </header>
@@ -365,8 +368,8 @@ function Musee() {
       <Nour />
       <main id="contenu" ref={main} tabIndex={-1} className="pt-8"><div key={`${type}/${id}/${langue}`} className="page">{page}</div></main>
       <footer className="mt-16 flex flex-wrap justify-between gap-3 border-t border-encre/40 pt-4 text-sm">
-        <span>{t("Équipe IDEA · FST, Université de Nouakchott · Nuit de l'Info 2026")}</span>
-        <span className="flex flex-wrap gap-x-4 gap-y-2"><a href="#/apropos" className="lien">{t("À propos et crédits")}</a><a href="#/mesures" className="lien">{t("Mesures de frugalité")}</a><a href="https://github.com/bablaye786-star/Musee-idea" className="lien">{t("Code source")}</a></span>
+        <span>{t("Équipe SahaFile · FST, Université de Nouakchott · Nuit de l'Info 2026")}</span>
+        <span className="flex flex-wrap gap-x-4 gap-y-2"><a href="#/reglement" className="lien">{t("Règlement intérieur")}</a><a href="#/apropos" className="lien">{t("À propos et crédits")}</a><a href="#/mesures" className="lien">{t("Mesures de frugalité")}</a><a href="https://github.com/bablaye786-star/Musee-idea" className="lien">{t("Code source")}</a></span>
       </footer>
     </div>
   );

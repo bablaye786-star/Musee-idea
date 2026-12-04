@@ -79,7 +79,7 @@ function Plateau({ parts }) {
         const m = (a + b) / 2, [x, y] = point(128, m), [xi, yi] = point(92, m);
         return (
           <g key={`n${i}`}>
-            <text x={x} y={y} transform={`rotate(${m} ${x} ${y})`} textAnchor="middle" dominantBaseline="central" fill="#f7df98" fontFamily="Newsreader, serif" fontSize="28" fontWeight="600">{i + 1}</text>
+            <text x={x} y={y} transform={`rotate(${m} ${x} ${y})`} textAnchor="middle" dominantBaseline="central" fill="#f7df98" fontFamily="'Playfair Display', Georgia, serif" fontSize="28" fontWeight="600">{i + 1}</text>
             <path d={ICONES[i]} transform={`translate(${xi} ${yi}) rotate(${m}) scale(1.35)`} fill="none" stroke="#f7df98" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" />
           </g>
         );
