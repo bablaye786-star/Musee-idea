@@ -196,7 +196,7 @@ export default function Roue() {
           <ul className="mt-3">
             {salles.map((s, i) => (
               <li key={s.id} className="flex items-center gap-3 border-b border-encre/20 py-2">
-                <span aria-hidden="true" className="grid h-6 w-6 place-items-center font-mono text-sm text-papier" style={{ background: COULEURS[i] }}>{i + 1}</span>
+                <span aria-hidden="true" className="grid h-6 w-6 place-items-center rounded-full font-mono text-sm text-[#f4efe6]" style={{ background: COULEURS[i] }}>{i + 1}</span>
                 <span className="flex-1 text-sm">{nomSalle(s.id)}</span>
                 <span className="font-mono">{Math.round(parSalle[i] * 100)} %</span>
               </li>

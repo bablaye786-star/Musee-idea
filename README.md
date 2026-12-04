@@ -30,6 +30,10 @@ Autres commandes :
     npm run preview    # sert dist/ ; le mode hors ligne ne marche que dans ce mode ou en ligne
     npm run mesures    # après build : poids du site, poids du cache, temps de réponse du guide
 
+## Navigation
+
+Cinq entrées seulement, en bas de l'écran sur téléphone et en haut sur ordinateur : Plan (accueil), Visite, Roulette, Guide, Plus (expositions, frise, coup de dés, mesures). L'accueil montre le plan du musée vu du ciel : toucher une salle fait plonger la caméra jusqu'à elle, puis la galerie de la salle s'ouvre à hauteur d'yeux.
+
 ## Ce que demande le sujet, et où le trouver
 
 - Salles thématiques et expositions permanentes : accueil et page « Expositions ». Chaque salle s'ouvre sur une galerie 3D (mur sombre, spots, parquet, cadres dorés) qu'on parcourt au doigt, au clavier ou avec les flèches.

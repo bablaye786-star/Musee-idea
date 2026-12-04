@@ -53,9 +53,9 @@ export default function Expositions() {
 
       <section className="mt-8" aria-labelledby="permanentes">
         <h2 id="permanentes" className="font-titre text-3xl">{t("Expositions permanentes")}</h2>
-        <ul className="mt-4 grid grid-cols-2 gap-1 bg-encre p-1">
+        <ul className="mt-4 grid grid-cols-2 gap-2">
           {salles.map((s, i) => (
-            <li key={s.id} className={s.id === SALLE_FUTUR ? "salle-futur col-span-2" : "bg-papier"}>
+            <li key={s.id} className={`overflow-hidden rounded-2xl border border-encre/20 ${s.id === SALLE_FUTUR ? "salle-futur col-span-2" : "bg-socle"}`}>
               <a href={`#/salle/${s.id}`} className="salle flex h-full min-h-32 flex-col justify-between gap-3 p-4">
                 <span className="font-mono text-sm">{t("Salle {n}", { n: i + 1 })}</span>
                 <span className="font-titre text-2xl leading-tight">{nomSalle(s.id)}</span>

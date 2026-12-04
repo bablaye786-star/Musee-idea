@@ -11,6 +11,7 @@ import Expositions from "./pages/Expositions.jsx";
 import Mesures from "./pages/Mesures.jsx";
 import { objetsDe, SALLE_FUTUR } from "./salles.js";
 import Galerie from "./galerie.jsx";
+import Plan from "./plan.jsx";
 
 // Deux objets par salle (un repère réel, une invention), puis la salle 2046 pour finir.
 const parcours = ["01", "04", "07", "09", "13", "15", "16", "20", "23"];
@@ -82,16 +83,16 @@ function Accueil() {
         <div aria-hidden="true" className="lumiere" />
         <div className="relative grid items-center gap-8 md:grid-cols-[1.1fr_1fr]">
           <div>
-            <p className="font-titre italic text-papier/80">{t("Nouakchott · Catalogue des réussites · 2006 à 2046")}</p>
+            <p className="font-titre italic text-[#f4efe6]/80">{t("Nouakchott · Catalogue des réussites · 2006 à 2046")}</p>
             <Compteur />
-            <h1 className="titre mt-3 text-papier">{t("Les réussites de l'Humanité, de 2006 à 2046")}</h1>
-            <p className="mt-4 text-papier/90">{t("Vous revenez de 2046 et vos souvenirs s'effacent déjà. Cinq salles, vingt-trois objets : certains ont existé, d'autres sont imaginés.")}</p>
+            <h1 className="titre mt-3 text-[#f4efe6]">{t("Les réussites de l'Humanité, de 2006 à 2046")}</h1>
+            <p className="mt-4 text-[#f4efe6]/90">{t("Vous revenez de 2046 et vos souvenirs s'effacent déjà. Cinq salles, vingt-trois objets : certains ont existé, d'autres sont imaginés.")}</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a href="#/visite/1" className="bouton">{t("Commencer la visite")}</a>
               <a href="#/roue" className="bouton-clair">{t("Tenter la roulette")}</a>
             </div>
           </div>
-          <figure className="piedestal">
+          <figure className="piedestal hidden md:block">
             <span className="studio studio-noir block">
               <img src="/images/13.jpg" alt={t("Miroirs du télescope James Webb en essai")} className="aspect-[3/2] w-full object-cover" />
             </span>
@@ -99,6 +100,10 @@ function Accueil() {
           </figure>
         </div>
       </section>
+
+      <h2 className="mt-10 font-titre text-3xl">{t("Plan du musée")}</h2>
+      <p className="mt-1 text-sm">{t("Touchez une salle : la caméra descend jusqu'à elle.")}</p>
+      <div className="mt-4"><Plan /></div>
 
       <section className="mt-12" aria-labelledby="en-vitrine">
         <div className="flex items-end justify-between gap-4">
@@ -110,23 +115,6 @@ function Accueil() {
 
       <PourVous />
 
-      <h2 className="mt-14 font-titre text-3xl">{t("Plan du musée")}</h2>
-      <ul className="mt-4 grid grid-cols-2 gap-1 bg-encre p-1">
-        {salles.map((s, i) => {
-          const liste = objetsDe(s.id);
-          const n = liste.filter((o) => vus.includes(o.id)).length;
-          return (
-            <li key={s.id} className={s.id === SALLE_FUTUR ? "salle-futur col-span-2" : "bg-papier"}>
-              <a href={`#/salle/${s.id}`} className="salle flex h-full min-h-40 flex-col justify-between gap-4 p-4">
-                <span className="font-mono text-sm">{t("Salle {n}", { n: i + 1 })}</span>
-                <span className="font-titre text-2xl leading-tight">{nomSalle(s.id)}</span>
-                <span className="font-mono text-xs">{t("{n} / {total} vus", { n, total: liste.length })}</span>
-                <span aria-hidden="true" className="jauge"><span style={{ width: `${(n / liste.length) * 100}%` }} /></span>
-              </a>
-            </li>
-          );
-        })}
-      </ul>
     </>
   );
 }
@@ -136,7 +124,7 @@ function Ligne({ o, vu }) {
     <li className="revele">
       <a href={`#/objet/${o.id}`} className="ligne flex items-center gap-4 py-3">
         {o.image
-          ? <img src={o.image.src} alt="" className={`h-16 w-20 shrink-0 bg-socle object-cover ${vu ? "" : "opacity-40 grayscale"}`} />
+          ? <img src={o.image.src} alt="" className={`h-16 w-20 shrink-0 rounded-lg object-cover ${o.image.illustration ? "bg-[#e9e3d7]" : "bg-socle"} ${vu ? "" : "opacity-40 grayscale"}`} />
           : <span aria-hidden="true" className="h-16 w-20 shrink-0 border border-dashed border-encre/50" />}
         <span className="w-12 shrink-0 font-mono">{o.annee}</span>
         <span>
@@ -155,7 +143,7 @@ function Liste({ titre, texte, liste, planche, galerie = false }) {
       {planche && <p className="planche">{planche}</p>}
       <h1 className="titre mt-2">{titre}</h1>
       {texte && <p className="mt-3 max-w-xl">{texte}</p>}
-      {galerie && <div className="mt-6"><Galerie objets={liste} titre={titre} /></div>}
+      {galerie && <div className="mt-6"><Galerie arrivee objets={liste} titre={titre} /></div>}
       {galerie && <h2 className="mt-10 font-titre text-2xl">{t("Tous les objets de la salle")}</h2>}
       <ul className="mt-6 divide-y divide-encre/30 border-y border-encre/30">
         {liste.map((o) => <Ligne key={o.id} o={o} vu={vus.includes(o.id)} />)}
@@ -279,24 +267,66 @@ function Reglages() {
   const [n, setN] = useTaille();
   const langue = useLangue();
   return (
-    <div className="flex flex-wrap items-center gap-2">
-      <span role="status" className="font-mono text-xs">
-        <span aria-hidden="true" className={`me-1 inline-block h-2 w-2 ${enLigne ? "bg-nuit" : "border border-terre"}`} />
-        {enLigne ? t("En ligne") : t("Hors ligne")}
+    <div className="flex items-center gap-2">
+      <span role="status" className="flex items-center gap-1.5 font-mono text-xs" title={enLigne ? t("En ligne") : t("Hors ligne")}>
+        <span aria-hidden="true" className={`inline-block h-2.5 w-2.5 rounded-full ${enLigne ? "bg-[#7fc08a]" : "border-2 border-terre"}`} />
+        <span className="sr-only sm:not-sr-only">{enLigne ? t("En ligne") : t("Hors ligne")}</span>
       </span>
       <label htmlFor="langue" className="sr-only">{t("Langue")}</label>
-      <select id="langue" value={langue} onChange={(e) => choisirLangue(e.target.value)} className="touche bg-papier px-1 text-sm">
-        {LANGUES.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.nom}</option>)}
+      <select id="langue" value={langue} onChange={(e) => choisirLangue(e.target.value)} className="touche bg-papier px-2 text-sm">
+        {LANGUES.map((l) => <option key={l.code} value={l.code} lang={l.code}>{l.code.toUpperCase()} · {l.nom}</option>)}
       </select>
-      <div role="group" aria-label={t("Taille du texte, {n} %", { n: TAILLES[n] })} className="flex">
-        <button type="button" onClick={() => setN(Math.max(0, n - 1))} disabled={n === 0} aria-label={t("Réduire le texte")} className="touche">A−</button>
-        <button type="button" onClick={() => setN(Math.min(TAILLES.length - 1, n + 1))} disabled={n === TAILLES.length - 1} aria-label={t("Agrandir le texte")} className="touche -ms-0.5">A+</button>
-      </div>
+      <button type="button" onClick={() => setN((n + 1) % TAILLES.length)} className="touche px-2" aria-label={t("Taille du texte : {n} %, toucher pour changer", { n: TAILLES[n] })}>
+        <span aria-hidden="true">A<span className="text-[0.75em]">a</span></span>
+      </button>
     </div>
   );
 }
 
-const menu = [["expos", "Expositions"], ["frise", "Frise"], ["roue", "Roulette"], ["guide", "Guide"], ["hasard", "Coup de dés"]];
+// Barre de navigation : cinq entrées seulement, en bas sur téléphone, en haut sur ordinateur.
+const ICONES_NAV = {
+  "": "M3 6.5l6-3 6 3 6-3v14l-6 3-6-3-6 3zM9 3.5v14M15 6.5v14",
+  "visite/1": "M5 12h13M12.5 6l6 6-6 6",
+  roue: "M12 3a9 9 0 1 0 .01 0zM12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4",
+  guide: "M4 5h16v11H10l-5 4v-4H4z",
+  plus: "M6 12h.01M12 12h.01M18 12h.01",
+};
+const ONGLETS = [["", "Plan"], ["visite/1", "Visite"], ["roue", "Roulette"], ["guide", "Guide"], ["plus", "Plus"]];
+const ongletDe = (type) => (["", "salle", "objet"].includes(type) ? "" : type === "visite" ? "visite/1" : ["roue", "guide"].includes(type) ? type : "plus");
+
+function Onglets({ type }) {
+  const actif = ongletDe(type);
+  return (
+    <nav aria-label={t("Menu")} className="onglets">
+      <ul>
+        {ONGLETS.map(([cle, nom]) => (
+          <li key={cle}>
+            <a href={`#/${cle}`} aria-current={actif === cle ? "page" : undefined}>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d={ICONES_NAV[cle]} fill="none" stroke="currentColor" strokeWidth={cle === "plus" ? 3.2 : 1.8} strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <span>{t(nom)}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+// « Plus » : tout le reste du musée, en grands boutons.
+function PagePlus() {
+  const liens = [["#/expos", "Expositions", "Permanentes, éphémère du jour, collections insolites"], ["#/frise", "Frise", "Les objets de 2006 à 2046, dans l'ordre"],
+    ["#/hasard", "Coup de dés", "Une fiche au hasard"], ["#/mesures", "Mesures de frugalité", "Ce que le site consomme, mesuré en direct"]];
+  return (
+    <>
+      <h1 className="titre">{t("Plus")}</h1>
+      <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+        {liens.map(([href, nom, texte]) => (
+          <li key={href}><a href={href} className="carte-lien"><span className="font-titre text-2xl">{t(nom)}</span><span className="text-sm text-nuit">{t(texte)}</span></a></li>
+        ))}
+      </ul>
+    </>
+  );
+}
 
 // Fait apparaître doucement les éléments « revele » quand ils entrent à l'écran.
 function useApparition(cle) {
@@ -331,21 +361,14 @@ export default function App() {
   else if (type === "guide") page = <Assistant />;
   else if (type === "mesures") page = <Mesures />;
   else if (type === "hasard") page = <Hasard />;
+  else if (type === "plus") page = <PagePlus />;
   return (
-    <div className="mx-auto max-w-4xl px-4 pb-10">
+    <div className="mx-auto max-w-5xl px-4 pb-28 md:pb-10">
       <a href="#contenu" onClick={(e) => { e.preventDefault(); main.current?.focus(); }} className="evitement">{t("Aller au contenu")}</a>
-      <header className="border-b-2 border-encre py-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <a href="#/" className="font-titre text-2xl">{t("Musée 2046")}</a>
-          <Reglages />
-        </div>
-        <nav aria-label={t("Menu")} className="mt-2">
-          <ul className="flex flex-wrap gap-x-5">
-            {menu.map(([cle, nom]) => (
-              <li key={cle}><a href={`#/${cle}`} aria-current={type === cle ? "page" : undefined} className="inline-block py-2 underline-offset-8 hover:text-terre aria-[current]:underline">{t(nom)}</a></li>
-            ))}
-          </ul>
-        </nav>
+      <header className="entete">
+        <a href="#/" className="font-titre text-2xl">{t("Musée 2046")}</a>
+        <Onglets type={type} />
+        <Reglages />
       </header>
       <p role="status" aria-live="polite" className={message ? "toast" : "sr-only"}>{message}</p>
       <main id="contenu" ref={main} tabIndex={-1} className="pt-8"><div key={`${type}/${id}/${langue}`} className="page">{page}</div></main>

@@ -182,7 +182,21 @@
   "J'aime « {nom} »": "Like “{nom}”",
   "Objet {n} : {nom}": "Object {n}: {nom}",
   "{n} sur {total} : {nom}": "{n} of {total}: {nom}",
-  "Tous les objets de la salle": "All the objects in the room"
+  "Tous les objets de la salle": "All the objects in the room",
+  "Plan du musée vu du dessus": "Museum map seen from above",
+  "Atrium": "Atrium",
+  "coupole ajourée": "latticed dome",
+  "entrée": "entrance",
+  "Salle {n} : {nom}, {vus} sur {total} objets vus": "Room {n}: {nom}, {vus} of {total} objects seen",
+  "Touchez une salle : la caméra descend jusqu'à elle.": "Tap a room: the camera flies down to it.",
+  "Plan": "Map",
+  "Visite": "Tour",
+  "Plus": "More",
+  "Taille du texte : {n} %, toucher pour changer": "Text size: {n} %, tap to change",
+  "Permanentes, éphémère du jour, collections insolites": "Permanent, today's temporary show, unusual collections",
+  "Les objets de 2006 à 2046, dans l'ordre": "The objects from 2006 to 2046, in order",
+  "Une fiche au hasard": "A random item",
+  "Ce que le site consomme, mesuré en direct": "What the site uses, measured live"
  },
  "ar": {
   ", dans la même salle": "، في القاعة نفسها",
@@ -366,6 +380,20 @@
   "J'aime « {nom} »": "أعجبني «{nom}»",
   "Objet {n} : {nom}": "الشيء {n}: {nom}",
   "{n} sur {total} : {nom}": "{n} من {total}: {nom}",
-  "Tous les objets de la salle": "كل أشياء القاعة"
+  "Tous les objets de la salle": "كل أشياء القاعة",
+  "Plan du musée vu du dessus": "خريطة المتحف من الأعلى",
+  "Atrium": "البهو",
+  "coupole ajourée": "قبة مخرّمة",
+  "entrée": "المدخل",
+  "Salle {n} : {nom}, {vus} sur {total} objets vus": "القاعة {n}: {nom}، شوهد {vus} من {total}",
+  "Touchez une salle : la caméra descend jusqu'à elle.": "المس قاعة: تنزل الكاميرا إليها.",
+  "Plan": "الخريطة",
+  "Visite": "الزيارة",
+  "Plus": "المزيد",
+  "Taille du texte : {n} %, toucher pour changer": "حجم النص: {n}٪، المس للتغيير",
+  "Permanentes, éphémère du jour, collections insolites": "دائمة، معرض اليوم المؤقت، مجموعات غير مألوفة",
+  "Les objets de 2006 à 2046, dans l'ordre": "الأشياء من 2006 إلى 2046 بالترتيب",
+  "Une fiche au hasard": "بطاقة عشوائية",
+  "Ce que le site consomme, mesuré en direct": "ما يستهلكه الموقع، مقيس مباشرة"
  }
 }

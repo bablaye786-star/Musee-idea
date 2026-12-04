@@ -15,7 +15,7 @@ const Coeur = ({ plein }) => (
   </svg>
 );
 
-export default function Galerie({ objets, titre }) {
+export default function Galerie({ objets, titre, arrivee = false }) {
   const [i, setI] = useState(0);
   const { aimes } = useVisite();
   const depart = useRef(null);
@@ -30,7 +30,7 @@ export default function Galerie({ objets, titre }) {
   };
 
   return (
-    <section className="galerie" aria-roledescription={t("carrousel")} aria-label={titre} onKeyDown={touche}>
+    <section className={`galerie ${arrivee ? "galerie-arrivee" : ""}`} aria-roledescription={t("carrousel")} aria-label={titre} onKeyDown={touche}>
       <div aria-hidden="true" className="galerie-spots" />
       <div className="galerie-scene"
         onPointerDown={(e) => { depart.current = e.clientX; }}

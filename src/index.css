@@ -1,20 +1,26 @@
 @import "tailwindcss";
 @theme {
-  --color-papier: #f4efe6;
-  --color-encre: #1b1a17;
-  --color-terre: #9c4221;
-  --color-nuit: #1f3a5f;
-  --color-socle: #e6e1d8;
+  /* Musée de nuit : fond sombre, texte crème, accents dorés. */
+  --color-papier: #14110e;
+  --color-encre: #efe6d4;
+  --color-terre: #d9a441;
+  --color-nuit: #a9c0de;
+  --color-socle: #2a241d;
+  --color-or: #e3c77d;
   --font-titre: "Newsreader", serif;
   --font-sans: "IBM Plex Sans", sans-serif;
   --font-mono: "IBM Plex Mono", monospace;
 }
 body { background: var(--color-papier); color: var(--color-encre); }
-:focus-visible { outline: 3px solid var(--color-nuit); outline-offset: 3px; }
+:focus-visible { outline: 3px solid #ecd592; outline-offset: 3px; }
 main:focus { outline: none; }
 /* Animations : discrètes, et toutes coupées si l'utilisateur réduit les animations. */
 @keyframes entre { from { opacity: 0; transform: translateY(8px); } }
 @keyframes monte { from { opacity: 0; transform: translateY(16px); } }
+@keyframes descente { from { transform: perspective(900px) rotateX(28deg) scale(.5) rotate(-8deg); filter: blur(6px); opacity: .2; } }
+@keyframes nuages-depart { from { opacity: .95; transform: scale(1.35); } }
+@keyframes nuages-arrivee { 35% { opacity: 0; } to { opacity: .97; transform: scale(1.1); } }
+@keyframes camera { from { transform: rotateX(62deg) translateY(-18%) scale(.72); opacity: 0; } }
 @keyframes zoom { from { scale: 1.12; opacity: 0; } }
 @keyframes pulse { 0%, 100% { scale: 1; } 50% { scale: 1.08; } }
 @keyframes flotte { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
@@ -34,23 +40,24 @@ main:focus { outline: none; }
   .titre { font-family: var(--font-titre); font-size: clamp(2.25rem, 5vw, 3.25rem); line-height: 1.1; }
   .lien { text-decoration: underline; text-underline-offset: 4px; }
   .lien:hover { color: var(--color-terre); }
-  .bouton { display: inline-block; min-height: 3rem; background: var(--color-terre); color: var(--color-papier); padding: .75rem 1.25rem; font-weight: 600; }
+  .bouton { display: inline-block; min-height: 3rem; border-radius: 999px; background: linear-gradient(#f0cf78, #c8962f); color: #1b140a; padding: .75rem 1.4rem; font-weight: 600; box-shadow: 0 6px 16px -8px rgb(227 170 60 / .7); }
   .bouton { transition: background .2s, transform .15s; }
-  .bouton:hover:not(:disabled) { background: var(--color-encre); }
+  .bouton:hover:not(:disabled) { background: linear-gradient(#f7dc92, #d9a441); transform: translateY(-1px); }
   .bouton:active:not(:disabled) { transform: translateY(1px); }
-  .bouton-trait { min-height: 3rem; border: 2px solid var(--color-encre); padding: .5rem 1rem; }
-  .bouton-trait[aria-pressed="true"] { background: var(--color-encre); color: var(--color-papier); }
-  .touche { min-width: 2.75rem; min-height: 2.75rem; border: 2px solid var(--color-encre); font-family: var(--font-mono); }
+  .bouton-trait { min-height: 3rem; border-radius: 999px; border: 1.5px solid rgb(239 230 212 / .45); padding: .5rem 1.1rem; transition: border-color .2s, background .2s; }
+  .bouton-trait:hover { border-color: var(--color-or); }
+  .bouton-trait[aria-pressed="true"] { background: var(--color-or); border-color: var(--color-or); color: #1b140a; }
+  .touche { min-width: 2.75rem; min-height: 2.75rem; border-radius: 999px; border: 1.5px solid rgb(239 230 212 / .45); font-family: var(--font-mono); }
   .touche:disabled { opacity: .45; }
-  .touche:hover:not(:disabled) { background: var(--color-encre); color: var(--color-papier); }
+  .touche:hover:not(:disabled) { border-color: var(--color-or); color: var(--color-or); }
 
   /* En-tête de planche, comme sur les gravures de catalogue. */
-  .planche { font-family: var(--font-titre); font-style: italic; font-size: 1.05rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; border-bottom: 1px solid rgb(27 26 23 / .4); padding-bottom: .35rem; }
+  .planche { font-family: var(--font-titre); font-style: italic; font-size: 1.05rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1rem; border-bottom: 1px solid rgb(227 199 125 / .35); padding-bottom: .35rem; color: var(--color-or); }
 
   /* Objet posé sur un fond neutre, comme une photo d'inventaire. */
   /* Studio photo de musée : objet seul, lumière par le haut, ombre au sol.
      Photos sur fond noir ; dessins sur fond gris continu (le papier du dessin se fond dans le gris). */
-  .studio { position: relative; overflow: hidden; padding: 1.1rem 1.1rem 1.6rem; }
+  .studio { position: relative; overflow: hidden; padding: 1.1rem 1.1rem 1.6rem; border-radius: 1rem; }
   .studio img { position: relative; z-index: 1; }
   .studio::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: .55rem; height: 1rem; border-radius: 50%; }
   .studio-noir { background: radial-gradient(ellipse 75% 65% at 50% 0%, #4d4942 0%, #1f1d1a 55%, #0b0a09 100%); }
@@ -63,9 +70,9 @@ main:focus { outline: none; }
   .studio-grand::after { bottom: 1rem; height: 1.4rem; }
 
   /* Étiquette d'inventaire à coins coupés, bord bleu nuit. */
-  .etiquette { --coin: 7px; display: inline-block; background: var(--color-nuit); padding: 2px;
+  .etiquette { --coin: 7px; display: inline-block; background: var(--color-or); padding: 2px;
     clip-path: polygon(var(--coin) 0, calc(100% - var(--coin)) 0, 100% var(--coin), 100% calc(100% - var(--coin)), calc(100% - var(--coin)) 100%, var(--coin) 100%, 0 calc(100% - var(--coin)), 0 var(--coin)); }
-  .etiquette > span { display: block; background: #fbf8f2; color: var(--color-encre); font-family: var(--font-mono); font-size: .8rem; line-height: 1.3; padding: .3rem .8rem;
+  .etiquette > span { display: block; background: #1b1712; color: #f1dfae; font-family: var(--font-mono); font-size: .8rem; line-height: 1.3; padding: .3rem .8rem;
     clip-path: polygon(var(--coin) 0, calc(100% - var(--coin)) 0, 100% var(--coin), 100% calc(100% - var(--coin)), calc(100% - var(--coin)) 100%, var(--coin) 100%, 0 calc(100% - var(--coin)), 0 var(--coin)); }
 
   /* Roulette : la même roue, vue de face (secours 2D) ou inclinée comme sur une table de jeu (3D CSS). */
@@ -92,12 +99,12 @@ main:focus { outline: none; }
   .scene-roue .bouton-trait { border-color: var(--color-papier); }
   .scene-roue .lien { color: var(--color-papier); }
   .aiguille { width: 2.6rem; filter: drop-shadow(0 4px 4px rgb(0 0 0 / .6)); }
-  .jeton { display: block; width: 2.6rem; height: 1.1rem; border-radius: 50%; background: var(--color-terre); border: 2px dashed var(--color-papier); box-shadow: 0 0 0 2px var(--color-encre); }
-  .vitrine-resultat { border: 2px solid var(--color-encre); padding: 1rem; background: #fbf8f2; animation: monte .5s ease-out both; }
+  .jeton { display: block; width: 2.6rem; height: 1.1rem; border-radius: 50%; background: #9c2a22; border: 2px dashed #f4efe6; box-shadow: 0 0 0 2px #c8962f; }
+  .vitrine-resultat { border: 1.5px solid var(--color-or); border-radius: 1rem; padding: 1rem; background: #1f1a14; animation: monte .5s ease-out both; }
 
   /* Accueil en vitrine : salle sombre, lumière tamisée qui passe lentement, objet sur piédestal. */
-  .scene { position: relative; overflow: hidden; background: var(--color-encre); color: var(--color-papier); margin-inline: -1rem; padding: 2.5rem 1.25rem; }
-  .scene :focus-visible { outline-color: var(--color-papier); }
+  .scene { position: relative; overflow: hidden; background: radial-gradient(ellipse at 70% 30%, #2b2116, #0d0b09 70%); color: #f4efe6; margin-inline: -1rem; padding: 2.5rem 1.25rem; }
+  .scene :focus-visible { outline-color: #ecd592; }
   /* Taches de lumière douces, de tailles différentes, comme sous une coupole ajourée. */
   .lumiere { position: absolute; inset: 0;
     background-image:
@@ -111,13 +118,13 @@ main:focus { outline: none; }
   .piedestal figcaption { padding: 0 .9rem .9rem; margin-top: -.6rem; position: relative; z-index: 2; }
   .piedestal:hover .balance { animation: balance 1.6s ease-in-out infinite; }
   .balance { transform-origin: 1.2rem 0; }
-  .bouton-clair { display: inline-block; min-height: 3rem; padding: .75rem 1.25rem; border: 2px solid var(--color-papier); color: var(--color-papier); font-weight: 600; transition: background .2s, color .2s; }
-  .bouton-clair:hover { background: var(--color-papier); color: var(--color-encre); }
+  .bouton-clair { display: inline-block; min-height: 3rem; padding: .75rem 1.4rem; border-radius: 999px; border: 1.5px solid #f4efe6; color: #f4efe6; font-weight: 600; transition: background .2s, color .2s; }
+  .bouton-clair:hover { background: #f4efe6; color: #1b140a; }
 
   .rangee { display: grid; grid-auto-flow: column; grid-auto-columns: min(15rem, 72%); gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .5rem .25rem 1rem; }
   .rangee > li { scroll-snap-align: start; }
   .vitrine { display: block; }
-  .vitrine-socle { display: block; transition: transform .35s ease, box-shadow .35s ease; }
+  .vitrine-socle { display: block; border-radius: 1rem; overflow: hidden; transition: transform .35s ease, box-shadow .35s ease; }
   .vitrine-socle img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .6s ease; }
   .vitrine:hover .vitrine-socle, .vitrine:focus-visible .vitrine-socle { transform: translateY(-5px); box-shadow: 0 16px 24px -14px rgb(27 26 23 / .5); }
   .vitrine:hover img { transform: scale(1.05); }
@@ -126,13 +133,13 @@ main:focus { outline: none; }
 
   .salle { transition: background .25s, color .25s; }
   .salle:hover { background: var(--color-nuit); color: var(--color-papier); }
-  .salle-futur { background: var(--color-encre); }
-  .salle-futur .salle { color: var(--color-papier); }
+  .salle-futur { background: #1c2838; }
+  .salle-futur .salle { color: #f4efe6; }
   .salle-futur .salle:hover { background: var(--color-nuit); }
   .salle-futur .jauge { background: rgb(244 239 230 / .2); }
-  .echelle { height: 4px; background: rgb(27 26 23 / .12); }
-  .echelle > span { display: block; height: 100%; background: var(--color-nuit); }
-  .jauge { display: block; height: 4px; background: rgb(27 26 23 / .15); }
+  .echelle { height: 4px; background: rgb(239 230 212 / .15); }
+  .echelle > span { display: block; height: 100%; background: var(--color-or); }
+  .jauge { display: block; height: 4px; background: rgb(239 230 212 / .15); }
   .jauge > span { display: block; height: 100%; background: var(--color-terre); transition: width .8s ease; }
   .ligne { transition: color .2s, transform .2s; }
   .ligne:hover { color: var(--color-terre); transform: translateX(4px); }
@@ -142,16 +149,16 @@ main:focus { outline: none; }
   .compteur { display: block; margin-top: .5rem; font-family: var(--font-mono); font-size: clamp(2.8rem, 12vw, 4.5rem); line-height: 1; letter-spacing: .04em;
     color: #ecd592; text-shadow: 0 0 24px rgb(255 205 120 / .35); font-variant-numeric: tabular-nums; }
   .entree-objet img { animation: zoom 1.1s cubic-bezier(.2, .7, .2, 1) both; }
-  .jackpot { border: 2px solid var(--color-terre); background: #fbf8f2; padding: .75rem 1rem; animation: monte .5s ease-out both; }
-  .toast { position: fixed; inset-inline: 1rem; bottom: 1rem; z-index: 20; max-width: 28rem; margin-inline: auto; background: var(--color-encre); color: var(--color-papier); padding: .9rem 1.1rem; animation: monte .3s ease-out both; }
+  .jackpot { border: 1.5px solid var(--color-or); border-radius: 1rem; background: #1f1a14; padding: .75rem 1rem; animation: monte .5s ease-out both; }
+  .toast { position: fixed; inset-inline: 1rem; bottom: 5.5rem; border-radius: 1rem; z-index: 20; max-width: 28rem; margin-inline: auto; background: var(--color-encre); color: var(--color-papier); padding: .9rem 1.1rem; animation: monte .3s ease-out both; }
   .carte { width: 8.5rem; aspect-ratio: 5 / 7; flex: none; display: grid; grid-template-rows: auto 1fr auto; padding: .6rem .7rem; border: 2px solid var(--color-encre); border-radius: .6rem;
-    background: #fbf8f2; box-shadow: 6px 6px 0 rgb(27 26 23 / .2); font-family: var(--font-mono); font-weight: 600; rotate: -4deg; }
+    background: #fbf8f2; color: #1b1a17; box-shadow: 6px 6px 0 rgb(0 0 0 / .4); font-family: var(--font-mono); font-weight: 600; rotate: -4deg; }
   .carte strong { place-self: center; font-family: var(--font-titre); font-size: 3.5rem; color: var(--color-terre); }
   .carte span:last-child { justify-self: end; rotate: 180deg; }
 
   /* Galerie 3D : mur sombre, spots au plafond, parquet en perspective, cadres dorés avec passe-partout. */
   .galerie { --carte: min(14rem, 56vw); --pas: min(11rem, 34vw); --sens: 1; position: relative; overflow: hidden; margin-inline: -1rem; padding: 2.2rem 0 1.4rem;
-    background: linear-gradient(#24211d, #1a1815 64%, #4a3019 64.2%, #6c4426); color: var(--color-papier); isolation: isolate; }
+    background: linear-gradient(#24211d, #1a1815 64%, #4a3019 64.2%, #6c4426); color: #f4efe6; isolation: isolate; }
   [dir="rtl"] .galerie { --sens: -1; }
   .galerie::after { content: ""; position: absolute; inset: 64% -30% 0; z-index: -1; transform-origin: top; transform: perspective(500px) rotateX(48deg);
     background: linear-gradient(rgb(0 0 0 / .55), rgb(0 0 0 / 0) 55%), repeating-linear-gradient(90deg, #8b5b34 0 46px, #74492a 46px 48px, #946338 48px 94px, #6c4426 94px 96px); }
@@ -170,7 +177,7 @@ main:focus { outline: none; }
   .cadre-actif .cadre-dore { animation: flotte 5s ease-in-out infinite; }
   .cadre-dore { padding: 7px; background: linear-gradient(145deg, #f3dc95, #a87d2d 35%, #f6e3a5 55%, #7d5a1c 80%, #d6b260);
     box-shadow: 0 28px 34px -16px rgb(0 0 0 / .9), inset 0 0 0 1px rgb(0 0 0 / .35); }
-  .passe-partout { background: var(--color-papier); padding: 10px; }
+  .passe-partout { background: #f4efe6; padding: 10px; }
   .passe-partout img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: contain; mix-blend-mode: multiply; }
   .passe-photo img { object-fit: cover; mix-blend-mode: normal; }
   .cartel { background: #1b1a17; padding: .45rem .6rem .6rem; }
@@ -188,6 +195,50 @@ main:focus { outline: none; }
   .galerie-points button[aria-current="true"]::before { width: 1.2rem; border-radius: 1rem; background: #ecd592; }
   .galerie :focus-visible { outline-color: #ecd592; }
   @media (min-width: 640px) { .galerie { --carte: 14rem; --pas: 11.5rem; } }
+
+  /* Plan du musée vu du ciel, caméra qui descend puis plonge dans une salle. */
+  .plan-cadre { position: relative; overflow: hidden; margin-inline: -1rem; background: #191612; border-block: 1px solid rgb(227 199 125 / .3); }
+  .plan-camera { transition: transform 1.05s cubic-bezier(.55, 0, .25, 1), filter 1s; animation: descente 1.7s cubic-bezier(.2, .7, .2, 1) backwards; }
+  .plan-camera.plonge { transform: perspective(900px) rotateX(40deg) scale(5.2); filter: blur(2px); }
+  .nuages { position: absolute; inset: -25%; pointer-events: none; opacity: 0; filter: blur(22px); animation: nuages-depart 1.9s ease-out backwards;
+    background: radial-gradient(circle at 25% 35%, #f4efe6 0 14%, transparent 30%), radial-gradient(circle at 70% 30%, #e9e2d4 0 16%, transparent 32%),
+      radial-gradient(circle at 45% 70%, #f4efe6 0 18%, transparent 34%), radial-gradient(circle at 85% 75%, #ddd5c6 0 12%, transparent 28%), radial-gradient(circle at 10% 80%, #ece5d8 0 12%, transparent 26%); }
+  .nuages-plonge { animation: nuages-arrivee 1.05s ease-in forwards; }
+  .piece { cursor: pointer; outline: none; }
+  .sol { fill: url(#parquet); stroke: #0b0907; stroke-width: 6; transition: filter .3s, stroke .3s; }
+  .sol-futur { fill: #1c2838; }
+  .piece:hover .sol, .piece:focus-visible .sol, .piece-cible .sol { filter: brightness(1.4); stroke: #e3c77d; stroke-width: 8; }
+  .plan-numero { font: 600 18px var(--font-mono); fill: #e3c77d; }
+  .plan-nom { font: 23px var(--font-titre); fill: #f4efe6; }
+  .plan-compte { font: 16px var(--font-mono); fill: #cdbf9f; }
+  .plan-legende { font: italic 22px var(--font-titre); fill: #f4efe6; }
+  .plan-annotation { fill: none; stroke: #d0584f; stroke-width: 1.6; }
+  .plan-annotation-texte { font: 14px var(--font-mono); fill: #e58a7e; }
+  .plan-rose path { fill: #e3c77d; }
+  .plan-rose text { fill: #e3c77d; font: 14px var(--font-mono); }
+  .vitrine-plan { fill: #2a2017; stroke: #a88b55; stroke-width: 1.5; }
+  .vitrine-vue { fill: #4a3820; stroke: #e3c77d; }
+  .lueur { fill: #8c7a5a; opacity: .5; }
+  .lueur-vue { fill: #ffe2a0; }
+  .galerie-arrivee .galerie-scene { animation: camera 1.3s cubic-bezier(.2, .7, .2, 1) backwards; }
+
+  /* En-tête et barre d'onglets. */
+  .entete { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-inline: -1rem; padding: .6rem 1rem;
+    background: rgb(20 17 14 / .92); border-bottom: 1px solid rgb(227 199 125 / .25); }
+  .onglets { position: fixed; inset-inline: 0; bottom: 0; z-index: 30; background: rgb(20 17 14 / .96); border-top: 1px solid rgb(227 199 125 / .3); padding-bottom: env(safe-area-inset-bottom); }
+  .onglets ul { display: grid; grid-template-columns: repeat(5, 1fr); max-width: 34rem; margin-inline: auto; }
+  .onglets a { display: flex; flex-direction: column; align-items: center; gap: .15rem; min-height: 3.6rem; padding: .45rem .2rem; font-size: .75rem; color: rgb(239 230 212 / .75); transition: color .2s; }
+  .onglets a:hover { color: var(--color-encre); }
+  .onglets a[aria-current="page"] { color: var(--color-or); }
+  .onglets a[aria-current="page"] svg { filter: drop-shadow(0 0 6px rgb(227 199 125 / .6)); }
+  @media (min-width: 768px) {
+    .onglets { position: static; background: none; border: 0; padding: 0; }
+    .onglets ul { display: flex; gap: .25rem; }
+    .onglets a { flex-direction: row; gap: .4rem; min-height: 2.75rem; padding: .3rem .8rem; font-size: .95rem; border-radius: 999px; }
+    .onglets a[aria-current="page"] { background: rgb(227 199 125 / .12); }
+  }
+  .carte-lien { display: flex; flex-direction: column; gap: .25rem; padding: 1.1rem 1.2rem; border-radius: 1rem; border: 1px solid rgb(227 199 125 / .3); background: #1f1a14; transition: border-color .2s, transform .2s; }
+  .carte-lien:hover { border-color: var(--color-or); transform: translateY(-2px); }
 
   .evitement { position: absolute; inset-inline-start: -999px; top: .5rem; background: var(--color-encre); color: var(--color-papier); padding: .75rem 1rem; z-index: 10; }
   .evitement:focus { inset-inline-start: .5rem; }
